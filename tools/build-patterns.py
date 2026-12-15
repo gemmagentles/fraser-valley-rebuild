@@ -184,11 +184,12 @@ pattern("accolades", "Season accolades", "Headings and lists of the season’s t
               bg="sand", pad=("20", "50"), cls="fvg-accolades"))
 
 pattern("honours-strip", "Honours strip", "A blue strip of recent titles, sitting on top of the banner photo.",
-        group(ul(["<em>2025 · Men’s</em>Senior Championship",
-                  "<em>2024 · Men’s</em>Intermediate Championship",
-                  "<em>2024 · Men’s</em>Junior Championship",
-                  "<em>2024 · Women’s</em>Canadian Championship Junior",
-                  "<em>2024 · Women’s</em>West Coast Sevens Junior"]),
+        group(ul(["<em>2026 · Women’s Junior</em>Vancouver Championship",
+                  "<em>2025 · Men’s Senior</em>Vancouver Championship",
+                  "<em>2024 · Men’s Intermediate</em>Vancouver Championship",
+                  "<em>2024 · Men’s Junior</em>Vancouver Championship",
+                  "<em>2024 · Women’s Junior</em>Canadian Championship",
+                  "<em>2024 · Women’s Junior</em>West Coast Sevens"]),
               bg="blue", text="white", pad=("40", "40"), cls="fvg-honours", label="Club honours",
               layout={"type": "constrained", "contentSize": "1160px"}))
 
