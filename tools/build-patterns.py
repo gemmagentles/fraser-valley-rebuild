@@ -310,8 +310,8 @@ def ref(slug):
 
 
 PAGE_HDR = " * Block Types: core/post-content\n * Post Types: page\n * Template Types: front-page, page\n"
-pattern("page-home", "Home page", "The full home page: intro, accolades, honours strip, banner, mission, stories and sponsors.",
-        j(*[ref(s) for s in ["intro", "accolades", "honours-strip", "banner", "pillars", "stories", "sponsors"]]), ("fvg-pages",), PAGE_HDR)
+pattern("page-home", "Home page", "The full home page: intro, honours strip, banner, mission, stories and sponsors.",
+        j(*[ref(s) for s in ["intro", "honours-strip", "banner", "pillars", "stories", "sponsors"]]), ("fvg-pages",), PAGE_HDR)
 pattern("page-history", "History page", "History intro and the team photo timeline.",
         j(ref("history-intro"), ref("history-timeline")), ("fvg-pages",), PAGE_HDR)
 pattern("page-committee", "Committee page", "Committee intro and the role cards.",
