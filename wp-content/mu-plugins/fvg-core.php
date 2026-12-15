@@ -1,0 +1,303 @@
+<?php
+/**
+ * Plugin Name: Fraser Valley Gaels core
+ * Description: Speed clean-up, SEO tags and schema, editor guard-rails, and a set-up command. Must-use, so it can't be switched off by accident.
+ * Version: 0.1.0
+ * Author: Gemma Gentles
+ *
+ * @package fvg
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/* -------------------------------------------------------------------------
+ * 1. Speed: stop loading things the site never uses.
+ * ---------------------------------------------------------------------- */
+add_action(
+	'init',
+	function () {
+		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+		remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+		remove_action( 'admin_print_styles', 'print_emoji_styles' );
+		remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+		remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+		remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+		remove_action( 'wp_head', 'rsd_link' );
+		remove_action( 'wp_head', 'wlwmanifest_link' );
+		remove_action( 'wp_head', 'wp_generator' );
+		remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+		remove_action( 'wp_head', 'wp_oembed_add_host_js' );
+	}
+);
+
+// Dashicons are only needed when the admin bar shows.
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! is_user_logged_in() ) {
+			wp_dequeue_style( 'dashicons' );
+		}
+	},
+	100
+);
+
+// XML-RPC is an old remote-publishing door that bots love. The club doesn't use it.
+add_filter( 'xmlrpc_enabled', '__return_false' );
+
+// New uploads are saved as WebP, which is much smaller than JPEG.
+add_filter(
+	'image_editor_output_format',
+	function ( $formats ) {
+		$formats['image/jpeg'] = 'image/webp';
+		$formats['image/png']  = 'image/webp';
+		return $formats;
+	}
+);
+
+/* -------------------------------------------------------------------------
+ * 2. SEO: clean titles, descriptions, social cards and schema.
+ *    Stands down if a full SEO plugin is active, so nothing doubles up.
+ * ---------------------------------------------------------------------- */
+function fvg_seo_plugin_active() {
+	return defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || class_exists( 'The_SEO_Framework\Load' );
+}
+
+add_action(
+	'init',
+	function () {
+		add_post_type_support( 'page', 'excerpt' );
+	}
+);
+
+add_filter(
+	'document_title_separator',
+	function () {
+		return '|';
+	}
+);
+
+add_filter(
+	'document_title_parts',
+	function ( $parts ) {
+		if ( fvg_seo_plugin_active() ) {
+			return $parts;
+		}
+		if ( is_front_page() ) {
+			return array( 'title' => 'Fraser Valley Gaels', 'tagline' => 'Gaelic Football Club in Vancouver' );
+		}
+		$parts['site'] = 'Fraser Valley Gaels';
+		unset( $parts['tagline'] );
+		return $parts;
+	}
+);
+
+/**
+ * The page's description: its excerpt, else a written default for the core pages.
+ */
+function fvg_description() {
+	$defaults = array(
+		'front'      => 'Looking to pick up Gaelic football in Vancouver? Fraser Valley Gaels has men’s and women’s teams, great training and a big social scene. All levels welcome.',
+		'history'    => 'Fraser Valley Gaels was founded in 2014, the second Gaelic football club in Vancouver. See our teams and titles from every season.',
+		'committee'  => 'Meet the volunteer committee who run Fraser Valley Gaels, a Gaelic football club in Vancouver run by players, for players.',
+		'contact-us' => 'Moving to Vancouver or looking to meet people? Contact Fraser Valley Gaels about joining our Gaelic football club. We train in Kitsilano.',
+	);
+	if ( is_front_page() ) {
+		$post = get_queried_object();
+		$ex   = $post instanceof WP_Post ? trim( $post->post_excerpt ) : '';
+		return $ex ? $ex : $defaults['front'];
+	}
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post ) {
+			if ( trim( $post->post_excerpt ) ) {
+				return trim( $post->post_excerpt );
+			}
+			if ( isset( $defaults[ $post->post_name ] ) ) {
+				return $defaults[ $post->post_name ];
+			}
+			return wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 28, '…' );
+		}
+	}
+	return get_bloginfo( 'description' );
+}
+
+function fvg_share_image() {
+	if ( is_singular() && has_post_thumbnail() ) {
+		$src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
+		if ( $src ) {
+			return $src[0];
+		}
+	}
+	return get_theme_file_uri( 'assets/images/team-trophies.webp' );
+}
+
+add_action(
+	'wp_head',
+	function () {
+		if ( fvg_seo_plugin_active() ) {
+			return;
+		}
+		$desc  = fvg_description();
+		$title = wp_get_document_title();
+		$url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
+		$tags  = array(
+			array( 'name', 'description', $desc ),
+			array( 'property', 'og:type', is_singular( 'post' ) ? 'article' : 'website' ),
+			array( 'property', 'og:site_name', 'Fraser Valley Gaels' ),
+			array( 'property', 'og:title', $title ),
+			array( 'property', 'og:description', $desc ),
+			array( 'property', 'og:url', $url ),
+			array( 'property', 'og:image', fvg_share_image() ),
+			array( 'property', 'og:locale', 'en_CA' ),
+			array( 'name', 'twitter:card', 'summary_large_image' ),
+		);
+		foreach ( $tags as $t ) {
+			printf( '<meta %s="%s" content="%s">' . "\n", esc_attr( $t[0] ), esc_attr( $t[1] ), esc_attr( $t[2] ) );
+		}
+
+		$org = array(
+			'@context'     => 'https://schema.org',
+			'@type'        => 'SportsOrganization',
+			'@id'          => home_url( '/#club' ),
+			'name'         => 'Fraser Valley Gaels Gaelic Football Club',
+			'alternateName'=> 'Fraser Valley Gaels',
+			'url'          => home_url( '/' ),
+			'logo'         => get_theme_file_uri( 'assets/images/crest.png' ),
+			'image'        => get_theme_file_uri( 'assets/images/team-trophies.webp' ),
+			'sport'        => 'Gaelic football',
+			'foundingDate' => '2014',
+			'email'        => 'info@fraservalleygaels.com',
+			'description'  => fvg_description(),
+			'address'      => array(
+				'@type'           => 'PostalAddress',
+				'addressLocality' => 'Vancouver',
+				'addressRegion'   => 'BC',
+				'addressCountry'  => 'CA',
+			),
+			'sameAs'       => array( 'https://www.facebook.com/FraserValleyG', 'https://www.instagram.com/fraservalleygaels/' ),
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	},
+	5
+);
+
+/* -------------------------------------------------------------------------
+ * 3. Editor guard-rails: volunteers get the blocks they need and nothing that
+ *    can break the design. Admins keep everything.
+ * ---------------------------------------------------------------------- */
+add_filter(
+	'allowed_block_types_all',
+	function ( $allowed, $context ) {
+		if ( current_user_can( 'manage_options' ) ) {
+			return $allowed;
+		}
+		return array(
+			'core/paragraph', 'core/heading', 'core/list', 'core/list-item', 'core/quote',
+			'core/image', 'core/gallery', 'core/buttons', 'core/button', 'core/separator',
+			'core/embed', 'core/table', 'core/details', 'core/group', 'core/columns', 'core/column',
+			'core/pattern', 'core/block', 'core/shortcode', 'wpforms/form-selector',
+		);
+	},
+	10,
+	2
+);
+
+add_filter(
+	'block_editor_settings_all',
+	function ( $settings ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$settings['codeEditingEnabled']       = false; // No raw HTML editing.
+			$settings['canLockBlocks']            = false; // Can't unlock a locked section.
+			$settings['enableOpenverseMediaCategory'] = false;
+			$settings['fontLibraryEnabled']       = false;
+		}
+		return $settings;
+	}
+);
+
+// Only the theme's own patterns, so the inserter isn't full of off-brand layouts.
+add_filter( 'should_load_remote_block_patterns', '__return_false' );
+remove_action( 'enqueue_block_editor_assets', 'wp_enqueue_editor_block_directory_assets' );
+
+/* -------------------------------------------------------------------------
+ * 4. Set-up command: `wp fvg seed` builds the four pages from the theme's
+ *    page patterns, sets the home page and pretty links. Safe to re-run:
+ *    it never overwrites a page that already exists.
+ * ---------------------------------------------------------------------- */
+/**
+ * Expand <!-- wp:pattern {"slug":"…"} /--> references into real blocks.
+ *
+ * @param string $content Block markup.
+ * @param int    $depth   Guard against loops.
+ * @return string
+ */
+function fvg_expand_patterns( $content, $depth = 0 ) {
+	if ( $depth > 3 ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'/<!-- wp:pattern \{"slug":"([^"]+)"\} \/-->/',
+		function ( $m ) use ( $depth ) {
+			$p = WP_Block_Patterns_Registry::get_instance()->get_registered( $m[1] );
+			return $p ? fvg_expand_patterns( $p['content'], $depth + 1 ) : '';
+		},
+		$content
+	);
+}
+
+/**
+ * Build the four core pages from the theme's page patterns.
+ *
+ * @param callable $log Receives one line of progress at a time.
+ */
+function fvg_seed_pages( $log ) {
+	$pages = array(
+		'home'       => array( 'Home', 'fvg/page-home' ),
+		'history'    => array( 'History', 'fvg/page-history' ),
+		'committee'  => array( 'Committee', 'fvg/page-committee' ),
+		'contact-us' => array( 'Contact Us', 'fvg/page-contact' ),
+	);
+	$reg = WP_Block_Patterns_Registry::get_instance();
+	foreach ( $pages as $slug => $p ) {
+		if ( get_page_by_path( $slug ) ) {
+			$log( "Skipped {$p[0]}: it already exists." );
+			continue;
+		}
+		$pattern = $reg->get_registered( $p[1] );
+		if ( ! $pattern ) {
+			$log( "Pattern {$p[1]} not found. Is the Fraser Valley theme active?" );
+			continue;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'     => 'page',
+				'post_status'   => 'publish',
+				'post_title'    => $p[0],
+				'post_name'     => $slug,
+				'post_content'  => wp_slash( fvg_expand_patterns( $pattern['content'] ) ),
+				'page_template' => 'page-no-title',
+			)
+		);
+		$log( "Created {$p[0]} (#{$id})." );
+	}
+	$home = get_page_by_path( 'home' );
+	if ( $home ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $home->ID );
+	}
+	update_option( 'blogname', 'Fraser Valley Gaels' );
+	update_option( 'blogdescription', 'Gaelic Football Club in Vancouver' );
+	update_option( 'permalink_structure', '/%postname%/' );
+	flush_rewrite_rules();
+}
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	WP_CLI::add_command(
+		'fvg seed',
+		function () {
+			fvg_seed_pages( array( 'WP_CLI', 'log' ) );
+			WP_CLI::success( 'Fraser Valley pages are ready.' );
+		}
+	);
+}
