@@ -1,0 +1,36 @@
+<?php
+/**
+ * Title: Our sponsors
+ * Slug: fvg/sponsors
+ * Categories: fvg-sections
+ * Description: Sponsor logos on white tiles; colour comes back on hover.
+ * Viewport Width: 1400
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","className":"fvg-reveal","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"sand","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull fvg-reveal has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:heading {"textAlign":"center"} -->
+<h2 class="wp-block-heading has-text-align-center">Our sponsors</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">We would like to thank all our sponsors for helping us continue the great work we do in Fraser Valley.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"fvg-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
+<div class="wp-block-group fvg-logos"><!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"is-style-logo-tile","href":"https://constructionlaboursolutions.com/"} -->
+<figure class="wp-block-image size-full is-style-logo-tile"><a href="https://constructionlaboursolutions.com/"><img src="<?php echo fvg_img( 'sponsor-cls.webp' ); ?>" alt="Construction Labour Solutions"/></a></figure>
+<!-- /wp:image -->
+
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"is-style-logo-tile","href":"https://www.dublincalling.com/vancouver/home"} -->
+<figure class="wp-block-image size-full is-style-logo-tile"><a href="https://www.dublincalling.com/vancouver/home"><img src="<?php echo fvg_img( 'sponsor-dublin-calling.webp' ); ?>" alt="Dublin Calling Vancouver"/></a></figure>
+<!-- /wp:image --></div>
+<!-- /wp:group -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:info@fraservalleygaels.com?subject=Sponsorship">Become a sponsor</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></section>
+<!-- /wp:group -->

@@ -1,0 +1,34 @@
+<?php
+/**
+ * Title: Honours strip
+ * Slug: fvg/honours-strip
+ * Categories: fvg-sections
+ * Description: A blue strip of recent titles, sitting on top of the banner photo.
+ * Viewport Width: 1400
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","className":"fvg-honours","ariaLabel":"Club honours","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"backgroundColor":"blue","textColor":"white","layout":{"type":"constrained","contentSize":"1160px"}} -->
+<section class="wp-block-group alignfull fvg-honours has-white-color has-blue-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)" aria-label="Club honours"><!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><em>2025 · Men’s</em>Senior Championship</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><em>2024 · Men’s</em>Intermediate Championship</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><em>2024 · Men’s</em>Junior Championship</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><em>2024 · Women’s</em>Canadian Championship Junior</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><em>2024 · Women’s</em>West Coast Sevens Junior</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
