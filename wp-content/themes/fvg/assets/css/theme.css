@@ -49,6 +49,8 @@ img { height: auto; }
 /* A title can show the competition's own logo instead of the shield. */
 .fvg-honours li.has-award-logo::before { width: 44px; height: 44px; -webkit-mask: none; mask: none; border-radius: 50%; background: #fff center / 86% no-repeat; }
 .fvg-honours li.award-west-coast-sevens::before { background-image: url("../images/award-west-coast-sevens.webp"); }
+.fvg-honours li.award-canadian-championship::before { background-image: url("../images/award-canadian-championship.webp"); }
+.fvg-honours li.award-vancouver-championship::before { background-image: url("../images/award-vancouver-championship.webp"); }
 .fvg-honours li span, .fvg-honours li em { display: block; font-style: normal; font-weight: 400; font-size: 0.8125rem; letter-spacing: 0.15em; }
 
 /* Banner image touches the honours strip. */
