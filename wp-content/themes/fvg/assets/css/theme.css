@@ -66,8 +66,21 @@ img { height: auto; }
 
 /* Story rows */
 .fvg-story { gap: clamp(2rem, 6vw, 3.75rem) !important; }
-.fvg-story .wp-block-image img { width: 100%; object-fit: cover; }
+/* Rule: every 50/50 image is the same size, whatever shape is uploaded. 4:3, cropped to fill. */
+.fvg-story .fvg-story__media .wp-block-image { margin: 0; }
+.fvg-story .fvg-story__media .wp-block-image img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3 !important; object-fit: cover; display: block; }
+.fvg-story + .fvg-story { margin-top: clamp(2.5rem, 6vw, 5rem); }
 @media (max-width: 781px) { .fvg-story .fvg-story__media { order: -1; } }
+/* Blue panel behind 50/50 images, carried over from the original half-and-half panel. It bleeds off the outer edge, away from the text. */
+.wp-block-group:has(> .fvg-story) { overflow-x: clip; }
+.fvg-story { --fvg-panel-y: clamp(1.25rem, 6vw, 6rem); }
+.fvg-story .fvg-story__media { position: relative; isolation: isolate; padding-block: var(--fvg-panel-y); }
+.fvg-story .fvg-story__media::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: 12%; right: -50vw; background: var(--wp--preset--color--blue); }
+.fvg-story .fvg-story__media:first-child::before { left: -50vw; right: 12%; }
+@media (max-width: 781px) {
+  .fvg-story .fvg-story__media { padding-block: 1.25rem 0; }
+  .fvg-story .fvg-story__media::before, .fvg-story .fvg-story__media:first-child::before { left: 15%; right: -50vw; bottom: -1.25rem; }
+}
 
 /* Sponsor logo tiles */
 .is-style-logo-tile { width: 215px; aspect-ratio: 1; margin: 0 !important; display: grid; place-items: center; padding: 40px; background: var(--wp--preset--color--white); border: 1px solid var(--wp--preset--color--rule); transition: border-color .2s; }
