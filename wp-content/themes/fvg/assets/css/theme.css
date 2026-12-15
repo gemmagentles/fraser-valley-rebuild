@@ -1,0 +1,112 @@
+/* Fraser Valley Gaels: the few things theme.json can't express. */
+
+/* ---------- Base ---------- */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+:where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--blue); outline-offset: 3px; }
+.has-blue-background-color :focus-visible, .has-night-background-color :focus-visible { outline-color: var(--wp--preset--color--white); }
+img { height: auto; }
+.has-blue-background-color a:not(.wp-element-button), .has-night-background-color a:not(.wp-element-button) { color: var(--wp--preset--color--white); }
+
+/* ---------- Header ---------- */
+.fvg-header { position: relative; z-index: 20; }
+.fvg-header__bar { position: relative; min-height: 60px; border-radius: 999px; }
+.fvg-header__bar .wp-block-site-logo { margin: 0; }
+.fvg-header__bar .wp-block-navigation a { padding-block: 0.6rem; text-decoration: none; }
+.fvg-header__bar .wp-block-navigation a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.fvg-header__bar .wp-block-navigation .current-menu-item > a { text-decoration: underline; text-underline-offset: 6px; }
+@media (min-width: 900px) {
+	.fvg-header { padding-bottom: 150px !important; }
+	.fvg-header__bar { justify-content: center !important; padding-inline: 2.5rem; }
+	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); }
+	.fvg-header__bar .wp-block-site-logo img { width: 200px !important; height: auto; }
+	.fvg-header__bar .wp-block-navigation { width: 100%; }
+	.fvg-header__bar .wp-block-navigation__container { width: 100%; justify-content: space-between; }
+	.fvg-header__bar .wp-block-navigation__container > li { flex: 1; justify-content: center; }
+	.fvg-header__bar .wp-block-navigation__container > li:nth-child(2) { margin-right: 120px; }
+	.fvg-header__bar .wp-block-navigation__container > li:nth-child(3) { margin-left: 120px; }
+}
+@media (max-width: 899px) {
+	.fvg-header__bar { border-radius: 16px; padding: 0.5rem 1rem !important; justify-content: space-between !important; }
+	.fvg-header__bar .wp-block-site-logo img { width: 64px !important; }
+	.fvg-header__bar .wp-block-navigation__responsive-container-open { width: 48px; height: 48px; justify-content: center; }
+	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open { padding: 2rem; }
+	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { font-size: 1.5rem; }
+}
+
+/* ---------- Section details ---------- */
+.fvg-divider { width: 48px; height: 2px; margin-inline: auto !important; border: 0; background: var(--wp--preset--color--blue); opacity: 1; }
+.fvg-divider.is-left { margin-left: 0 !important; }
+.fvg-eyebrow { display: flex; align-items: center; gap: 1.25rem; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: #392f27; }
+.fvg-eyebrow::after { content: ""; width: 70px; height: 1px; background: #979797; }
+.fvg-accolades ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+
+/* Honours strip: each list item gets a shield. */
+.fvg-honours ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.5rem; }
+.fvg-honours li { display: grid; grid-template-columns: 34px auto; align-items: center; column-gap: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.2; font-size: 1rem; }
+.fvg-honours li::before { content: ""; grid-row: 1 / 3; width: 34px; height: 40px; background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fvg-honours li span, .fvg-honours li em { display: block; font-style: normal; font-weight: 400; font-size: 0.8125rem; letter-spacing: 0.15em; }
+
+/* Banner image touches the honours strip. */
+.fvg-banner { margin-block: 0 !important; overflow: hidden; }
+.fvg-banner img { width: 100%; height: clamp(320px, 52vw, 740px); object-fit: cover; display: block; }
+
+/* Mission / Vision / Values cards. */
+.fvg-pillars > .wp-block-column { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.fvg-pillars .wp-block-image { margin-top: auto; }
+.fvg-pillars .wp-block-image img { width: 50px; }
+
+/* Story rows */
+.fvg-story { gap: clamp(2rem, 6vw, 3.75rem) !important; }
+.fvg-story .wp-block-image img { width: 100%; object-fit: cover; }
+@media (max-width: 781px) { .fvg-story .fvg-story__media { order: -1; } }
+
+/* Sponsor logo tiles */
+.is-style-logo-tile { width: 215px; aspect-ratio: 1; margin: 0 !important; display: grid; place-items: center; padding: 40px; background: var(--wp--preset--color--white); border: 1px solid var(--wp--preset--color--rule); transition: border-color .2s; }
+.is-style-logo-tile img { filter: grayscale(100%); transition: filter .3s; }
+.is-style-logo-tile:hover, .is-style-logo-tile:focus-within { border-color: var(--wp--preset--color--blue); }
+.is-style-logo-tile:hover img, .is-style-logo-tile:focus-within img { filter: none; }
+
+.fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
+
+/* History timeline */
+.fvg-timeline .wp-block-image { margin: 0; }
+.fvg-timeline .wp-block-image img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.fvg-year { font-size: 0.875rem !important; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
+
+/* Committee: list becomes a card grid */
+.fvg-roles { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 0.75rem; }
+.fvg-roles li { background: var(--wp--preset--color--sand); border-left: 4px solid var(--wp--preset--color--blue); padding: 1rem 1.25rem; line-height: 1.4; }
+.fvg-roles li strong { display: block; color: var(--wp--preset--color--blue); font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.25rem; }
+
+/* Footer */
+.fvg-footer h2 { color: var(--wp--preset--color--white); }
+.fvg-footer ul { list-style: none; padding: 0; margin: 0; }
+.fvg-footer li { margin: 0.25rem 0; }
+
+/* Post cards */
+.fvg-post-card { height: 100%; }
+.fvg-post-card .wp-block-post-featured-image img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* Skip link sits above the sticky-free header. */
+.skip-link.screen-reader-text:focus { z-index: 100000; }
+
+/* ---------- Motion ---------- */
+@keyframes fvg-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes fvg-settle { from { transform: scale(1.06); } to { transform: none; } }
+.fvg-banner img { animation: fvg-settle 1.4s ease-out both; }
+@supports (animation-timeline: view()) {
+	.is-style-reveal, .fvg-reveal > * { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+}
+.wp-element-button, .wp-block-button__link { transition: background-color .2s, transform .2s; }
+.wp-element-button:hover, .wp-block-button__link:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+	.fvg-header, .fvg-footer, .wp-block-navigation { display: none !important; }
+}
