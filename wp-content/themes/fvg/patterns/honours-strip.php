@@ -31,8 +31,8 @@ defined( 'ABSPATH' ) || exit;
 <li><em>2024 · Women’s Junior</em>Canadian Championship</li>
 <!-- /wp:list-item -->
 
-<!-- wp:list-item -->
-<li><em>2024 · Women’s Junior</em>West Coast Sevens</li>
+<!-- wp:list-item {"className":"has-award-logo award-west-coast-sevens"} -->
+<li class="has-award-logo award-west-coast-sevens"><em>2024 · Women’s Junior</em>West Coast Sevens</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></section>
 <!-- /wp:group -->

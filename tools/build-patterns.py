@@ -69,7 +69,11 @@ def divider(left=False):
 def ul(items, cls=None):
     a = {"className": cls} if cls else {}
     ca = f' class="wp-block-list {cls}"' if cls else ' class="wp-block-list"'
-    li = "\n\n".join(f"<!-- wp:list-item -->\n<li>{i}</li>\n<!-- /wp:list-item -->" for i in items)
+    def one(i):
+        if isinstance(i, tuple):
+            return f'<!-- wp:list-item {{"className":"{i[1]}"}} -->\n<li class="{i[1]}">{i[0]}</li>\n<!-- /wp:list-item -->'
+        return f"<!-- wp:list-item -->\n<li>{i}</li>\n<!-- /wp:list-item -->"
+    li = "\n\n".join(one(i) for i in items)
     return f"<!-- wp:list{attrs(a)} -->\n<ul{ca}>{li}</ul>\n<!-- /wp:list -->"
 
 
@@ -189,7 +193,7 @@ pattern("honours-strip", "Honours strip", "A blue strip of recent titles, sittin
                   "<em>2024 · Men’s Intermediate</em>Vancouver Championship",
                   "<em>2024 · Men’s Junior</em>Vancouver Championship",
                   "<em>2024 · Women’s Junior</em>Canadian Championship",
-                  "<em>2024 · Women’s Junior</em>West Coast Sevens"]),
+                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")]),
               bg="blue", text="white", pad=("40", "40"), cls="fvg-honours", label="Club honours",
               layout={"type": "constrained", "contentSize": "1160px"}))
 
