@@ -1,0 +1,59 @@
+# Deploys the theme and must-use plugin to Flywheel over SFTP.
+# Runs only when started by hand (Actions > Deploy > Run workflow), so nothing
+# reaches a live site without a person choosing to. Staging first, then live.
+#
+# Add these repository secrets first (Settings > Secrets and variables > Actions):
+#   FLYWHEEL_SFTP_HOST   e.g. sftp.flywheelsites.com
+#   FLYWHEEL_SFTP_USER   your Flywheel SFTP username
+#   FLYWHEEL_SFTP_PASS   your Flywheel SFTP password
+#   FLYWHEEL_SITE_STAGING  the staging site's folder name on Flywheel
+#   FLYWHEEL_SITE_LIVE     the live site's folder name on Flywheel
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [staging, live]
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    steps:
+      - name: Only release code goes live
+        if: inputs.target == 'live' && github.ref != 'refs/heads/main'
+        run: |
+          echo "Live deploys must run from main."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: find wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Upload over SFTP
+        env:
+          HOST: ${{ secrets.FLYWHEEL_SFTP_HOST }}
+          USER: ${{ secrets.FLYWHEEL_SFTP_USER }}
+          PASS: ${{ secrets.FLYWHEEL_SFTP_PASS }}
+          SITE: ${{ inputs.target == 'live' && secrets.FLYWHEEL_SITE_LIVE || secrets.FLYWHEEL_SITE_STAGING }}
+        run: |
+          lftp -u "$USER","$PASS" "sftp://$HOST" -e "
+            set sftp:auto-confirm yes;
+            mirror --reverse --delete --verbose wp-content/themes/fvg /$SITE/wp-content/themes/fvg;
+            mirror --reverse --verbose wp-content/mu-plugins /$SITE/wp-content/mu-plugins;
+            bye"

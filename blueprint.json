@@ -1,0 +1,32 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "steps": [
+    { "step": "login", "username": "admin", "password": "password" },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/gemmagentles/fraser-valley-rebuild",
+        "ref": "feature/rebuild-2027",
+        "refType": "branch",
+        "path": "wp-content/themes/fvg"
+      },
+      "options": { "activate": true }
+    },
+    {
+      "step": "writeFiles",
+      "writeToPath": "/wordpress/wp-content/mu-plugins",
+      "filesTree": {
+        "resource": "git:directory",
+        "url": "https://github.com/gemmagentles/fraser-valley-rebuild",
+        "ref": "feature/rebuild-2027",
+        "refType": "branch",
+        "path": "wp-content/mu-plugins"
+      }
+    },
+    { "step": "wp-cli", "command": "wp fvg seed" }
+  ]
+}
