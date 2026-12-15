@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project are written here, in plain words.
+The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- A new block theme for Fraser Valley Gaels, built from native WordPress blocks instead of ACF blocks.
+- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee roles, contact and training location.
+- Whole-page starting points for Home, History, Committee and Contact Us.
+- Locked layouts: each section lets people change words and photos but not break the design.
+- A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
+- Editor guard-rails for non-admins: a short list of blocks, no raw HTML editing, no off-brand patterns.
+- Gentle scroll-in motion that switches off for anyone who prefers less motion.
+- A one-click WordPress Playground preview and a hand-started deploy to Flywheel (staging first).
+- `wp fvg seed` to build the four main pages on a fresh site.
+
+### Changed
+- Fonts are served from the site itself, and only two weights load.
+- Images are WebP and sized for the space they fill; new uploads are saved as WebP.
+- The contact page map is a "Get directions" link instead of a 20-script map plugin.
+- Page titles read "History | Fraser Valley Gaels" with no repeated words.
+
+### Removed
+- jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.
