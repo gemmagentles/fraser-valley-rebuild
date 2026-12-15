@@ -79,9 +79,9 @@ img { height: auto; }
 .fvg-story .fvg-story__media:first-child::before { left: -50vw; right: 12%; }
 @media (max-width: 781px) {
   .fvg-story .fvg-story__media { padding-block: 2.5rem 0; margin-bottom: 2.5rem; }
-  /* Image-first rows: panel from the right. Text-first rows (the middle one on home): panel from the left. */
-  .fvg-story .fvg-story__media:first-child::before { left: 25%; right: -50vw; top: 0; bottom: -2.5rem; }
-  .fvg-story .fvg-story__media:not(:first-child)::before { left: -50vw; right: 25%; top: 0; bottom: -2.5rem; }
+  /* Same side as desktop: image-first rows get the panel from the left, text-first rows (the middle one on home) from the right. */
+  .fvg-story .fvg-story__media:first-child::before { left: -50vw; right: 25%; top: 0; bottom: -2.5rem; }
+  .fvg-story .fvg-story__media:not(:first-child)::before { left: 25%; right: -50vw; top: 0; bottom: -2.5rem; }
 }
 
 /* Sponsor logo tiles */
