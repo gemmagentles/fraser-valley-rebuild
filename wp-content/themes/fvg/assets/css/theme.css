@@ -15,9 +15,10 @@ img { height: auto; }
 .fvg-header__bar .wp-block-navigation a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .fvg-header__bar .wp-block-navigation .current-menu-item > a { text-decoration: underline; text-underline-offset: 6px; }
 @media (min-width: 900px) {
-	.fvg-header { padding-bottom: 150px !important; }
+	/* Like the original: the bar runs through the middle of the crest (centred on the bar, nudged 7px down). */
+	.fvg-header { padding-top: 110px !important; padding-bottom: 110px !important; }
 	.fvg-header__bar { justify-content: center !important; padding-inline: 2.5rem; }
-	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: 7px; transform: translateX(-50%); }
+	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: calc(50% + 7px); transform: translate(-50%, -50%); line-height: 0; }
 	.fvg-header__bar .wp-block-site-logo img { width: 200px !important; height: auto; }
 	.fvg-header__bar .wp-block-navigation { width: 100%; }
 	.fvg-header__bar .wp-block-navigation__container { width: 100%; justify-content: space-between; }

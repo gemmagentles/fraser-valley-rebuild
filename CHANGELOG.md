@@ -27,6 +27,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets, one on phones), and every logo sits in its white circle with the same margin.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
 - On phones the crest now hangs from the middle of the header bar, like the original site, with the menu button on the right.
+- On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.
 
 ### Removed
