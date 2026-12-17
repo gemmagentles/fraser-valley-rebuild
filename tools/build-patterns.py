@@ -255,30 +255,51 @@ pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles; colour comes 
                 button("Become a sponsor", "mailto:info@fraservalleygaels.com?subject=Sponsorship", "center")),
               bg="sand", pad=("60", "60"), cls="fvg-reveal"))
 
+LIVE = "https://www.fraservalleygaels.com/wp-content/uploads/"
+# (year, team, caption, image, alt). Images starting with http are still on the live site's Media Library.
 HIST = [
-    ("2014", "Western Canadian Championship", "history-2014-western-canadian-championship.webp", "The Fraser Valley men’s team in 2014"),
-    ("2015", "Men’s team", "history-2015-mens-team.webp", "The Fraser Valley men’s team in 2015"),
-    ("2017", "Women’s team", "history-2017-womens-team.webp", "The first Fraser Valley women’s team, 2017"),
-    ("2019", "Men’s championship team", "history-2019-mens-championship.webp", "The 2019 men’s championship team"),
-    ("2019", "Women’s championship team", "history-2019-womens-championship.webp", "The 2019 women’s championship team"),
-    ("2021", "Women’s championship team", "history-2021-womens-championship.webp", "The 2021 women’s championship team"),
-    ("2021", "Men’s spring league team", "history-2021-mens-spring-league.webp", "The 2021 men’s spring league team"),
-    ("2022", "Women’s spring league team", "history-2022-womens-spring-league.webp", "The 2022 women’s spring league team"),
+    ("2014", "Western Canadian Championship", "Wearing the Ukrainian jerseys.", "history-2014-western-canadian-championship.webp", "The Fraser Valley men’s team in Ukrainian jerseys at the 2014 Western Canadian Championship"),
+    ("2015", "Men’s team", "", "history-2015-mens-team.webp", "The Fraser Valley men’s team in 2015"),
+    ("2017", "Women’s team", "The first ever women’s team for Fraser Valley, and the second in the whole of Vancouver.", "history-2017-womens-team.webp", "The first Fraser Valley women’s team, 2017"),
+    ("2019", "Men’s championship team", "", "history-2019-mens-championship.webp", "The 2019 men’s championship team"),
+    ("2019", "Women’s championship team", "", "history-2019-womens-championship.webp", "The 2019 women’s championship team"),
+    ("2021", "Women’s championship team", "", "history-2021-womens-championship.webp", "The 2021 women’s championship team"),
+    ("2021", "Men’s spring league team", "", "history-2021-mens-spring-league.webp", "The 2021 men’s spring league team"),
+    ("2022", "Men’s spring league team", "", "history-2022-mens-spring-league.webp", "The 2022 men’s spring league team"),
+    ("2022", "Women’s spring league team", "", "history-2022-womens-spring-league.webp", "The 2022 women’s spring league team"),
+    ("2022", "Men’s championship team", "", "history-2022-mens-championship.webp", "The 2022 men’s championship team"),
+    ("2023", "Women’s championship team", "", LIVE + "2024/01/IMG_9555.jpg", "The 2023 women’s championship team"),
+    ("2023", "Men’s championship team", "", LIVE + "2024/01/IMG_9556.jpg", "The 2023 men’s championship team"),
+    ("2024", "Men’s junior team", "Championship winning team. The first of two wins for 2024 finals day.", LIVE + "2024/08/WBC-192-scaled-e1724399177765.jpg", "The 2024 men’s junior championship winning team"),
+    ("2024", "Men’s intermediate team", "Championship winning team. A tough game that went into extra time against St. Finnians.", LIVE + "2024/08/WBC-290-scaled.jpg", "The 2024 men’s intermediate championship winning team"),
 ]
 
 
-def hcard(y, t, f, alt):
-    return col(j(img(f, alt), p(y, cls="fvg-year"), h(2, t, extra={"fontSize": "large"})))
+def slide_img(f, alt):
+    if not f.startswith("http"):
+        return img(f, alt)
+    a = {"sizeSlug": "full", "linkDestination": "none"}
+    return (f"<!-- wp:image{attrs(a)} -->\n"
+            f'<figure class="wp-block-image size-full"><img src="{f}" alt="{alt}"/></figure>\n'
+            f"<!-- /wp:image -->")
 
 
-rows = [cols([hcard(*x) for x in HIST[i:i + 4]], cls="fvg-timeline", gap="var:preset|spacing|40") for i in range(0, len(HIST), 4)]
+def slide(y, t, cap, f, alt):
+    parts = [slide_img(f, alt), p(y, cls="fvg-slide__year"), h(2, t, "center", {"fontSize": "x-large"})]
+    if cap:
+        parts.append(p(cap, "center", cls="fvg-slide__text"))
+    return group(j(*parts), pad=None, cls="fvg-slide", align=None, lock=False, layout={"type": "default"}, tag="div")
+
+
 HIST_INTRO = ("Thank you to all the past and present members of Fraser Valley. You made this club what it is, and every year it continues to grow. "
               "As a player-run club, everyone volunteers their time to make it possible for us all to have this community. "
               "Helping promote Gaelic football around Vancouver keeps the sport alive. Look back at the progress we have made over the years below.")
 pattern("history-intro", "History intro", "Page heading and thank-you text for the history page.",
         group(j(h(1, "Established in 2014", "center"), divider(), p(HIST_INTRO, "center")), bg="sand", pad=("50", "50"), cls="fvg-reveal"))
-pattern("history-timeline", "Team photo timeline", "A grid of team photos with the year and team name under each.",
-        group(j(*rows), pad=("50", "60"), cls="fvg-reveal"))
+pattern("history-slider", "Team photo slider", "Big team photos you slide through, with the year and team under each, like the original site.",
+        group(group(j(*[slide(*x) for x in HIST]), pad=None, cls="fvg-slider__track", align=None, lock=False,
+                    layout={"type": "default"}, tag="div"),
+              pad=("60", "60"), cls="fvg-slider", label="Our teams through the years", layout={"type": "default"}))
 
 ROLES = [("Chairperson", "Ciara Breslin"), ("Vice Chairperson", "Killian Nolan"), ("Secretary", "Fiona Keegan"),
          ("Registrar", "James O’Leannachain"), ("Treasurer", "Rebecca Campbell"), ("Club Development Officer", "Eoin Long"),
@@ -296,18 +317,103 @@ pattern("committee-roles", "Committee roles", "Every role and who holds it, as a
               layout={"type": "constrained", "contentSize": "1160px"}, cls="fvg-reveal"))
 
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=Prince+of+Wales+Park+Vancouver+BC"
-pattern("contact", "Get in touch", "Contact heading, email button, socials and where we train.",
-        group(j(h(1, "Get in touch", "center"), divider(),
-                p("Moving to Vancouver, or looking to meet more people? Joining a Gaelic football club will help you find a community here. Email us and someone from the committee will get back to you.", "center"),
-                button("Email info@fraservalleygaels.com", "mailto:info@fraservalleygaels.com", "center")),
-              bg="sand", pad=("50", "50"), cls="fvg-reveal"))
-pattern("training-location", "Where we train", "Training location with a link to directions (no heavy map scripts).",
-        group(cols([col(j(p("Training ground", cls="fvg-eyebrow"), h(2, "Kitsilano", extra={"textColor": "slate"}),
-                          p("The men’s and women’s teams both train in Kitsilano, Vancouver, at the Prince of Wales football pitch. Follow us on <a href=\"https://www.facebook.com/FraserValleyG\">Facebook</a> or <a href=\"https://www.instagram.com/fraservalleygaels/\">Instagram</a> for real-time updates."),
-                          button("Get directions", MAPS)), valign="center"),
-                    col(img("mens-team-huddle.webp", "Fraser Valley Gaels players huddled before training"), valign="center", cls="fvg-story__media")],
-                   cls="fvg-story"),
-              pad=("60", "60"), cls="fvg-reveal"))
+
+
+def shortcode(code):
+    return f"<!-- wp:shortcode -->\n{code}\n<!-- /wp:shortcode -->"
+
+
+pattern("contact", "Get in touch", "Contact heading and the email form, like the original site.",
+        group(j(h(1, "Get in touch", "center", {"textColor": "slate"}), shortcode("[fvg_contact_form]")),
+              pad=("60", "60"), cls="fvg-contact fvg-reveal", layout={"type": "constrained", "contentSize": "660px"}))
+pattern("training-location", "Where we train", "A map of the training pitch with a white card on top, like the original site.",
+        group(j(shortcode("[fvg_map]"),
+                group(j(p("Training", cls="fvg-eyebrow"), h(2, "Kitsilano", extra={"textColor": "slate"}),
+                        p("The men’s and women’s teams both train in Kitsilano, Vancouver, at the Prince of Wales football pitch. Follow us on <a href=\"https://www.facebook.com/FraserValleyG\">Facebook</a> or <a href=\"https://www.instagram.com/fraservalleygaels/\">Instagram</a> for real-time updates."),
+                        button("Get directions", MAPS)),
+                      pad=None, cls="fvg-map__card", align=None, lock=False, layout={"type": "default"}, tag="div")),
+              bg="sand", pad=("50", "60"), cls="fvg-map", layout={"type": "constrained", "contentSize": "1120px"}))
+
+# ---------- Design system page ----------
+# Mirrors the "Fraser Valley Gaels design system" and the values in theme.json, so anyone can check the rules on the site itself.
+SWATCHES = [
+    ("blue", "Club blue", "#094D8B", "Headings, links, buttons, header bar, honours strip. 8.6:1 on white, 7.9:1 on sand."),
+    ("blue-dark", "Deep blue", "#06345E", "Button hover. White text on it is 12.6:1. Never use as text on club blue (1.5:1)."),
+    ("sand", "Sand", "#F6F5F2", "The quiet second background: intros, header band, sponsor and map sections."),
+    ("white", "White", "#FFFFFF", "Main background, and text on blue and night."),
+    ("ink", "Ink", "#29292B", "Body text. 14.5:1 on white, 13.3:1 on sand."),
+    ("slate", "Slate", "#4A4A50", "Story headings and captions. 8.8:1 on white, 8.1:1 on sand."),
+    ("rule", "Rule grey", "#CACACA", "Decorative lines only, such as sponsor tile borders. 1.6:1 on white, so never for text or form borders."),
+    ("night", "Night", "#040707", "Copyright bar only. White text on it is 20.2:1."),
+]
+
+
+def swatch(slug, name, hexv, use):
+    return (f"<strong>{name}</strong><code>{hexv}</code> <span>{use}</span>", f"fvg-swatch is-{slug}")
+
+
+TYPE = [
+    ("Page heading", "xx-large", "Established in 2014"),
+    ("Section heading", "x-large", "Our sponsors"),
+    ("Large", "large", "Mission"),
+    ("Body", "medium", "We are more than a football team, we are a community."),
+    ("Small", "small", "Training is typically based in Kitsilano."),
+]
+
+
+def type_row(label, size, sample):
+    return j(p(label, cls="fvg-eyebrow"), p(sample, cls="fvg-type-sample", size=size))
+
+
+SPACE = [("XS", "0.5rem"), ("S", "1rem"), ("M", "1.5–2rem"), ("L", "2–3.75rem"), ("XL", "3–6.25rem"), ("XXL", "4–7.5rem")]
+SECTIONS = [
+    ("Page intro with headline", "Big heading, short blue divider and centred text on sand."),
+    ("Honours strip", "Blue strip of titles: year, team and level on top, competition underneath, with the competition’s logo."),
+    ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
+    ("Mission, vision and values", "Three sand cards with a blue icon each."),
+    ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
+    ("Our sponsors", "Grey logos on white tiles that turn to colour on hover."),
+    ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
+    ("Committee roles", "Sand cards with a blue edge: role on top, names underneath."),
+    ("Get in touch", "Slate heading over a simple email form with a blue pill button."),
+    ("Where we train", "Map of the pitch on sand with a white card on top."),
+]
+DS_INTRO = ("The colours, type, spacing and building blocks behind fraservalleygaels.com. "
+            "Use this page to check a new section looks like the rest of the club’s site. Every text colour pair here meets WCAG 2.2 AA.")
+
+pattern("page-design-system", "Design system page", "Colours, type, spacing, buttons and sections of the club site, on one page.",
+        j(group(j(h(1, "Design system", "center"), divider(), p(DS_INTRO, "center")), bg="sand", pad=("50", "50")),
+          group(j(p("Foundations", cls="fvg-eyebrow"), h(2, "Colour", extra={"textColor": "slate"}),
+                  p("Club blue is the club. Sand is the quiet second ground. There is one light theme and no dark mode."),
+                  ul([swatch(*x) for x in SWATCHES], "fvg-swatches")),
+                pad=("60", "40"), layout={"type": "constrained", "contentSize": "1160px"}),
+          group(j(p("Foundations", cls="fvg-eyebrow"), h(2, "Type", extra={"textColor": "slate"}),
+                  p("One family, Roboto Condensed, served from the site in two weights: regular and bold. Headings are bold and blue. Labels are uppercase and tracked wide."),
+                  *[type_row(*x) for x in TYPE]),
+                pad=("40", "40"), layout={"type": "constrained", "contentSize": "1160px"}),
+          group(j(p("Foundations", cls="fvg-eyebrow"), h(2, "Spacing and shape", extra={"textColor": "slate"}),
+                  p("Spacing grows with the screen. Photos and panels have square corners. Anything you press, plus the header bar and logo badges, is a pill. No shadows, no gradients."),
+                  ul([(f"<strong>{n}</strong>{v}", "fvg-space") for n, v in SPACE], "fvg-spaces")),
+                pad=("40", "40"), layout={"type": "constrained", "contentSize": "1160px"}),
+          group(j(p("Components", cls="fvg-eyebrow"), h(2, "Buttons, labels and dividers", extra={"textColor": "slate"}),
+                  p("Buttons are short and start with a verb. The eyebrow label sits above a heading, and the short blue divider sits under a page heading."),
+                  button("Join the team", "/contact-us/"),
+                  p("Eyebrow label", cls="fvg-eyebrow"), divider(),
+                  p("Focus: every link, button and field shows a 3px blue outline (white on blue or night backgrounds) when you move to it with the keyboard.")),
+                bg="sand", pad=("50", "50"), layout={"type": "constrained", "contentSize": "1160px"}),
+          group(j(p("Building blocks", cls="fvg-eyebrow"), h(2, "Sections", extra={"textColor": "slate"}),
+                  p("Every page is built from these locked sections. In the editor, find them under Patterns, Fraser Valley sections. Words and photos can change; the layout can’t break."),
+                  ul([f"<strong>{n}</strong>{d}" for n, d in SECTIONS], "fvg-roles")),
+                pad=("60", "40"), layout={"type": "constrained", "contentSize": "1160px"}),
+          group(j(p("Writing", cls="fvg-eyebrow"), h(2, "Voice and accessibility", extra={"textColor": "slate"}),
+                  ul(["Friendly, direct, community first. Always say both teams: women’s and men’s.",
+                      "Sentence case for headings. Curly apostrophes, and the middle dot · as a separator.",
+                      "No exclamation marks, emoji or hype words.",
+                      "Every photo gets alt text that says what is in it.",
+                      "Text meets WCAG 2.2 AA: at least 4.5:1, or 3:1 for large text. Form borders and other controls are at least 3:1.",
+                      "Motion is gentle, and switches off for anyone who prefers less motion."])),
+                pad=("40", "60"), layout={"type": "constrained", "contentSize": "1160px"})),
+        ("fvg-pages",), " * Block Types: core/post-content\n * Post Types: page\n * Template Types: page\n")
 
 # ---------- Page patterns ----------
 def ref(slug):
@@ -317,11 +423,11 @@ def ref(slug):
 PAGE_HDR = " * Block Types: core/post-content\n * Post Types: page\n * Template Types: front-page, page\n"
 pattern("page-home", "Home page", "The full home page: intro, honours strip, banner, mission, stories and sponsors.",
         j(*[ref(s) for s in ["intro", "honours-strip", "banner", "pillars", "stories", "sponsors"]]), ("fvg-pages",), PAGE_HDR)
-pattern("page-history", "History page", "History intro and the team photo timeline.",
-        j(ref("history-intro"), ref("history-timeline")), ("fvg-pages",), PAGE_HDR)
+pattern("page-history", "History page", "History intro and the team photo slider.",
+        j(ref("history-intro"), ref("history-slider")), ("fvg-pages",), PAGE_HDR)
 pattern("page-committee", "Committee page", "Committee intro and the role cards.",
         j(ref("committee-intro"), ref("committee-roles")), ("fvg-pages",), PAGE_HDR)
-pattern("page-contact", "Contact page", "Get in touch and where we train.",
+pattern("page-contact", "Contact page", "Email form and the map of where we train, like the original site.",
         j(ref("contact"), ref("training-location")), ("fvg-pages",), PAGE_HDR)
 
 os.makedirs(OUT, exist_ok=True)
