@@ -3,7 +3,7 @@
  * Title: History page
  * Slug: fvg/page-history
  * Categories: fvg-pages
- * Description: History intro and the team photo timeline.
+ * Description: History intro and the team photo slider.
  * Block Types: core/post-content
  * Post Types: page
  * Template Types: front-page, page
@@ -14,4 +14,4 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:pattern {"slug":"fvg/history-intro"} /-->
 
-<!-- wp:pattern {"slug":"fvg/history-timeline"} /-->
+<!-- wp:pattern {"slug":"fvg/history-slider"} /-->
