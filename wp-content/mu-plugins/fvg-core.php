@@ -415,3 +415,18 @@ add_shortcode(
 		);
 	}
 );
+
+/* -------------------------------------------------------------------------
+ * 6. Security rules (keep these on; see CLAUDE.md).
+ *    - No code editing from the dashboard: the Theme File Editor and Plugin
+ *      File Editor are removed, so a stolen admin login can't add code there.
+ *      Code changes go through GitHub. Plugin updates still work.
+ *    - Plugins and translations update themselves, so known holes get closed
+ *      quickly. WordPress already installs its own security releases.
+ * ---------------------------------------------------------------------- */
+if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
+	define( 'DISALLOW_FILE_EDIT', true );
+}
+add_filter( 'auto_update_plugin', '__return_true' );
+add_filter( 'auto_update_translation', '__return_true' );
+add_filter( 'allow_minor_auto_core_updates', '__return_true' );

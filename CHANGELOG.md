@@ -17,6 +17,9 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `wp fvg seed` to build the main pages on a fresh site.
 - A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
 
+- Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
+- A CLAUDE.md file with the site's security rules.
+
 ### Changed
 - Fonts are served from the site itself, and only two weights load.
 - Images are WebP and sized for the space they fill; new uploads are saved as WebP.
