@@ -14,7 +14,12 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Editor guard-rails for non-admins: a short list of blocks, no raw HTML editing, no off-brand patterns.
 - Gentle scroll-in motion that switches off for anyone who prefers less motion.
 - A one-click WordPress Playground preview and a hand-started deploy to Flywheel (staging first).
-- `wp fvg seed` to build the four main pages on a fresh site.
+- `wp fvg seed` to build the main pages on a fresh site.
+- A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
+
+- Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
+- Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
+- A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
 
 ### Changed
 - Fonts are served from the site itself, and only two weights load.
@@ -29,6 +34,12 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - On phones the crest now hangs from the middle of the header bar, like the original site, with the menu button on the right.
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.
+- The history page is a slider again, like the original: one big team photo at a time with the next one peeking in, a blue bar with the year badge, the team name and caption underneath, and arrow buttons with a "1 of 14" count. You can also swipe or use the arrow keys. It has all 14 photos from the original (it had 8 small ones in a grid) and the original captions.
+- The history slider always fits the screen height: each photo is shown whole (never cropped) and as big as fits, with the year, team name, caption and count underneath, and the left and right arrows sit either side of the photo, level with its middle. On phones held upright, photos are sized by the screen width so there's no empty space above them.
+- History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
+- The contact page looks like the original again: a "Get in touch" heading over a form (name, email, message, blue pill Submit button), then a map of the pitch on sand with a white "Training, Kitsilano" card on top. The form emails info@fraservalleygaels.com with no form plugin, and the map is a single OpenStreetMap frame that only loads when you scroll to it, with no map scripts.
+- Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
 
 ### Removed
+- The team photo grid on the history page, replaced by the slider.
 - jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.

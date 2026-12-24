@@ -1,0 +1,293 @@
+<?php
+/**
+ * Title: Design system page
+ * Slug: fvg/page-design-system
+ * Categories: fvg-pages
+ * Description: Colours, type, spacing, buttons and sections of the club site, on one page.
+ * Block Types: core/post-content
+ * Post Types: page
+ * Template Types: page
+ * Viewport Width: 1400
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"backgroundColor":"sand","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":1,"textAlign":"center"} -->
+<h1 class="wp-block-heading has-text-align-center">Design system</h1>
+<!-- /wp:heading -->
+
+<!-- wp:separator {"className":"fvg-divider"} -->
+<hr class="wp-block-separator has-alpha-channel-opacity fvg-divider"/>
+<!-- /wp:separator -->
+
+<!-- wp:paragraph {"align":"center"} -->
+<p class="has-text-align-center">The colours, type, spacing and building blocks behind fraservalleygaels.com. Use this page to check a new section looks like the rest of the club’s site. Every text colour pair here meets WCAG 2.2 AA.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Foundations</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate"} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Colour</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Club blue is the club. Sand is the quiet second ground. There is one light theme and no dark mode.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"fvg-swatches"} -->
+<ul class="wp-block-list fvg-swatches"><!-- wp:list-item {"className":"fvg-swatch is-blue"} -->
+<li class="fvg-swatch is-blue"><strong>Club blue</strong><code>#094D8B</code> <span>Headings, links, buttons, header bar, honours strip. 8.6:1 on white, 7.9:1 on sand.</span></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-swatch is-blue-dark"} -->
+<li class="fvg-swatch is-blue-dark"><strong>Deep blue</strong><code>#06345E</code> <span>Button hover. White text on it is 12.6:1. Never use as text on club blue (1.5:1).</span></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-swatch is-sand"} -->
+<li class="fvg-swatch is-sand"><strong>Sand</strong><code>#F6F5F2</code> <span>The quiet second background: intros, header band, sponsor and map sections.</span></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-swatch is-white"} -->
+<li class="fvg-swatch is-white"><strong>White</strong><code>#FFFFFF</code> <span>Main background, and text on blue and night.</span></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-swatch is-ink"} -->
+<li class="fvg-swatch is-ink"><strong>Ink</strong><code>#29292B</code> <span>Body text. 14.5:1 on white, 13.3:1 on sand.</span></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-swatch is-slate"} -->
+<li class="fvg-swatch is-slate"><strong>Slate</strong><code>#4A4A50</code> <span>Story headings and captions. 8.8:1 on white, 8.1:1 on sand.</span></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-swatch is-rule"} -->
+<li class="fvg-swatch is-rule"><strong>Rule grey</strong><code>#CACACA</code> <span>Decorative lines only, such as sponsor tile borders. 1.6:1 on white, so never for text or form borders.</span></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-swatch is-night"} -->
+<li class="fvg-swatch is-night"><strong>Night</strong><code>#040707</code> <span>Copyright bar only. White text on it is 20.2:1.</span></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Foundations</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate"} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Type</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>One family, Roboto Condensed, served from the site in two weights: regular and bold. Headings are bold and blue. Labels are uppercase and tracked wide.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Page heading</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"xx-large"} -->
+<p class="fvg-type-sample has-xx-large-font-size">Established in 2014</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Section heading</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"x-large"} -->
+<p class="fvg-type-sample has-x-large-font-size">Our sponsors</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Large</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"large"} -->
+<p class="fvg-type-sample has-large-font-size">Mission</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Body</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"medium"} -->
+<p class="fvg-type-sample has-medium-font-size">We are more than a football team, we are a community.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Small</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"small"} -->
+<p class="fvg-type-sample has-small-font-size">Training is typically based in Kitsilano.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Foundations</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate"} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Spacing and shape</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Spacing grows with the screen. Photos and panels have square corners. Anything you press, plus the header bar and logo badges, is a pill. No shadows, no gradients.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"fvg-spaces"} -->
+<ul class="wp-block-list fvg-spaces"><!-- wp:list-item {"className":"fvg-space"} -->
+<li class="fvg-space"><strong>XS</strong>0.5rem</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-space"} -->
+<li class="fvg-space"><strong>S</strong>1rem</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-space"} -->
+<li class="fvg-space"><strong>M</strong>1.5–2rem</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-space"} -->
+<li class="fvg-space"><strong>L</strong>2–3.75rem</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-space"} -->
+<li class="fvg-space"><strong>XL</strong>3–6.25rem</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-space"} -->
+<li class="fvg-space"><strong>XXL</strong>4–7.5rem</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"backgroundColor":"sand","layout":{"type":"constrained","contentSize":"1160px"}} -->
+<section class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Components</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate"} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Buttons, labels and dividers</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Buttons are short and start with a verb. The eyebrow label sits above a heading, and the short blue divider sits under a page heading.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"left"}} -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact-us/">Join the team</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Eyebrow label</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:separator {"className":"fvg-divider"} -->
+<hr class="wp-block-separator has-alpha-channel-opacity fvg-divider"/>
+<!-- /wp:separator -->
+
+<!-- wp:paragraph -->
+<p>Focus: every link, button and field shows a 3px blue outline (white on blue or night backgrounds) when you move to it with the keyboard.</p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Building blocks</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate"} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Sections</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Every page is built from these locked sections. In the editor, find them under Patterns, Fraser Valley sections. Words and photos can change; the layout can’t break.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"fvg-roles"} -->
+<ul class="wp-block-list fvg-roles"><!-- wp:list-item -->
+<li><strong>Page intro with headline</strong>Big heading, short blue divider and centred text on sand.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Honours strip</strong>Blue strip of titles: year, team and level on top, competition underneath, with the competition’s logo.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Full-width banner photo</strong>Edge-to-edge photo that settles in with a slight zoom.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Mission, vision and values</strong>Three sand cards with a blue icon each.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Photo and text rows (50/50)</strong>4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Our sponsors</strong>Grey logos on white tiles that turn to colour on hover.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Team photo slider</strong>Big team photos you slide through, with the year on a blue badge.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Committee roles</strong>Sand cards with a blue edge: role on top, names underneath.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Get in touch</strong>Slate heading over a simple email form with a blue pill button.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Where we train</strong>Map of the pitch on sand with a white card on top.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<p class="fvg-eyebrow">Writing</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate"} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Voice and accessibility</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Friendly, direct, community first. Always say both teams: women’s and men’s.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Sentence case for headings. Curly apostrophes, and the middle dot · as a separator.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>No exclamation marks, emoji or hype words.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Every photo gets alt text that says what is in it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Text meets WCAG 2.2 AA: at least 4.5:1, or 3:1 for large text. Form borders and other controls are at least 3:1.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Motion is gentle, and switches off for anyone who prefers less motion.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->

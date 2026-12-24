@@ -101,6 +101,7 @@ function fvg_description() {
 		'history'    => 'Fraser Valley Gaels was founded in 2014, the second Gaelic football club in Vancouver. See our teams and titles from every season.',
 		'committee'  => 'Meet the volunteer committee who run Fraser Valley Gaels, a Gaelic football club in Vancouver run by players, for players.',
 		'contact-us' => 'Moving to Vancouver or looking to meet people? Contact Fraser Valley Gaels about joining our Gaelic football club. We train in Kitsilano.',
+		'design-system' => 'The colours, type, spacing and sections behind the Fraser Valley Gaels website.',
 	);
 	if ( is_front_page() ) {
 		$post = get_queried_object();
@@ -256,7 +257,8 @@ function fvg_seed_pages( $log ) {
 		'home'       => array( 'Home', 'fvg/page-home' ),
 		'history'    => array( 'History', 'fvg/page-history' ),
 		'committee'  => array( 'Committee', 'fvg/page-committee' ),
-		'contact-us' => array( 'Contact Us', 'fvg/page-contact' ),
+		'contact-us'    => array( 'Contact Us', 'fvg/page-contact' ),
+		'design-system' => array( 'Design system', 'fvg/page-design-system' ),
 	);
 	$reg = WP_Block_Patterns_Registry::get_instance();
 	foreach ( $pages as $slug => $p ) {
@@ -301,3 +303,221 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		}
 	);
 }
+
+/* -------------------------------------------------------------------------
+ * 5. Contact page: a light email form and a map of the training pitch.
+ *    Replaces WPForms and WP Google Maps on the front end. The form posts to
+ *    admin-post.php and emails the club; the map is one lazy-loaded
+ *    OpenStreetMap frame, with no map scripts on the page.
+ * ---------------------------------------------------------------------- */
+/**
+ * Where contact messages go. Change with the fvg_contact_to filter.
+ *
+ * @return string
+ */
+function fvg_contact_to() {
+	return apply_filters( 'fvg_contact_to', 'info@fraservalleygaels.com' );
+}
+
+add_shortcode(
+	'fvg_contact_form',
+	function () {
+		$sent   = isset( $_GET['fvg-sent'] ) ? sanitize_key( wp_unslash( $_GET['fvg-sent'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$notice = '';
+		if ( 'yes' === $sent ) {
+			$notice = '<p class="fvg-form__notice" role="status">' . esc_html__( 'Thanks, your message is on its way. Someone from the committee will get back to you.', 'fvg' ) . '</p>';
+		} elseif ( 'no' === $sent ) {
+			$notice = '<p class="fvg-form__notice is-error" role="alert">' . sprintf(
+				/* translators: %s: club email address */
+				esc_html__( 'Sorry, that didn’t send. Please check every field is filled in, or email us at %s.', 'fvg' ),
+				'<a href="mailto:' . esc_attr( fvg_contact_to() ) . '">' . esc_html( fvg_contact_to() ) . '</a>'
+			) . '</p>';
+		}
+		$req = '<span class="fvg-form__req" aria-hidden="true">*</span>';
+		ob_start();
+		?>
+		<form class="fvg-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<?php echo $notice; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<p class="fvg-form__field">
+				<label for="fvg-name"><?php esc_html_e( 'Name', 'fvg' ); ?> <?php echo $req; // phpcs:ignore ?></label>
+				<input id="fvg-name" name="fvg_name" type="text" autocomplete="name" required maxlength="120">
+			</p>
+			<p class="fvg-form__field">
+				<label for="fvg-email"><?php esc_html_e( 'Email', 'fvg' ); ?> <?php echo $req; // phpcs:ignore ?></label>
+				<input id="fvg-email" name="fvg_email" type="email" autocomplete="email" required maxlength="200">
+			</p>
+			<p class="fvg-form__field">
+				<label for="fvg-message"><?php esc_html_e( 'Comment or message', 'fvg' ); ?> <?php echo $req; // phpcs:ignore ?></label>
+				<textarea id="fvg-message" name="fvg_message" rows="8" required maxlength="5000"></textarea>
+			</p>
+			<p class="fvg-form__hp" aria-hidden="true">
+				<label for="fvg-website">Leave this empty</label>
+				<input id="fvg-website" name="fvg_website" type="text" tabindex="-1" autocomplete="off">
+			</p>
+			<input type="hidden" name="action" value="fvg_contact">
+			<input type="hidden" name="fvg_back" value="<?php echo esc_url( get_permalink() ); ?>">
+			<?php wp_nonce_field( 'fvg_contact', 'fvg_nonce' ); ?>
+			<p class="fvg-form__hint"><?php esc_html_e( 'Fields marked * are required.', 'fvg' ); ?></p>
+			<button type="submit" class="wp-element-button"><?php esc_html_e( 'Submit', 'fvg' ); ?></button>
+		</form>
+		<?php
+		return ob_get_clean();
+	}
+);
+
+/**
+ * Send a contact message, then go back to the page with a thank-you or an error.
+ */
+function fvg_handle_contact() {
+	$back = isset( $_POST['fvg_back'] ) ? esc_url_raw( wp_unslash( $_POST['fvg_back'] ) ) : home_url( '/contact-us/' );
+	$back = wp_validate_redirect( $back, home_url( '/contact-us/' ) );
+	$ok   = false;
+	if ( isset( $_POST['fvg_nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['fvg_nonce'] ) ), 'fvg_contact' ) ) {
+		$name  = sanitize_text_field( wp_unslash( $_POST['fvg_name'] ?? '' ) );
+		$email = sanitize_email( wp_unslash( $_POST['fvg_email'] ?? '' ) );
+		$msg   = sanitize_textarea_field( wp_unslash( $_POST['fvg_message'] ?? '' ) );
+		$trap  = sanitize_text_field( wp_unslash( $_POST['fvg_website'] ?? '' ) );
+		if ( '' !== $trap ) {
+			$ok = true; // A bot filled the hidden field: pretend it worked, send nothing.
+		} elseif ( $name && is_email( $email ) && $msg ) {
+			$ok = wp_mail(
+				fvg_contact_to(),
+				sprintf( 'Website message from %s', $name ),
+				"Name: {$name}\nEmail: {$email}\n\n{$msg}\n",
+				array( 'Reply-To: ' . $name . ' <' . $email . '>' )
+			);
+		}
+	}
+	wp_safe_redirect( add_query_arg( 'fvg-sent', $ok ? 'yes' : 'no', $back ) . '#fvg-name' );
+	exit;
+}
+add_action( 'admin_post_nopriv_fvg_contact', 'fvg_handle_contact' );
+add_action( 'admin_post_fvg_contact', 'fvg_handle_contact' );
+
+add_shortcode(
+	'fvg_map',
+	function () {
+		$lat = 49.2431792;
+		$lng = -123.159205;
+		$src = sprintf(
+			'https://www.openstreetmap.org/export/embed.html?bbox=%1$F%%2C%2$F%%2C%3$F%%2C%4$F&layer=mapnik&marker=%5$F%%2C%6$F',
+			$lng - 0.03,
+			$lat - 0.012,
+			$lng + 0.03,
+			$lat + 0.012,
+			$lat,
+			$lng
+		);
+		return sprintf(
+			'<div class="fvg-map__frame"><iframe src="%s" title="%s" loading="lazy" referrerpolicy="no-referrer"></iframe></div>',
+			esc_url( $src ),
+			esc_attr__( 'Map of the Prince of Wales football pitch in Kitsilano, Vancouver', 'fvg' )
+		);
+	}
+);
+
+/* -------------------------------------------------------------------------
+ * 6. Security rules (keep these on; see CLAUDE.md).
+ *    - No code editing from the dashboard: the Theme File Editor and Plugin
+ *      File Editor are removed, so a stolen admin login can't add code there.
+ *      Code changes go through GitHub. Plugin updates still work.
+ *    - Plugins and translations update themselves, so known holes get closed
+ *      quickly. WordPress already installs its own security releases.
+ * ---------------------------------------------------------------------- */
+if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
+	define( 'DISALLOW_FILE_EDIT', true );
+}
+add_filter( 'auto_update_plugin', '__return_true' );
+add_filter( 'auto_update_translation', '__return_true' );
+add_filter( 'allow_minor_auto_core_updates', '__return_true' );
+
+/*
+ * - Only trusted scripts run on the public site (Content Security Policy).
+ *   Every script WordPress prints gets a one-time nonce; a script without it,
+ *   such as one injected into a page or a database field, is blocked, and so
+ *   is any script from a site not listed below. To use a new outside service
+ *   (a booking widget, a video host), add its address to fvg_csp_sources().
+ *   The dashboard and editor are left alone so editing keeps working.
+ */
+
+/**
+ * The nonce for this page load.
+ *
+ * @return string
+ */
+function fvg_csp_nonce() {
+	static $nonce = null;
+	if ( null === $nonce ) {
+		$nonce = base64_encode( random_bytes( 18 ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+	}
+	return $nonce;
+}
+
+/**
+ * Outside addresses the site may load from, by type. Filterable with fvg_csp_sources.
+ *
+ * @return array<string, string[]>
+ */
+function fvg_csp_sources() {
+	return apply_filters(
+		'fvg_csp_sources',
+		array(
+			// Google Analytics.
+			'script'  => array( 'https://www.googletagmanager.com', 'https://www.google-analytics.com' ),
+			'connect' => array( 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com' ),
+			// Photos still on the live site's Media Library, Gravatar, analytics pixels.
+			'img'     => array( 'https://www.fraservalleygaels.com', '*.gravatar.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com' ),
+			// The training map, and video embeds volunteers can add.
+			'frame'   => array( 'https://www.openstreetmap.org', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com' ),
+		)
+	);
+}
+
+/**
+ * Whether this request gets the policy: public pages only.
+ *
+ * @return bool
+ */
+function fvg_csp_applies() {
+	return ! is_admin() && ! wp_doing_ajax() && ! wp_is_json_request() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! is_customize_preview() && ! isset( $_GET['preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+}
+
+$fvg_add_nonce = function ( $attributes ) {
+	if ( fvg_csp_applies() ) {
+		$attributes['nonce'] = fvg_csp_nonce();
+	}
+	return $attributes;
+};
+add_filter( 'wp_script_attributes', $fvg_add_nonce );
+add_filter( 'wp_inline_script_attributes', $fvg_add_nonce );
+
+add_action(
+	'send_headers',
+	function () {
+		if ( ! fvg_csp_applies() || headers_sent() ) {
+			return;
+		}
+		$src = fvg_csp_sources();
+		$csp = array(
+			"default-src 'self'",
+			"script-src 'self' 'nonce-" . fvg_csp_nonce() . "' " . implode( ' ', $src['script'] ),
+			"style-src 'self' 'unsafe-inline'",
+			"img-src 'self' data: " . implode( ' ', $src['img'] ),
+			"font-src 'self' data:",
+			"connect-src 'self' " . implode( ' ', $src['connect'] ),
+			'frame-src ' . implode( ' ', $src['frame'] ),
+			"form-action 'self'",
+			"frame-ancestors 'self'",
+			"base-uri 'self'",
+			"object-src 'none'",
+		);
+		if ( is_ssl() ) {
+			$csp[] = 'upgrade-insecure-requests';
+		}
+		header( 'Content-Security-Policy: ' . implode( '; ', $csp ) );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'X-Frame-Options: SAMEORIGIN' );
+		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()' );
+	}
+);

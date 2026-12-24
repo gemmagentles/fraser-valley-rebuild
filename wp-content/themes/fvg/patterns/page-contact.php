@@ -3,7 +3,7 @@
  * Title: Contact page
  * Slug: fvg/page-contact
  * Categories: fvg-pages
- * Description: Get in touch and where we train.
+ * Description: Email form and the map of where we train, like the original site.
  * Block Types: core/post-content
  * Post Types: page
  * Template Types: front-page, page
