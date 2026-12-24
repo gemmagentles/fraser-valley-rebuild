@@ -15,7 +15,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Gentle scroll-in motion that switches off for anyone who prefers less motion.
 - A one-click WordPress Playground preview and a hand-started deploy to Flywheel (staging first).
 - `wp fvg seed` to build the main pages on a fresh site.
-- A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. It's kept out of Google and isn't in the main menu.
+- A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
 
 ### Changed
 - Fonts are served from the site itself, and only two weights load.

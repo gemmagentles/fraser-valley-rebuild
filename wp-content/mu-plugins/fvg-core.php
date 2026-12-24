@@ -415,18 +415,3 @@ add_shortcode(
 		);
 	}
 );
-
-/* -------------------------------------------------------------------------
- * 6. The design system page is a reference for whoever edits the site,
- *    so keep it out of search results.
- * ---------------------------------------------------------------------- */
-add_filter(
-	'wp_robots',
-	function ( $robots ) {
-		if ( is_page( 'design-system' ) ) {
-			$robots['noindex'] = true;
-			$robots['follow']  = true;
-		}
-		return $robots;
-	}
-);
