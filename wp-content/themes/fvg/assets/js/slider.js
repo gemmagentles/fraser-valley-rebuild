@@ -3,7 +3,7 @@
  *
  * The slides are a plain row you can swipe or scroll (CSS scroll-snap), so the
  * photos still work if this file never loads. This adds previous and next
- * buttons, arrow-key support and a "3 of 14" count read out to screen readers.
+ * buttons either side of the photo, arrow-key support and a "3 of 14" count read out to screen readers.
  */
 ( function () {
 	'use strict';
@@ -32,16 +32,35 @@
 			s.setAttribute( 'aria-label', ( i + 1 ) + ' of ' + total );
 		} );
 
-		var bar = document.createElement( 'div' );
-		bar.className = 'fvg-slider__controls';
-		bar.innerHTML =
-			'<button type="button" class="fvg-slider__prev" aria-label="Previous photo">' + arrow + '</button>' +
-			'<p class="fvg-slider__count" aria-live="polite"></p>' +
-			'<button type="button" class="fvg-slider__next" aria-label="Next photo">' + arrow + '</button>';
-		track.insertAdjacentElement( 'afterend', bar );
-		var prev = bar.querySelector( '.fvg-slider__prev' );
-		var next = bar.querySelector( '.fvg-slider__next' );
-		var count = bar.querySelector( '.fvg-slider__count' );
+		var prev = document.createElement( 'button' );
+		prev.type = 'button';
+		prev.className = 'fvg-slider__prev';
+		prev.setAttribute( 'aria-label', 'Previous photo' );
+		prev.innerHTML = arrow;
+		var next = prev.cloneNode( true );
+		next.className = 'fvg-slider__next';
+		next.setAttribute( 'aria-label', 'Next photo' );
+		var count = document.createElement( 'p' );
+		count.className = 'fvg-slider__count';
+		count.setAttribute( 'aria-live', 'polite' );
+		slider.appendChild( prev );
+		slider.appendChild( next );
+		slider.appendChild( count );
+
+		// Keep the arrows level with the middle of the photo on screen.
+		function place() {
+			var media = slides[ current ].querySelector( 'img' ) || slides[ current ];
+			var r = media.getBoundingClientRect();
+			var h = r.height;
+			// The photo is fitted inside its box and sits on the blue bar, so find its real height.
+			if ( media.naturalWidth && media.naturalHeight ) {
+				h = Math.min( r.height, r.width * media.naturalHeight / media.naturalWidth );
+			}
+			var top = r.bottom - slider.getBoundingClientRect().top - h / 2;
+			if ( r.height > 0 ) {
+				slider.style.setProperty( '--fvg-nav-y', Math.round( top ) + 'px' );
+			}
+		}
 
 		function update( i ) {
 			current = i;
@@ -51,6 +70,7 @@
 			slides.forEach( function ( s, n ) {
 				s.classList.toggle( 'is-current', n === i );
 			} );
+			place();
 		}
 
 		function go( i ) {
@@ -98,6 +118,13 @@
 			}, 120 );
 		}, { passive: true } );
 
+		window.addEventListener( 'resize', place, { passive: true } );
+		slides.forEach( function ( s ) {
+			var im = s.querySelector( 'img' );
+			if ( im && ! im.complete ) {
+				im.addEventListener( 'load', place );
+			}
+		} );
 		update( 0 );
 	}
 

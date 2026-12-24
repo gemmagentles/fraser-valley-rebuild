@@ -96,28 +96,38 @@ img { height: auto; }
 
 .fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
 
-/* History: big team photos you slide through, like the original site's slider. */
-.fvg-slider { --fvg-slide: min(900px, 76vw); overflow-x: clip; }
-.fvg-slider__track { display: flex; gap: clamp(1.5rem, 7vw, 6rem); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-inline: calc((100% - var(--fvg-slide)) / 2); margin: 0 !important; }
+/* History: big team photos you slide through, like the original site's slider.
+   Rule: the whole slider fits the screen height, so a photo is never cut off and the
+   arrows are always in view. Photos are shown whole (never cropped), as big as fits. */
+.fvg-slider { --fvg-slide: min(1100px, 76vw); position: relative; overflow-x: clip; box-sizing: border-box; height: 100vh; height: 100svh; min-height: 320px; max-height: 1100px; padding-block: clamp(1rem, 3vh, 2rem) !important; display: flex; flex-direction: column; }
+.fvg-slider__track { flex: 1 1 auto; min-height: 0; display: flex; gap: clamp(1.5rem, 7vw, 6rem); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-inline: calc((100% - var(--fvg-slide)) / 2); margin: 0 !important; }
 .fvg-slider__track::-webkit-scrollbar { display: none; }
 .fvg-slider__track:focus-visible { outline-offset: -3px; }
-.fvg-slide { flex: 0 0 var(--fvg-slide); scroll-snap-align: center; margin: 0 !important; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.fvg-slide { flex: 0 0 var(--fvg-slide); height: 100%; min-height: 0; scroll-snap-align: center; margin: 0 !important; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .fvg-slide > * { margin-block: 0 !important; }
-.fvg-slide .wp-block-image { width: 100%; border-bottom: 16px solid var(--wp--preset--color--blue); }
-.fvg-slide .wp-block-image img { width: 100%; height: clamp(240px, calc(100vh - 250px), 640px); object-fit: cover; display: block; }
-.fvg-slide__year { position: relative; margin-top: -32px !important; padding: 0.1em 0.6em; background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); font-family: var(--wp--preset--font-family--roboto-condensed); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.5; }
-.fvg-slide h2 { margin-top: 1.25rem !important; color: var(--wp--preset--color--slate); }
-.fvg-slide__text { margin-top: 0.75rem !important; max-width: 40rem; color: var(--wp--preset--color--blue); font-size: 1.25rem; }
+.fvg-slide .wp-block-image { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 16px solid var(--wp--preset--color--blue); }
+.fvg-slide .wp-block-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.fvg-slide__year { position: relative; margin-top: -32px !important; padding: 0.1em 0.6em; background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); font-family: var(--wp--preset--font-family--roboto-condensed); font-weight: 700; font-size: clamp(1.25rem, 3vh, 2rem); line-height: 1.5; }
+.fvg-slide h2 { margin-top: clamp(0.5rem, 1.5vh, 1.25rem) !important; color: var(--wp--preset--color--slate); font-size: clamp(1.25rem, 3.2vh, 2.125rem) !important; line-height: 1.15; }
+.fvg-slide__text { margin-top: 0.5rem !important; max-width: 40rem; color: var(--wp--preset--color--blue); font-size: clamp(1rem, 2.2vh, 1.25rem); line-height: 1.35; }
 .fvg-slide:not(.is-current) { opacity: 0.55; transition: opacity .4s; }
 .fvg-slide.is-current { opacity: 1; }
-.fvg-slider__controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: var(--fvg-slide); margin: 2rem auto 0; }
-.fvg-slider__controls button { width: 48px; height: 48px; padding: 7px; border: 0; border-radius: 50%; background: none; color: var(--wp--preset--color--blue); cursor: pointer; }
-.fvg-slider__controls button svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+/* Arrows sit either side of the photo, level with its middle (the script sets --fvg-nav-y). */
+.fvg-slider__prev, .fvg-slider__next { position: absolute; z-index: 2; top: var(--fvg-nav-y, 40%); transform: translateY(-50%); width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--wp--preset--color--white); color: var(--wp--preset--color--blue); cursor: pointer; }
+.fvg-slider__prev { left: max(0.5rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
+.fvg-slider__next { right: max(0.5rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
+.fvg-slider__prev svg, .fvg-slider__next svg { width: 100%; height: 100%; fill: currentColor; display: block; }
 .fvg-slider__prev svg { transform: rotate(180deg); }
-.fvg-slider__controls button:hover:not(:disabled) { color: var(--wp--preset--color--blue-dark); }
-.fvg-slider__controls button:disabled { opacity: 0.35; cursor: default; }
-.fvg-slider__count { margin: 0; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
-@media (max-width: 600px) { .fvg-slider { --fvg-slide: calc(100vw - 3rem); } .fvg-slider__track { gap: 1rem; } .fvg-slide .wp-block-image img { height: auto; aspect-ratio: 4 / 3; } }
+.fvg-slider__prev:hover:not(:disabled), .fvg-slider__next:hover:not(:disabled) { color: var(--wp--preset--color--blue-dark); }
+.fvg-slider__prev:disabled, .fvg-slider__next:disabled { opacity: 0.35; cursor: default; }
+.fvg-slider__count { flex: none; margin: clamp(0.5rem, 1.5vh, 1rem) 0 0 !important; text-align: center; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
+@media (max-width: 600px) { .fvg-slider { --fvg-slide: calc(100vw - 3rem); } .fvg-slider__track { gap: 1rem; } }
+/* Tall, narrow screens (phones held upright): width is the limit, so size photos by width and don't leave empty space above them. */
+@media (orientation: portrait) {
+	.fvg-slider { height: auto; min-height: 0; max-height: none; }
+	.fvg-slide { height: auto; }
+	.fvg-slide .wp-block-image { flex: none; aspect-ratio: 4 / 3; max-height: calc(100svh - 15rem); }
+}
 
 /* Contact form, like the original: blue labels, underlined fields, a pill button. */
 .fvg-contact h1 { font-weight: 400; }
