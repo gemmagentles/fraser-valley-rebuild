@@ -430,3 +430,94 @@ if ( ! defined( 'DISALLOW_FILE_EDIT' ) ) {
 add_filter( 'auto_update_plugin', '__return_true' );
 add_filter( 'auto_update_translation', '__return_true' );
 add_filter( 'allow_minor_auto_core_updates', '__return_true' );
+
+/*
+ * - Only trusted scripts run on the public site (Content Security Policy).
+ *   Every script WordPress prints gets a one-time nonce; a script without it,
+ *   such as one injected into a page or a database field, is blocked, and so
+ *   is any script from a site not listed below. To use a new outside service
+ *   (a booking widget, a video host), add its address to fvg_csp_sources().
+ *   The dashboard and editor are left alone so editing keeps working.
+ */
+
+/**
+ * The nonce for this page load.
+ *
+ * @return string
+ */
+function fvg_csp_nonce() {
+	static $nonce = null;
+	if ( null === $nonce ) {
+		$nonce = base64_encode( random_bytes( 18 ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+	}
+	return $nonce;
+}
+
+/**
+ * Outside addresses the site may load from, by type. Filterable with fvg_csp_sources.
+ *
+ * @return array<string, string[]>
+ */
+function fvg_csp_sources() {
+	return apply_filters(
+		'fvg_csp_sources',
+		array(
+			// Google Analytics.
+			'script'  => array( 'https://www.googletagmanager.com', 'https://www.google-analytics.com' ),
+			'connect' => array( 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com' ),
+			// Photos still on the live site's Media Library, Gravatar, analytics pixels.
+			'img'     => array( 'https://www.fraservalleygaels.com', '*.gravatar.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com' ),
+			// The training map, and video embeds volunteers can add.
+			'frame'   => array( 'https://www.openstreetmap.org', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com' ),
+		)
+	);
+}
+
+/**
+ * Whether this request gets the policy: public pages only.
+ *
+ * @return bool
+ */
+function fvg_csp_applies() {
+	return ! is_admin() && ! wp_doing_ajax() && ! wp_is_json_request() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! is_customize_preview() && ! isset( $_GET['preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+}
+
+$fvg_add_nonce = function ( $attributes ) {
+	if ( fvg_csp_applies() ) {
+		$attributes['nonce'] = fvg_csp_nonce();
+	}
+	return $attributes;
+};
+add_filter( 'wp_script_attributes', $fvg_add_nonce );
+add_filter( 'wp_inline_script_attributes', $fvg_add_nonce );
+
+add_action(
+	'send_headers',
+	function () {
+		if ( ! fvg_csp_applies() || headers_sent() ) {
+			return;
+		}
+		$src = fvg_csp_sources();
+		$csp = array(
+			"default-src 'self'",
+			"script-src 'self' 'nonce-" . fvg_csp_nonce() . "' " . implode( ' ', $src['script'] ),
+			"style-src 'self' 'unsafe-inline'",
+			"img-src 'self' data: " . implode( ' ', $src['img'] ),
+			"font-src 'self' data:",
+			"connect-src 'self' " . implode( ' ', $src['connect'] ),
+			'frame-src ' . implode( ' ', $src['frame'] ),
+			"form-action 'self'",
+			"frame-ancestors 'self'",
+			"base-uri 'self'",
+			"object-src 'none'",
+		);
+		if ( is_ssl() ) {
+			$csp[] = 'upgrade-insecure-requests';
+		}
+		header( 'Content-Security-Policy: ' . implode( '; ', $csp ) );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'X-Frame-Options: SAMEORIGIN' );
+		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()' );
+	}
+);

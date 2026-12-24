@@ -18,7 +18,8 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
 
 - Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
-- A CLAUDE.md file with the site's security rules.
+- Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
+- A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
 
 ### Changed
 - Fonts are served from the site itself, and only two weights load.
