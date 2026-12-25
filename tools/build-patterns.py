@@ -188,7 +188,7 @@ pattern("accolades", "Season accolades", "Headings and lists of the season’s t
               bg="sand", pad=("20", "50"), cls="fvg-accolades"))
 
 pattern("honours-strip", "Honours strip", "A trophy heading bar above a blue strip of recent titles, sitting on top of the banner photo.",
-        group(j(group(h(2, "Trophies we’ve won", "center"), bg="blue-dark", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
+        group(j(group(h(2, "Well done to our latest teams who won", "center"), bg="blue-dark", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
                 ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2025 · Men’s Senior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Men’s Intermediate</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),

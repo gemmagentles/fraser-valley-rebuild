@@ -21,7 +21,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
 - A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
-- A "Trophies we’ve won" heading bar on top of the home page’s titles, in deep blue with gold trophies and confetti, so it’s clear the club is celebrating its wins. The heading can be edited like any other text.
+- A "Well done to our latest teams who won" heading bar on top of the home page’s titles, in deep blue with gold trophies and confetti, so it’s clear the club is celebrating its wins. The heading can be edited like any other text.
 - The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It stays in view as you scroll on wider screens, except on pages with the photo slider, where it would cover the arrows. On tablets and phones they sit in the header bar.
 
 ### Changed
