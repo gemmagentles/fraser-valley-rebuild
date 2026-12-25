@@ -243,7 +243,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Committee roles</strong>Sand cards with a blue edge: role on top, names underneath.</li>
+<li><strong>Committee photo cards</strong>One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

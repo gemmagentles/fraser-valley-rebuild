@@ -27,6 +27,7 @@ Playground loads the theme from the `feature/rebuild-2027` branch and builds the
 
 - **Pages are built from sections.** In the editor, add a section from the "Fraser Valley sections" pattern category, or start a new page from a "Fraser Valley pages" layout.
 - **Sections are locked to their content.** Volunteers can change words, links and photos, but can't break the layout. Admins can unlock a section if a real layout change is needed.
+- **Committee photo cards:** click a photo and choose **Replace**, or click a name or role and type. Photos of any shape are cropped to fit. To add or remove a person, an admin opens **Document Overview**, selects "Committee photo cards", clicks **Edit pattern**, then on "Cards" chooses **Options > Unlock**, unticks everything and applies. Each "Committee member" can then be duplicated or deleted from its own Options menu.
 - **Non-admins get a short block list**, no HTML editing and no off-brand patterns from the internet.
 - **Page descriptions for Google** come from each page's Excerpt box. The four main pages have good defaults already.
 

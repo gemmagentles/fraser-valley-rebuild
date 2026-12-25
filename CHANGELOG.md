@@ -7,7 +7,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - A new block theme for Fraser Valley Gaels, built from native WordPress blocks instead of ACF blocks.
-- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee roles, contact and training location.
+- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee photo cards, contact and training location.
 - Whole-page starting points for Home, History, Committee and Contact Us.
 - Locked layouts: each section lets people change words and photos but not break the design.
 - A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
@@ -46,10 +46,13 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
 - The contact page looks like the original again: a "Get in touch" heading over a form (name, email, message, blue pill Submit button), then a map of the pitch on sand with a white "Training, Kitsilano" card on top. The form emails info@fraservalleygaels.com with no form plugin, and the map is a single OpenStreetMap frame that only loads when you scroll to it, with no map scripts.
 - Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
+- The committee page has photo cards again, like the original Cards with Captions component: photo on top, name and role on a blue panel underneath, four across on desktop, three on tablets and two on phones. There's one card per person, so shared roles are separate cards, and someone with two roles has both on one card. Anyone without a photo yet shows the original blank avatar.
+- The committee cards are locked more tightly than other sections: volunteers can change each photo, name and role, but can't delete, move or add to the cards, even through WordPress's "Edit pattern" button. Admins can unlock them to add or remove a card.
 - The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
 - The site no longer allows images from the old site's address.
 - The launch plan in the README is now a brand new WordPress install, so nothing from the hacked site's database, plugins, theme files or admin accounts comes across.
 
 ### Removed
+- The text-only committee role cards, replaced by the photo cards.
 - The team photo grid on the history page, replaced by the slider.
 - jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.
