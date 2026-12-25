@@ -12,34 +12,34 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"backgroundColor":"sand","layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":1,"textAlign":"center"} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"backgroundColor":"sand","layout":{"type":"constrained"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:heading {"level":1,"textAlign":"center","lock":{"move":true,"remove":true}} -->
 <h1 class="wp-block-heading has-text-align-center">Design system</h1>
 <!-- /wp:heading -->
 
-<!-- wp:separator {"className":"fvg-divider"} -->
+<!-- wp:separator {"className":"fvg-divider","lock":{"move":true,"remove":true}} -->
 <hr class="wp-block-separator has-alpha-channel-opacity fvg-divider"/>
 <!-- /wp:separator -->
 
-<!-- wp:paragraph {"align":"center"} -->
+<!-- wp:paragraph {"align":"center","lock":{"move":true,"remove":true}} -->
 <p class="has-text-align-center">The colours, type, spacing and building blocks behind fraservalleygaels.com. Use this page to check a new section looks like the rest of the club’s site. Every text colour pair here meets WCAG 2.2 AA.</p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Foundations</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textColor":"slate"} -->
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
 <h2 class="wp-block-heading has-slate-color has-text-color">Colour</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
 <p>Club blue is the club. Sand is the quiet second ground. There is one light theme and no dark mode.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"className":"fvg-swatches"} -->
+<!-- wp:list {"className":"fvg-swatches","lock":{"move":true,"remove":true}} -->
 <ul class="wp-block-list fvg-swatches"><!-- wp:list-item {"className":"fvg-swatch is-blue"} -->
 <li class="fvg-swatch is-blue"><strong>Club blue</strong><code>#094D8B</code> <span>Headings, links, buttons, header bar, honours strip. 8.6:1 on white, 7.9:1 on sand.</span></li>
 <!-- /wp:list-item -->
@@ -74,74 +74,74 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list --></section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Foundations</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textColor":"slate"} -->
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
 <h2 class="wp-block-heading has-slate-color has-text-color">Type</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
 <p>One family, Roboto Condensed, served from the site in two weights: regular and bold. Headings are bold and blue. Labels are uppercase and tracked wide.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Page heading</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"xx-large"} -->
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"xx-large","lock":{"move":true,"remove":true}} -->
 <p class="fvg-type-sample has-xx-large-font-size">Established in 2014</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Section heading</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"x-large"} -->
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"x-large","lock":{"move":true,"remove":true}} -->
 <p class="fvg-type-sample has-x-large-font-size">Our sponsors</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Large</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"large"} -->
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"large","lock":{"move":true,"remove":true}} -->
 <p class="fvg-type-sample has-large-font-size">Mission</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Body</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"medium"} -->
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"medium","lock":{"move":true,"remove":true}} -->
 <p class="fvg-type-sample has-medium-font-size">We are more than a football team, we are a community.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Small</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"small"} -->
+<!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"small","lock":{"move":true,"remove":true}} -->
 <p class="fvg-type-sample has-small-font-size">Training is typically based in Kitsilano.</p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Foundations</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textColor":"slate"} -->
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
 <h2 class="wp-block-heading has-slate-color has-text-color">Spacing and shape</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
 <p>Spacing grows with the screen. Photos and panels have square corners. Anything you press, plus the header bar and logo badges, is a pill. No shadows, no gradients.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"className":"fvg-spaces"} -->
+<!-- wp:list {"className":"fvg-spaces","lock":{"move":true,"remove":true}} -->
 <ul class="wp-block-list fvg-spaces"><!-- wp:list-item {"className":"fvg-space"} -->
 <li class="fvg-space"><strong>XS</strong>0.5rem</li>
 <!-- /wp:list-item -->
@@ -168,52 +168,52 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list --></section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"backgroundColor":"sand","layout":{"type":"constrained","contentSize":"1160px"}} -->
-<section class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"backgroundColor":"sand","layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Components</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textColor":"slate"} -->
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
 <h2 class="wp-block-heading has-slate-color has-text-color">Buttons, labels and dividers</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
 <p>Buttons are short and start with a verb. The eyebrow label sits above a heading, and the short blue divider sits under a page heading.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"left"}} -->
-<div class="wp-block-buttons"><!-- wp:button -->
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"left"},"lock":{"move":true,"remove":true}} -->
+<div class="wp-block-buttons"><!-- wp:button {"lock":{"move":true,"remove":true}} -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact-us/">Join the team</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
-<!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Eyebrow label</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:separator {"className":"fvg-divider"} -->
+<!-- wp:separator {"className":"fvg-divider","lock":{"move":true,"remove":true}} -->
 <hr class="wp-block-separator has-alpha-channel-opacity fvg-divider"/>
 <!-- /wp:separator -->
 
-<!-- wp:paragraph -->
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
 <p>Focus: every link, button and field shows a 3px blue outline (white on blue or night backgrounds) when you move to it with the keyboard.</p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Building blocks</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textColor":"slate"} -->
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
 <h2 class="wp-block-heading has-slate-color has-text-color">Sections</h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
 <p>Every page is built from these locked sections. In the editor, find them under Patterns, Fraser Valley sections. Words and photos can change; the layout can’t break.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"className":"fvg-roles"} -->
+<!-- wp:list {"className":"fvg-roles","lock":{"move":true,"remove":true}} -->
 <ul class="wp-block-list fvg-roles"><!-- wp:list-item -->
 <li><strong>Page intro with headline</strong>Big heading, short blue divider and centred text on sand.</li>
 <!-- /wp:list-item -->
@@ -256,16 +256,16 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list --></section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1160px"}} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"fvg-eyebrow"} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--60)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Writing</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textColor":"slate"} -->
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
 <h2 class="wp-block-heading has-slate-color has-text-color">Voice and accessibility</h2>
 <!-- /wp:heading -->
 
-<!-- wp:list -->
+<!-- wp:list {"lock":{"move":true,"remove":true}} -->
 <ul class="wp-block-list"><!-- wp:list-item -->
 <li>Friendly, direct, community first. Always say both teams: women’s and men’s.</li>
 <!-- /wp:list-item -->

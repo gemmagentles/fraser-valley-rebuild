@@ -2,13 +2,15 @@
 """Generates the theme's block patterns (wp-content/themes/fvg/patterns/*.php).
 
 Patterns are written as PHP so images can point at the theme folder.
-Every section is a Group with templateLock "contentOnly": volunteers can
-change words and pictures, but can't break the layout.
+Every section is a Group with templateLock "contentOnly", and lock_down() adds
+locks to what's inside: volunteers can change words and pictures, but can't
+delete a section or break its layout.
 
 Run: python3 tools/build-patterns.py
 """
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "wp-content", "themes", "fvg", "patterns")
@@ -86,12 +88,10 @@ def button(text, href, align="left"):
             f"<!-- /wp:button --></div>\n<!-- /wp:buttons -->")
 
 
-def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", lock=True, layout=None, tag="section", label=None, name=None, fixed=False, allowed=None):
+def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", lock=True, layout=None, tag="section", label=None, name=None, allowed=None):
     a = {"tagName": tag} if tag != "div" else {}
     if lock:
-        a["templateLock"] = lock if isinstance(lock, str) else "contentOnly"
-    if fixed:  # Can't be moved or deleted, even through "Edit pattern". Only admins can unlock it.
-        a["lock"] = {"move": True, "remove": True}
+        a["templateLock"] = "contentOnly"
     if allowed is not None:
         a["allowedBlocks"] = allowed
     if name:
@@ -167,6 +167,56 @@ def col(inner, bg=None, pad=None, valign=None, width=None, cls=None):
 
 def j(*parts):
     return "\n\n".join(parts)
+
+
+BLOCK = re.compile(r"<!-- (/?)wp:(\S+)(?: (\{.*?\}))? (/?)-->")
+
+
+def lock_down(markup, name=None):
+    """Lock every section so only admins can change its layout.
+
+    templateLock "contentOnly" isn't enough: WordPress shows everyone an "Edit pattern"
+    button that switches it off. So blocks also get a lock against moving and
+    deleting, and containers get templateLock "all" so nothing can be added or removed
+    inside. Repeated containers (cards, slides) rely on that alone: an admin unlocks
+    the grid once, then can duplicate or delete any of them.
+    Lists stay open, so volunteers can still add and remove list items.
+    """
+    text_sections = set()  # Where each section with its own paragraph starts.
+    stack = []
+    for m in BLOCK.finditer(markup):
+        if m[1]:
+            stack.pop()
+            continue
+        if len(stack) == 1 and m[2] == "paragraph":
+            text_sections.add(stack[0])
+        if not m[4]:
+            stack.append(m.start())
+
+    depth = 0
+
+    def one(m):
+        nonlocal depth
+        if m[1]:
+            depth -= 1
+            return m[0]
+        a = json.loads(m[3]) if m[3] else {}
+        if m[4]:  # Self-closing: a reference to another pattern.
+            return m[0]
+        container = m[2] in ("group", "columns", "column")
+        if depth < 2 or not (container or m[2] == "list-item"):
+            a["lock"] = {"move": True, "remove": True}
+        if depth == 0:
+            # Text can run to another paragraph. Nothing else can be added.
+            a["allowedBlocks"] = ["core/paragraph"] if m.start() in text_sections else []
+            if name:
+                a.setdefault("metadata", {"name": name})
+        elif container:
+            a["templateLock"] = "all"
+        depth += 1
+        return f"<!-- wp:{m[2]}{attrs(a)} -->"
+
+    return BLOCK.sub(one, markup)
 
 
 PAT = {}
@@ -287,7 +337,9 @@ def slide(y, t, cap, f, alt):
     parts = [img(f, alt), p(y, cls="fvg-slide__year"), h(2, t, "center", {"fontSize": "x-large"})]
     if cap:
         parts.append(p(cap, "center", cls="fvg-slide__text"))
-    return group(j(*parts), pad=None, cls="fvg-slide", align=None, lock=False, layout={"type": "default"}, tag="div")
+    return group(j(*parts), pad=None, cls="fvg-slide", align=None, lock=False, name=f"{y} {t}",
+                 allowed=["core/image", "core/heading"],  # As on the committee cards: Enter can't add stray text.
+                 layout={"type": "default"}, tag="div")
 
 
 HIST_INTRO = ("Thank you to all the past and present members of Fraser Valley. You made this club what it is, and every year it continues to grow. "
@@ -296,7 +348,7 @@ HIST_INTRO = ("Thank you to all the past and present members of Fraser Valley. Y
 pattern("history-intro", "History intro", "Page heading and thank-you text for the history page.",
         group(j(h(1, "Established in 2014", "center"), divider(), p(HIST_INTRO, "center")), bg="sand", pad=("50", "50"), cls="fvg-reveal"))
 pattern("history-slider", "Team photo slider", "Big team photos you slide through, with the year and team under each, like the original site.",
-        group(group(j(*[slide(*x) for x in HIST]), pad=None, cls="fvg-slider__track", align=None, lock=False,
+        group(group(j(*[slide(*x) for x in HIST]), pad=None, cls="fvg-slider__track", align=None, lock=False, name="Photos",
                     layout={"type": "default"}, tag="div"),
               pad=("60", "60"), cls="fvg-slider", label="Our teams through the years", layout={"type": "default"}))
 
@@ -327,7 +379,7 @@ COMMITTEE = [
 def person(name, role, photo, alt):
     return group(j(img(photo, alt, extra={"metadata": {"name": "Photo"}}), h(2, name, extra={"metadata": {"name": "Name"}}),
                    p(role, cls="fvg-card__role", name="Role")),
-                 pad=None, cls="fvg-card", align=None, lock="all", name="Committee member",
+                 pad=None, cls="fvg-card", align=None, lock=False, name="Committee member",
                  allowed=["core/image", "core/heading"],  # No paragraphs, so pressing Enter in a name can't add stray text.
                  layout={"type": "default"}, tag="div")
 
@@ -339,9 +391,9 @@ COM_INTRO = ("If you are looking for information about this Vancouver-based club
 pattern("committee-intro", "Committee intro", "Page heading and intro for the committee page.",
         group(j(h(1, "Introducing our 2026 committee", "center"), divider(), p(COM_INTRO, "center")), bg="sand", pad=("50", "50"), cls="fvg-reveal"))
 pattern("committee-cards", "Committee photo cards", "A card for each committee member: photo on top, name and role underneath, like the original site.",
-        group(group(j(*[person(*x) for x in COMMITTEE]), pad=None, cls="fvg-cards fvg-reveal", align=None, lock="all", fixed=True, name="Cards",
+        group(group(j(*[person(*x) for x in COMMITTEE]), pad=None, cls="fvg-cards fvg-reveal", align=None, lock=False, name="Cards",
                     layout={"type": "default"}, tag="div"),
-              pad=("60", "60"), label="Committee members", name="Committee photo cards", fixed=True, layout={"type": "constrained", "contentSize": "1160px"}))
+              pad=("60", "60"), label="Committee members", layout={"type": "constrained", "contentSize": "1160px"}))
 
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=Prince+of+Wales+Park+Vancouver+BC"
 
@@ -464,6 +516,7 @@ for f in os.listdir(OUT):
 for slug, (title, desc, body, cats, extra) in PAT.items():
     head = (f"<?php\n/**\n * Title: {title}\n * Slug: fvg/{slug}\n * Categories: {', '.join(cats)}\n * Description: {desc}\n"
             f"{extra} * Viewport Width: 1400\n */\n\ndefined( 'ABSPATH' ) || exit;\n?>\n")
+    body = lock_down(body, title if "fvg-sections" in cats else None)
     with open(os.path.join(OUT, f"{slug}.php"), "w") as fh:
         fh.write(head + body + "\n")
 print(len(PAT), "patterns written")
