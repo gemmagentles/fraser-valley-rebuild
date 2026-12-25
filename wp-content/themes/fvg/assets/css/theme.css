@@ -182,19 +182,27 @@ p, li { text-wrap: pretty; }
 .is-style-logo-tile:hover, .is-style-logo-tile:focus-within { border-color: var(--wp--preset--color--blue); }
 .is-style-logo-tile:hover img, .is-style-logo-tile:focus-within img { filter: none; }
 
-/* The open spot: looks like the logo tiles (white, thin grey line, grey until hover), and the whole box is a link to become a sponsor. */
-.fvg-logo-spot { box-sizing: border-box; width: 238px; aspect-ratio: 1; margin: 0 !important; }
-.fvg-logo-spot a { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; font-size: 1.375rem; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--slate); text-align: center; text-decoration: none; line-height: 1.25; transition: border-color .2s, color .3s; }
-/* "you" is the star: bold, bigger, on its own line. */
-.fvg-logo-spot strong { font-size: 2.75rem; line-height: 1; }
-.fvg-logo-spot em { margin-top: 0.875rem; font-size: 1.0625rem; font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
-.fvg-logo-spot a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); color: var(--wp--preset--color--blue); }
+/* The open spot: a made-up logo in the style of the real ones (grey until hover), and the whole box is a link to become a sponsor.
+   The words are real text over a badge shape, so they can be edited and read aloud. Sizes follow the box (1cqw is 1% of its width). */
+.fvg-logo-spot { container-type: inline-size; box-sizing: border-box; width: 238px; aspect-ratio: 1; margin: 0 !important; }
+.fvg-logo-spot a { position: relative; isolation: isolate; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 28cqw; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--white); text-align: center; text-decoration: none; text-transform: uppercase; font-size: max(0.75rem, 5.4cqw); font-weight: 700; line-height: 1.2; letter-spacing: 0.06em; --fvg-badge: var(--wp--preset--color--slate); transition: border-color .2s; }
+.fvg-logo-spot a::before { content: ""; position: absolute; z-index: -1; top: 13cqw; left: 50%; width: 55cqw; aspect-ratio: 116 / 128; transform: translateX(-50%); background: var(--fvg-badge); -webkit-mask: url("../images/sponsor-badge.svg") center / contain no-repeat; mask: url("../images/sponsor-badge.svg") center / contain no-repeat; transition: background-color .3s; }
+.fvg-logo-spot strong { font-size: 21cqw; line-height: 1; letter-spacing: 0.02em; }
+.fvg-logo-spot em { position: absolute; bottom: 10cqw; left: 0; right: 0; color: var(--fvg-badge); font-size: max(0.75rem, 5.5cqw); font-style: normal; letter-spacing: 0.12em; transition: color .3s; }
+.fvg-logo-spot a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); --fvg-badge: var(--wp--preset--color--blue); }
+/* Small boxes: a bigger badge, so its words stay readable. */
+@container (max-width: 200px) {
+	.fvg-logo-spot a { padding-top: 23cqw; letter-spacing: 0.02em; }
+	.fvg-logo-spot a::before { top: 6cqw; width: 64cqw; }
+	.fvg-logo-spot strong { font-size: 24cqw; }
+	.fvg-logo-spot em { bottom: 7cqw; }
+}
 
 /* The intro is as wide as the row of three boxes. */
 section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
 /* Tablets: the boxes shrink a little so all three stay in one row. */
-@media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } .fvg-logo-spot a { padding: 0.5rem; } }
+@media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } }
 
 /* History: big team photos you slide through, like the original site's slider.
    Rule: the whole slider fits the screen height, so a photo is never cut off and the
