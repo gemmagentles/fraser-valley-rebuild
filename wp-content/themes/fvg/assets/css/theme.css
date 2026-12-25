@@ -108,7 +108,7 @@ img { height: auto; }
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 /* A title can show the competition's own logo instead of the shield. */
-.fvg-honours li.has-award-logo::before { width: 44px; height: 44px; -webkit-mask: none; mask: none; border-radius: 50%; background: #fff center / cover no-repeat; }
+.fvg-honours li.has-award-logo::before { width: 44px; height: 44px; -webkit-mask: none; mask: none; border-radius: 50%; background: #fff center / cover no-repeat; box-shadow: 0 0 0 3px #ffc72c; }
 .fvg-honours li.award-west-coast-sevens::before { background-image: url("../images/award-west-coast-sevens.webp"); }
 .fvg-honours li.award-canadian-championship::before { background-image: url("../images/award-canadian-championship.webp"); }
 .fvg-honours li.award-vancouver-championship::before { background-image: url("../images/award-vancouver-championship.webp"); }
