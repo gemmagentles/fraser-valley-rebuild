@@ -17,6 +17,9 @@ img { height: auto; }
 @media (min-width: 900px) {
 	/* Like the original: the bar runs through the middle of the crest (centred on the bar, nudged 7px down). */
 	.fvg-header { padding-top: 110px !important; padding-bottom: 110px !important; }
+	/* The original's diagonal lines: a white V behind the bar and crest, with the sand sloping down from each side.
+	   The slope is the original's (227px down for every 950px across), and the point stops inside the header on very wide screens. */
+	.fvg-header::before { --fvg-v-side: 60px; --fvg-v-point: min(calc(var(--fvg-v-side) + 50vw * 0.239), 100%); content: ""; position: absolute; inset: 0; background: var(--wp--preset--color--white); clip-path: polygon(0 0, 100% 0, 100% var(--fvg-v-side), 50% var(--fvg-v-point), 0 var(--fvg-v-side)); pointer-events: none; }
 	.fvg-header__bar { justify-content: center !important; padding-inline: 2.5rem; }
 	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: calc(50% + 7px); transform: translate(-50%, -50%); line-height: 0; }
 	.fvg-header__bar .wp-block-site-logo img { width: 200px !important; height: auto; }
