@@ -5,10 +5,9 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 :where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--blue); outline-offset: 3px; }
 .has-blue-background-color :focus-visible, .has-night-background-color :focus-visible { outline-color: var(--wp--preset--color--white); }
 img { height: auto; }
-/* No orphan words: even out centred text and headings, and avoid short last lines elsewhere. functions.php also keeps the last two words together. */
-:is(h1, h2, h3), .has-text-align-center { text-wrap: balance; }
+/* No orphan words: even out headings, and avoid short last lines in text while still using the full width. functions.php also keeps the last two words together. */
+h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-p.has-text-align-center { text-wrap: balance; }
 .has-blue-background-color a:not(.wp-element-button), .has-night-background-color a:not(.wp-element-button) { color: var(--wp--preset--color--white); }
 
 /* ---------- Header ---------- */
@@ -190,6 +189,8 @@ p.has-text-align-center { text-wrap: balance; }
 .fvg-logo-spot em { font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
 .fvg-logo-spot a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); color: var(--wp--preset--color--blue); }
 
+/* The intro is as wide as the row of three boxes. */
+section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
 /* Tablets: the boxes shrink a little so all three stay in one row. */
 @media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } .fvg-logo-spot strong { font-size: 1.375rem; } .fvg-logo-spot a { padding: 0.5rem; } }
