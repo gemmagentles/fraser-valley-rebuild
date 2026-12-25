@@ -105,7 +105,7 @@ img { height: auto; }
 
 /* Heading bar on top of the honours strip. The heading starts at the page's left edge, in line with the titles below.
    One oversized, finely drawn cup, like an engraving, runs off the top, bottom and right of the bar. */
-.fvg-honours__bar { --fvg-cup: clamp(17rem, 50vw, 46rem); position: relative; display: flex; align-items: center; min-height: clamp(9rem, 15vw, 15rem); overflow: hidden; padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: var(--wp--preset--spacing--40) !important; }
+.fvg-honours__bar { --fvg-cup: clamp(17rem, 50vw, 46rem); position: relative; display: flex; align-items: center; min-height: clamp(9rem, 15vw, 15rem); overflow: hidden; padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
 .fvg-honours__bar::after { content: ""; position: absolute; inset-block: 0; right: calc(var(--fvg-cup) * -0.2); width: var(--fvg-cup); background: url("../images/trophy-engraving.svg") center top calc(var(--fvg-cup) * -0.06) / 100% auto no-repeat; opacity: 0.35; pointer-events: none; }
 .fvg-honours__bar h2 { position: relative; z-index: 1; max-width: none !important; margin: 0 !important; padding: 1.5rem 0; color: inherit; font-size: clamp(1.5rem, 1.2rem + 2vw, 2.5rem); text-wrap: balance; }
 /* On phones the heading takes two lines, and the cup starts where it ends. */
@@ -136,6 +136,15 @@ img { height: auto; }
 	.fvg-honours ul::-webkit-scrollbar { display: none; }
 	.fvg-honours ul:focus-visible { outline-color: currentColor; outline-offset: -3px; }
 	.fvg-honours li { flex: none; white-space: nowrap; }
+}
+
+/* When a banner photo follows, the titles lie over the top of it on see-through blue (40%).
+   The photo is darkened behind them, so white text keeps at least 4.5:1 contrast even on pale sky. Browsers that can't do that get a more solid blue. */
+.fvg-honours__strip { margin-block: 0 !important; padding-inline: var(--wp--style--root--padding-right) !important; }
+.fvg-honours:has(+ .fvg-banner) { position: relative; z-index: 1; }
+.fvg-honours:has(+ .fvg-banner) .fvg-honours__strip { position: absolute; top: 100%; left: 0; right: 0; margin-inline: 0 !important; background: rgb(9 77 139 / 0.85); }
+@supports (backdrop-filter: brightness(1)) or (-webkit-backdrop-filter: brightness(1)) {
+	.fvg-honours:has(+ .fvg-banner) .fvg-honours__strip { background: rgb(9 77 139 / 0.4); -webkit-backdrop-filter: brightness(0.55); backdrop-filter: brightness(0.55); }
 }
 
 /* Banner image touches the honours strip. */

@@ -197,13 +197,13 @@ pattern("accolades", "Season accolades", "Headings and lists of the season’s t
 
 pattern("honours-strip", "Honours strip", "A trophy heading bar above a blue strip of recent titles, sitting on top of the banner photo.",
         group(j(group(h(2, "Our latest competition wins"), bg="blue-dark", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
-                ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
+                group(ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2025 · Men’s Senior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Men’s Intermediate</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Men’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Women’s Junior</em>Canadian Championship", "has-award-logo award-canadian-championship"),
-                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")])),
-              bg="blue", text="white", pad=("0", "40"), cls="fvg-honours", label="Club honours",
+                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")]), pad=("40", "40"), cls="fvg-honours__strip", lock=False, tag="div", layout={"type": "constrained", "contentSize": "1160px"})),
+              bg="blue", text="white", pad=("0", "0"), cls="fvg-honours", label="Club honours",
               layout={"type": "constrained", "contentSize": "1160px"}))
 
 pattern("banner", "Full-width banner photo", "A full-width photo with a gentle settle-in motion.",
