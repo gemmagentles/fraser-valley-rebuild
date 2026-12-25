@@ -34,7 +34,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
 - Every title in the honours strip shows its competition’s own logo instead of a generic shield: Vancouver GAA for the Vancouver Championships, Canada GAA for the Canadian Championship, and the West Coast Sevens logo.
 - On phones the honours strip’s titles stay on one line that you slide with your finger, so the strip stays short however many titles the club adds.
-- The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), and every logo sits in its white circle with the same margin and a gold ring.
+- The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), and every logo sits in its white circle with the same margin and a solid, rich gold ring.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
 - On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
 - There's 25px less empty space between the crest and the page heading, and another 20px less on desktop.
