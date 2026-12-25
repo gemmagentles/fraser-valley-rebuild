@@ -38,6 +38,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The honours strip lies over the top of the trophy photo on see-through blue (40%). The photo is darkened behind it so the white text still passes WCAG AA contrast.
 - The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), centred under the heading, and every logo sits in its white circle with the same margin and a solid, rich gold ring.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
+- On phones and small tablets, where the footer is one column, everything in it is centred.
 - On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
 - Menu links have a line that slides in underneath from the left on hover or keyboard focus, and slides out to the right.
 - No orphan words: headings, paragraphs and list items never end with one word alone on the last line, at any screen size. This also covers anything volunteers add later.
