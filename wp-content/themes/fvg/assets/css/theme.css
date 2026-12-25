@@ -65,18 +65,21 @@ p, li { text-wrap: pretty; }
 .fvg-side .fvg-social .wp-block-social-link-anchor { width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; }
 @media (min-width: 900px) {
 	/* Vertical writing turns "Shop" sideways and stacks everything down the tab. 30px is the curve on the ends of the 60px menu bar. */
-	/* Rule: the tab is always centred on the screen's height. It has 20px of extra blue hidden off the edge, and slides out by that much on hover or keyboard focus. */
-	.fvg-header__bar .fvg-side { position: fixed; right: -20px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; display: flex; align-items: center; width: max-content; height: max-content; padding-bottom: 0.75rem; background: var(--wp--preset--color--blue); border-radius: 30px 0 0 30px; box-shadow: 0 0 0 2px var(--wp--preset--color--white); }
-	.fvg-header__bar .fvg-side:is(:hover, :has(:focus-visible)) { transform: translate(-20px, -50%); }
+	/* Rule: the tab is always centred on the screen's height. It has 20px of extra blue hidden off the edge. Only the part you hover or reach with the keyboard
+	   (Shop, Facebook or Instagram) pushes out by that much, so its blue gets 20px wider while the rest stays put. */
+	.fvg-header__bar .fvg-side { position: fixed; right: -20px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; display: flex; align-items: center; width: max-content; height: max-content; background: var(--wp--preset--color--blue); border-radius: 30px 0 0 30px; box-shadow: 0 0 0 2px var(--wp--preset--color--white); }
+	.fvg-side a { position: relative; background: var(--wp--preset--color--blue) !important; }
+	.fvg-side a:is(:hover, :focus-visible) { z-index: 1; transform: translateX(-20px) !important; box-shadow: 0 0 0 2px var(--wp--preset--color--white) !important; }
 	.fvg-shop .wp-block-button__link { padding: 1.375rem calc(0.5rem + 20px) 0.75rem 0.625rem; border-radius: 30px 0 0 0; font-size: 0.9375rem; line-height: 22px; }
 	.fvg-shop .wp-block-button__link::before { width: 22px; height: 22px; }
 	/* The push is the only hover effect. */
 	.fvg-shop .wp-block-button__link:hover { text-decoration: none; }
 	.fvg-side .fvg-social .wp-block-social-link:hover { transform: none; }
-	.fvg-side .fvg-social { padding: 0.25rem 20px 0 0; border-top: 1px solid rgb(255 255 255 / 0.5); }
-	.fvg-side .fvg-social .wp-block-social-link-anchor { width: 40px; height: 40px; }
+	.fvg-side .fvg-social { padding: 0; border-top: 1px solid rgb(255 255 255 / 0.5); }
+	.fvg-side .fvg-social .wp-block-social-link-anchor { box-sizing: border-box; width: 60px; height: 44px; padding: 4px 20px 0 0 !important; }
+	.fvg-side .fvg-social li:last-child .wp-block-social-link-anchor { height: 52px; padding: 0 20px 12px 0 !important; border-radius: 0 0 0 30px; }
 }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .fvg-header__bar .fvg-side { transition: transform .2s ease-out; } }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .fvg-header__bar .fvg-side a { transition: transform .2s ease-out; } }
 /* 60px side margins (the 40px tab plus its 20px push), so it never covers text, photos in the page or the slider's arrows. */
 @media (min-width: 900px) {
 	body { --wp--style--root--padding-left: 3.75rem; --wp--style--root--padding-right: 3.75rem; }
