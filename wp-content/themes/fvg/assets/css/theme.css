@@ -290,10 +290,18 @@ img { height: auto; }
 .fvg-banner img { animation: fvg-settle 1.4s ease-out both; }
 @supports (animation-timeline: view()) {
 	.is-style-reveal, .fvg-reveal > * { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+@keyframes fvg-slide-in { from { transform: translateX(var(--fvg-from)); } to { transform: none; } }
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
 }
 .wp-element-button, .wp-block-button__link { transition: background-color .2s, transform .2s; }
 .wp-element-button:hover, .wp-block-button__link:hover { transform: translateY(-2px); }
+	/* 50/50 rows: the photo slides in over its blue panel, from the side the panel comes from, while the words rise as usual. */
+	.fvg-reveal > .fvg-story { animation: none; }
+	.fvg-story > .wp-block-column:not(.fvg-story__media) { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+	.fvg-story .fvg-story__media { --fvg-from: 50vw; }
+	.fvg-story .fvg-story__media:first-child { --fvg-from: -50vw; }
+	@media (max-width: 781px) { .fvg-story .fvg-story__media { --fvg-from: 100vw; } .fvg-story .fvg-story__media:first-child { --fvg-from: -100vw; } }
+	.fvg-story .fvg-story__media .wp-block-image { animation: fvg-slide-in ease-out both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

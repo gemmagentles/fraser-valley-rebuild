@@ -12,7 +12,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Locked layouts: each section lets people change words and photos but not break the design.
 - A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
 - Editor guard-rails for non-admins: a short list of blocks, no raw HTML editing, no off-brand patterns.
-- Gentle scroll-in motion that switches off for anyone who prefers less motion.
+- Gentle scroll-in motion that switches off for anyone who prefers less motion. The 50/50 photos slide in over their blue panels, from the side each one sits on.
 - A one-click WordPress Playground preview and a hand-started deploy to Flywheel (staging first).
 - `wp fvg seed` to build the main pages on a fresh site.
 - A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
