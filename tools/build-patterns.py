@@ -453,7 +453,7 @@ SECTIONS = [
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
     ("Mission, vision and values", "Three sand cards with a blue icon each."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
-    ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a dashed “This could be you” box that links to becoming a sponsor."),
+    ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a matching “This could be you” box that links to becoming a sponsor."),
     ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
     ("Get in touch", "Slate heading over a simple email form with a blue pill button."),

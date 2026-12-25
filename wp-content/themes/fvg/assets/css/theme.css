@@ -183,12 +183,12 @@ p.has-text-align-center { text-wrap: balance; }
 .is-style-logo-tile:hover, .is-style-logo-tile:focus-within { border-color: var(--wp--preset--color--blue); }
 .is-style-logo-tile:hover img, .is-style-logo-tile:focus-within img { filter: none; }
 
-/* The open spot: the whole dashed box is a link to become a sponsor. */
+/* The open spot: looks like the logo tiles (white, thin grey line, grey until hover), and the whole box is a link to become a sponsor. */
 .fvg-logo-spot { box-sizing: border-box; width: 238px; aspect-ratio: 1; margin: 0 !important; }
-.fvg-logo-spot a { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem; border: 2px dashed var(--wp--preset--color--blue); text-align: center; text-decoration: none; line-height: 1.25; transition: background-color .2s, color .2s; }
+.fvg-logo-spot a { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--slate); text-align: center; text-decoration: none; line-height: 1.25; transition: border-color .2s, color .3s; }
 .fvg-logo-spot strong { display: block; max-width: 8em; font-size: 1.625rem; line-height: 1.2; text-wrap: balance; }
 .fvg-logo-spot em { font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
-.fvg-logo-spot a:is(:hover, :focus-visible) { background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); }
+.fvg-logo-spot a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); color: var(--wp--preset--color--blue); }
 
 .fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
 /* Tablets: the boxes shrink a little so all three stay in one row. */
