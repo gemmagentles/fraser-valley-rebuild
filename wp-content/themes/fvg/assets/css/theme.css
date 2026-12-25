@@ -30,10 +30,13 @@ img { height: auto; }
 	.fvg-header__bar .wp-block-navigation__container > li:nth-child(3) { margin-left: 120px; }
 }
 @media (max-width: 899px) {
-	/* Like the original: the crest hangs from the middle of the bar on phones too, with the menu button on the right. */
-	.fvg-header { padding-bottom: 130px !important; }
-	.fvg-header__bar { border-radius: 999px; padding: 0.375rem 0.75rem !important; justify-content: flex-end !important; }
-	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); }
+	/* The bar fills the top of the screen, edge to edge, with the crest in the sand below it. Shop is on the left and the menu button on the right. */
+	.fvg-header { --fvg-crest-gap: 1.75rem; padding: 0 0 calc(var(--fvg-crest-gap) + 149px) !important; }
+	/* The contact page is white under the header, so the crest needs some sand below it. */
+	body:has(.fvg-contact) .fvg-header { padding-bottom: calc(var(--fvg-crest-gap) * 2 + 149px) !important; }
+	.fvg-header__bar .wp-block-navigation__container { column-gap: 1.75rem; }
+	.fvg-header > .fvg-header__bar { max-width: none; margin-inline: 0 !important; border-radius: 0; padding: 0.375rem 0.75rem !important; justify-content: flex-end !important; }
+	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: calc(100% + var(--fvg-crest-gap)); transform: translateX(-50%); line-height: 0; }
 	.fvg-header__bar .wp-block-site-logo img { width: 140px !important; height: auto; }
 	.fvg-header__bar .wp-block-navigation__responsive-container-open { width: 48px; height: 48px; align-items: center; justify-content: center; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open { padding: 2rem; }
@@ -64,7 +67,6 @@ img { height: auto; }
 	.fvg-shop .wp-block-button__link:hover { transform: none; text-decoration: underline; text-underline-offset: 6px; }
 	.fvg-shop .wp-block-button__link:focus-visible { outline-color: var(--wp--preset--color--white); outline-offset: -3px; }
 }
-@media (max-width: 359px) { .fvg-shop .wp-block-button__link::before { display: none; } }
 
 /* ---------- Section details ---------- */
 .fvg-divider { width: 48px; height: 2px; margin-inline: auto !important; border: 0; background: var(--wp--preset--color--blue); opacity: 1; }
