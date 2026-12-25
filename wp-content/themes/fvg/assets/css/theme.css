@@ -80,6 +80,8 @@ img { height: auto; }
 /* Phones: Shop at the left end, the icons at the right, and the menu button in the corner. */
 @media (max-width: 599px) {
 	.fvg-header__bar .fvg-shop { position: absolute; left: 0.5rem; top: 50%; transform: translateY(-50%); }
+	.fvg-shop .wp-block-button__link { font-size: 1.125rem; line-height: 1.5; }
+	.fvg-shop .wp-block-button__link::before { width: 24px; height: 24px; }
 	.fvg-header__bar .wp-block-navigation { order: 1; }
 }
 
