@@ -104,7 +104,7 @@ def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", l
         a["ariaLabel"] = label
     style = {}
     if pad:
-        style = {"spacing": {"padding": {"top": "0" if pad[0] == "0" else f"var:preset|spacing|{pad[0]}", "bottom": f"var:preset|spacing|{pad[1]}"}}}
+        style = {"spacing": {"padding": {"top": "0" if pad[0] == "0" else f"var:preset|spacing|{pad[0]}", "bottom": "0" if pad[1] == "0" else f"var:preset|spacing|{pad[1]}"}}}
         a["style"] = style
     if bg:
         a["backgroundColor"] = bg
@@ -124,7 +124,7 @@ def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", l
         c.append("has-text-color")
     if bg:
         c.append("has-background")
-    st = f' style="padding-top:{'0' if pad[0] == '0' else f'var(--wp--preset--spacing--{pad[0]})'};padding-bottom:var(--wp--preset--spacing--{pad[1]})"' if pad else ""
+    st = f' style="padding-top:{'0' if pad[0] == '0' else f'var(--wp--preset--spacing--{pad[0]})'};padding-bottom:{'0' if pad[1] == '0' else f'var(--wp--preset--spacing--{pad[1]})'}"' if pad else ""
     al = f' aria-label="{label}"' if label else ""
     return f"<!-- wp:group{attrs(a)} -->\n<{tag} class=\"{' '.join(c)}\"{st}{al}>{inner}</{tag}>\n<!-- /wp:group -->"
 
@@ -246,14 +246,14 @@ pattern("accolades", "Season accolades", "Headings and lists of the season’s t
               bg="sand", pad=("20", "50"), cls="fvg-accolades"))
 
 pattern("honours-strip", "Honours strip", "A trophy heading bar above a blue strip of recent titles, sitting on top of the banner photo.",
-        group(j(group(h(2, "Well done to our latest teams who won", "center"), bg="blue-dark", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
-                ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
+        group(j(group(h(2, "Our latest competition wins", "center"), bg="blue", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
+                group(ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2025 · Men’s Senior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Men’s Intermediate</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Men’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Women’s Junior</em>Canadian Championship", "has-award-logo award-canadian-championship"),
-                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")])),
-              bg="blue", text="white", pad=("0", "40"), cls="fvg-honours", label="Club honours",
+                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")]), pad=("40", "40"), cls="fvg-honours__strip", lock=False, tag="div", layout={"type": "constrained", "contentSize": "1160px"})),
+              bg="blue", text="white", pad=("0", "0"), cls="fvg-honours", label="Club honours",
               layout={"type": "constrained", "contentSize": "1160px"}))
 
 pattern("banner", "Full-width banner photo", "A full-width photo with a gentle settle-in motion.",
@@ -261,7 +261,7 @@ pattern("banner", "Full-width banner photo", "A full-width photo with a gentle s
               pad=None, cls="fvg-banner", layout={"type": "default"}, tag="div"))
 
 def pillar(title, text, icon):
-    return col(j(h(2, title, "center", {"fontSize": "large"}), divider(), p(text, "center"),
+    return col(j(h(2, title, "center"), divider(), p(text, "center"),
                  img(icon, "", extra={"align": "center"}) .replace('class="wp-block-image size-full"', 'class="wp-block-image aligncenter size-full"')),
                bg="sand", pad="var:preset|spacing|50")
 
@@ -302,16 +302,18 @@ pattern("stories", "Club story rows", "Three alternating rows of photo and text,
 pattern("story-image-left", "Photo and text row", "One row: photo on the left, eyebrow, heading and text on the right.",
         group(story(*S_ABOUT, True), pad=("50", "50"), cls="fvg-reveal"))
 
-pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles; colour comes back on hover.",
+SPONSOR_LINK = "mailto:info@fraservalleygaels.com?subject=Sponsorship"
+pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles, plus an open spot that invites new sponsors.",
         group(j(h(2, "Our sponsors", "center"),
                 p("We would like to thank all our sponsors for helping us continue the great work we do in Fraser Valley.", "center"),
-                '<!-- wp:group {"className":"fvg-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->\n<div class="wp-block-group fvg-logos">'
+                '<!-- wp:group {"align":"wide","className":"fvg-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->\n<div class="wp-block-group alignwide fvg-logos">'
                 + j(img("sponsor-cls.webp", "Construction Labour Solutions", "is-style-logo-tile", {"linkDestination": "custom", "href": "https://constructionlaboursolutions.com/"})
                     .replace('<img ', '<a href="https://constructionlaboursolutions.com/"><img ').replace('/></figure>', '/></a></figure>'),
                     img("sponsor-dublin-calling.webp", "Dublin Calling Vancouver", "is-style-logo-tile", {"linkDestination": "custom", "href": "https://www.dublincalling.com/vancouver/home"})
-                    .replace('<img ', '<a href="https://www.dublincalling.com/vancouver/home"><img ').replace('/></figure>', '/></a></figure>'))
+                    .replace('<img ', '<a href="https://www.dublincalling.com/vancouver/home"><img ').replace('/></figure>', '/></a></figure>'),
+                    p(f'<a href="{SPONSOR_LINK}">This could be <strong>you</strong> <em>Become a sponsor</em></a>', cls="fvg-logo-spot"))
                 + "</div>\n<!-- /wp:group -->",
-                button("Become a sponsor", "mailto:info@fraservalleygaels.com?subject=Sponsorship", "center")),
+                button("Become a sponsor", SPONSOR_LINK, "center")),
               bg="sand", pad=("60", "60"), cls="fvg-reveal"))
 
 # (year, team, caption, image, alt).
@@ -451,7 +453,7 @@ SECTIONS = [
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
     ("Mission, vision and values", "Three sand cards with a blue icon each."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
-    ("Our sponsors", "Grey logos on white tiles that turn to colour on hover."),
+    ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a matching “This could be you” box that links to becoming a sponsor."),
     ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
     ("Get in touch", "Slate heading over a simple email form with a blue pill button."),

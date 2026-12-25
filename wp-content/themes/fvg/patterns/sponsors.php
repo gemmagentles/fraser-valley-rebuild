@@ -3,7 +3,7 @@
  * Title: Our sponsors
  * Slug: fvg/sponsors
  * Categories: fvg-sections
- * Description: Sponsor logos on white tiles; colour comes back on hover.
+ * Description: Sponsor logos on white tiles, plus an open spot that invites new sponsors.
  * Viewport Width: 1400
  */
 
@@ -18,14 +18,18 @@ defined( 'ABSPATH' ) || exit;
 <p class="has-text-align-center">We would like to thank all our sponsors for helping us continue the great work we do in Fraser Valley.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"className":"fvg-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"},"lock":{"move":true,"remove":true},"templateLock":"all"} -->
-<div class="wp-block-group fvg-logos"><!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"is-style-logo-tile","href":"https://constructionlaboursolutions.com/","lock":{"move":true,"remove":true}} -->
+<!-- wp:group {"align":"wide","className":"fvg-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"},"lock":{"move":true,"remove":true},"templateLock":"all"} -->
+<div class="wp-block-group alignwide fvg-logos"><!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"is-style-logo-tile","href":"https://constructionlaboursolutions.com/","lock":{"move":true,"remove":true}} -->
 <figure class="wp-block-image size-full is-style-logo-tile"><a href="https://constructionlaboursolutions.com/"><img src="<?php echo fvg_img( 'sponsor-cls.webp' ); ?>" alt="Construction Labour Solutions"/></a></figure>
 <!-- /wp:image -->
 
 <!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"is-style-logo-tile","href":"https://www.dublincalling.com/vancouver/home","lock":{"move":true,"remove":true}} -->
 <figure class="wp-block-image size-full is-style-logo-tile"><a href="https://www.dublincalling.com/vancouver/home"><img src="<?php echo fvg_img( 'sponsor-dublin-calling.webp' ); ?>" alt="Dublin Calling Vancouver"/></a></figure>
-<!-- /wp:image --></div>
+<!-- /wp:image -->
+
+<!-- wp:paragraph {"className":"fvg-logo-spot","lock":{"move":true,"remove":true}} -->
+<p class="fvg-logo-spot"><a href="mailto:info@fraservalleygaels.com?subject=Sponsorship">This could be <strong>you</strong> <em>Become a sponsor</em></a></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"lock":{"move":true,"remove":true}} -->

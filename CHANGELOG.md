@@ -12,7 +12,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Locked layouts: each section lets people change words and photos but not break the design.
 - A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
 - Editor guard-rails for non-admins: a short list of blocks, no raw HTML editing, no off-brand patterns.
-- Gentle scroll-in motion that switches off for anyone who prefers less motion.
+- Gentle scroll-in motion that switches off for anyone who prefers less motion. The 50/50 photos slide in over their blue panels, from the side each one sits on.
 - A one-click WordPress Playground preview and a hand-started deploy to Flywheel (staging first).
 - `wp fvg seed` to build the main pages on a fresh site.
 - A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
@@ -21,8 +21,9 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
 - A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
-- A "Well done to our latest teams who won" heading bar on top of the home page’s titles, in deep blue with a finely drawn trophy cup on each side, like an engraving, that fades into the bar, so it’s clear the club is celebrating its wins. The heading can be edited like any other text.
-- The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It stays in view as you scroll on wider screens, except on pages with the photo slider, where it would cover the arrows. On tablets and phones they sit in the header bar.
+- A slim "Our latest competition wins" heading bar on top of the home page’s titles, in the same blue as the menu bar with the heading in the centre, followed by a small line-drawn trophy that matches the Mission, Vision and Values icons, so it’s clear the club is celebrating its wins. It is the same size as the other section headings (a little smaller on phones, to stay on one line), so the main page heading is always the biggest. The heading can be edited like any other text.
+- A "Designed and Developed by Gemma Gentles" credit at the end of the copyright line in the footer, linking to Gemma's portfolio.
+- The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It always stays centred on the height of the screen, on every page, and the part you hover over or reach with the keyboard (Shop, Facebook or Instagram) pushes out by 20px while the rest stays put. Pages have slightly wider side margins on smaller desktop windows, so it never covers text or the photo slider's arrows. On tablets and phones they sit in the header bar.
 
 ### Changed
 - The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
@@ -34,10 +35,16 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
 - Every title in the honours strip shows its competition’s own logo instead of a generic shield: Vancouver GAA for the Vancouver Championships, Canada GAA for the Canadian Championship, and the West Coast Sevens logo.
 - On phones the honours strip’s titles stay on one line that you slide with your finger, so the strip stays short however many titles the club adds.
-- The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), and every logo sits in its white circle with the same margin and a gold ring.
+- The honours strip lies over the top of the trophy photo on see-through blue (40%). The photo is darkened behind it so the white text still passes WCAG AA contrast.
+- The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), centred under the heading, and every logo sits in its white circle with the same margin and a solid, rich gold ring.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
+- On phones and small tablets, where the footer is one column, everything in it is centred.
 - On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
-- There's 25px less empty space between the crest and the page heading.
+- Menu links have a line that slides in underneath from the left on hover or keyboard focus, and slides out to the right.
+- No orphan words: headings, paragraphs and list items never end with one word alone on the last line, at any screen size. This also covers anything volunteers add later.
+- The sponsor boxes are 20% smaller, with a third matching box where a round badge, the same size as Dublin Calling’s logo, says "This Could Be You" and links to become a sponsor.
+- The Mission, Vision and Values icons are 20% bigger, and their headings are the same size as the 50/50 headings.
+- There's 25px less empty space between the crest and the page heading, and another 20px less on desktop.
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - The pale diagonal lines behind the menu are back on desktop, like the original site: a white V behind the bar and crest, with sand sloping down from each side. Phones keep the plain sand background, as before.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.

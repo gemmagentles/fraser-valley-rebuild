@@ -5,6 +5,9 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 :where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--blue); outline-offset: 3px; }
 .has-blue-background-color :focus-visible, .has-night-background-color :focus-visible { outline-color: var(--wp--preset--color--white); }
 img { height: auto; }
+/* No orphan words: even out headings, and avoid short last lines in text while still using the full width. functions.php also keeps the last two words together. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 .has-blue-background-color a:not(.wp-element-button), .has-night-background-color a:not(.wp-element-button) { color: var(--wp--preset--color--white); }
 
 /* ---------- Header ---------- */
@@ -12,14 +15,19 @@ img { height: auto; }
 .fvg-header__bar { position: relative; min-height: 60px; border-radius: 999px; }
 .fvg-header__bar .wp-block-site-logo { margin: 0; }
 .fvg-header__bar .wp-block-navigation a { padding-block: 0.6rem; text-decoration: none; }
-.fvg-header__bar .wp-block-navigation a:hover { text-decoration: underline; text-underline-offset: 6px; }
-.fvg-header__bar .wp-block-navigation .current-menu-item > a { text-decoration: underline; text-underline-offset: 6px; }
+/* Menu links: a line slides in under the word from the left, and carries on out to the right when you leave. */
+.fvg-header__bar .wp-block-navigation a:hover { text-decoration: none; }
+.fvg-header__bar .wp-block-navigation-item__label { padding-bottom: 6px; background: linear-gradient(currentColor, currentColor) right bottom / 0 2px no-repeat; transition: background-size .3s cubic-bezier(.4, 0, .2, 1); }
+.fvg-header__bar .wp-block-navigation :is(a:hover, a:focus-visible) .wp-block-navigation-item__label { background-position: left bottom; background-size: 100% 2px; }
 @media (min-width: 900px) {
 	/* Like the original: the bar runs through the middle of the crest (centred on the bar, nudged 7px down). */
-	.fvg-header { padding-top: 110px !important; padding-bottom: 85px !important; }
+	.fvg-header { padding-top: 110px !important; padding-bottom: 65px !important; }
+	/* The contact page is white under the header, so the tip of the crest needs a little more sand. */
+	body:has(.fvg-contact) .fvg-header { padding-bottom: 85px !important; }
 	/* The original's diagonal lines: a white V behind the bar and crest, with the sand sloping down from each side.
-	   The slope is the original's (227px down for every 950px across), and the point stops inside the header on very wide screens. */
-	.fvg-header::before { --fvg-v-side: 60px; --fvg-v-point: min(calc(var(--fvg-v-side) + 50vw * 0.239), 100%); content: ""; position: absolute; inset: 0; background: var(--wp--preset--color--white); clip-path: polygon(0 0, 100% 0, 100% var(--fvg-v-side), 50% var(--fvg-v-point), 0 var(--fvg-v-side)); pointer-events: none; }
+	   The slope is the original's (227px down for every 950px across), and the point stops just under the crest on very wide screens. */
+	.fvg-header::before { --fvg-v-side: 60px; --fvg-v-point: min(calc(var(--fvg-v-side) + 50vw * 0.239), 100%); content: ""; position: absolute; inset: 0 0 -20px; background: var(--wp--preset--color--white); clip-path: polygon(0 0, 100% 0, 100% var(--fvg-v-side), 50% var(--fvg-v-point), 0 var(--fvg-v-side)); pointer-events: none; }
+	body:has(.fvg-contact) .fvg-header::before { bottom: 0; }
 	.fvg-header__bar { justify-content: center !important; padding-inline: 2.5rem; }
 	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: calc(50% + 7px); transform: translate(-50%, -50%); line-height: 0; }
 	.fvg-header__bar .wp-block-site-logo img { width: 200px !important; height: auto; }
@@ -52,23 +60,32 @@ img { height: auto; }
 .fvg-shop .wp-block-button__link::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .fvg-shop .wp-block-button__link:hover { transform: none; background: transparent; text-decoration: underline; text-underline-offset: 6px; }
 .fvg-header__bar :is(.fvg-side, .wp-block-navigation) a:focus-visible { outline-color: var(--wp--preset--color--white); outline-offset: -3px; }
+.fvg-header__bar .wp-block-navigation a:focus-visible { outline-offset: 3px; }
 .fvg-side .fvg-social { display: flex; flex-wrap: nowrap; gap: 0; padding: 0; }
 .fvg-side .fvg-social .wp-block-social-link-anchor { width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; }
 @media (min-width: 900px) {
 	/* Vertical writing turns "Shop" sideways and stacks everything down the tab. 30px is the curve on the ends of the 60px menu bar. */
-	.fvg-header { overflow-x: clip; }
-	.fvg-header__bar .fvg-side { position: absolute; right: calc((100% - 100vw) / 2); top: calc(100% + 1rem); writing-mode: vertical-rl; display: flex; align-items: center; width: max-content; height: max-content; padding-bottom: 0.75rem; background: var(--wp--preset--color--blue); border-radius: 30px 0 0 30px; box-shadow: 0 0 0 2px var(--wp--preset--color--white); }
-	.fvg-shop .wp-block-button__link { padding: 1.375rem 0.5rem 0.75rem 0.625rem; border-radius: 30px 0 0 0; font-size: 0.9375rem; line-height: 22px; }
+	/* Rule: the tab is always centred on the screen's height. It has 20px of extra blue hidden off the edge. Only the part you hover or reach with the keyboard
+	   (Shop, Facebook or Instagram) pushes out by that much, so its blue gets 20px wider while the rest stays put. */
+	.fvg-header__bar .fvg-side { position: fixed; right: -20px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; display: flex; align-items: center; width: max-content; height: max-content; background: var(--wp--preset--color--blue); border-radius: 30px 0 0 30px; box-shadow: 0 0 0 2px var(--wp--preset--color--white); }
+	.fvg-side a { position: relative; background: var(--wp--preset--color--blue) !important; }
+	.fvg-side a:is(:hover, :focus-visible) { z-index: 1; transform: translateX(-20px) !important; box-shadow: 0 0 0 2px var(--wp--preset--color--white) !important; }
+	.fvg-shop .wp-block-button__link { padding: 1.375rem calc(0.5rem + 20px) 0.75rem 0.625rem; border-radius: 30px 0 0 0; font-size: 0.9375rem; line-height: 22px; }
 	.fvg-shop .wp-block-button__link::before { width: 22px; height: 22px; }
-	.fvg-shop .wp-block-button__link:hover { text-underline-offset: 3px; }
-	.fvg-side .fvg-social { padding-top: 0.25rem; border-top: 1px solid rgb(255 255 255 / 0.5); }
-	.fvg-side .fvg-social .wp-block-social-link-anchor { width: 40px; height: 40px; }
+	/* The push is the only hover effect. */
+	.fvg-shop .wp-block-button__link:hover { text-decoration: none; }
+	.fvg-side .fvg-social .wp-block-social-link:hover { transform: none; }
+	.fvg-side .fvg-social { padding: 0; border-top: 1px solid rgb(255 255 255 / 0.5); }
+	.fvg-side .fvg-social .wp-block-social-link-anchor { box-sizing: border-box; width: 60px; height: 44px; padding: 4px 20px 0 0 !important; }
+	.fvg-side .fvg-social li:last-child .wp-block-social-link-anchor { height: 52px; padding: 0 20px 12px 0 !important; border-radius: 0 0 0 30px; }
 }
-/* Only follow the scroll when the margins are wide enough that the tab can't cover text.
-   Pages with the photo slider keep it in the header, because the slider's arrows reach the edge of the screen. */
-@media (min-width: 1300px) {
-	body:not(:has(.fvg-slider)) .fvg-header { overflow-x: visible; }
-	body:not(:has(.fvg-slider)) .fvg-header__bar .fvg-side { position: fixed; right: 0; top: 50%; transform: translateY(-50%); }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .fvg-header__bar .fvg-side a { transition: transform .2s ease-out; } }
+/* 60px side margins (the 40px tab plus its 20px push), so it never covers text, photos in the page or the slider's arrows. */
+@media (min-width: 900px) {
+	body { --wp--style--root--padding-left: 3.75rem; --wp--style--root--padding-right: 3.75rem; }
+	.fvg-slider { --fvg-slide: min(1100px, 76vw, 100vw - 16rem) !important; }
+	.fvg-slider .fvg-slider__prev { left: max(4.25rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
+	.fvg-slider .fvg-slider__next { right: max(4.25rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
 }
 @media (max-width: 899px) { .fvg-side { display: contents; } }
 /* Small tablets: the links, then Shop, then the icons, spread evenly along the bar. */
@@ -92,16 +109,16 @@ img { height: auto; }
 .fvg-eyebrow::after { content: ""; width: 70px; height: 1px; background: #979797; }
 .fvg-accolades ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 
-/* Heading bar on top of the honours strip. A finely drawn cup, like an engraving, fills the space on each side of the heading, however long the wording is.
-   It fades out at the bottom, so it melts into the blue. On small screens it runs off the edges. */
-.fvg-honours__bar { display: flex; align-items: center; min-height: clamp(9rem, 15vw, 15rem); overflow: hidden; padding: 0 !important; margin-bottom: var(--wp--preset--spacing--40) !important; }
-.fvg-honours__bar::before, .fvg-honours__bar::after { content: ""; flex: 1 0 clamp(3.25rem, 18vw, 4.5rem); align-self: stretch; background: url("../images/trophy-engraving.svg") right 0.75rem / 10.5rem auto no-repeat; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); opacity: 0.35; }
-.fvg-honours__bar::after { transform: scaleX(-1); }
-.fvg-honours__bar h2 { max-width: none !important; margin: 0 !important; padding: 1.5rem clamp(0.5rem, 2vw, 2rem); color: inherit; font-size: clamp(1.5rem, 1.2rem + 2vw, 2.5rem); text-wrap: balance; }
-@media (min-width: 1200px) { .fvg-honours__bar::before, .fvg-honours__bar::after { background-position: center 1rem; background-size: min(96%, 25rem) auto; } }
+/* Heading bar on top of the honours strip. The heading is centred, like the titles below,
+   and ends with a small line-drawn trophy in the style of the Mission, Vision and Values icons. */
+.fvg-honours__bar { display: flex; align-items: center; justify-content: center; min-height: 4rem; box-sizing: content-box; padding: 10px max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
+.fvg-honours__bar h2 { display: flex; align-items: center; gap: 0.4em; max-width: none !important; margin: 0 !important; text-align: center; padding: 0.5rem 0; color: inherit; }
+.fvg-honours__bar h2::after { content: ""; flex: none; width: 1.3em; aspect-ratio: 1; background: url("../images/icon-trophy.svg") center / contain no-repeat; }
+/* On phones the heading is sized to stay on one line, so the bar stays slim. */
+@media (max-width: 499px) { .fvg-honours__bar h2 { font-size: clamp(1.25rem, 6vw, 1.625rem); white-space: nowrap; } }
 
 /* Honours strip: each list item gets a shield. */
-.fvg-honours ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; gap: 1.25rem 3rem; }
+.fvg-honours ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; gap: 1.25rem clamp(1.5rem, 3.5vw, 5rem); }
 @media (max-width: 1023px) { .fvg-honours ul { grid-template-columns: repeat(2, max-content); } }
 .fvg-honours li { display: grid; grid-template-columns: 44px auto; align-items: center; column-gap: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.25; font-size: 0.875rem; }
 .fvg-honours li::before { content: ""; grid-row: 1 / 3; width: 34px; height: 40px; background: currentColor;
@@ -109,8 +126,8 @@ img { height: auto; }
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 /* A title can show the competition's own logo instead of the shield. */
 .fvg-honours li.has-award-logo::before { box-sizing: border-box; width: 50px; height: 50px; margin: -3px; -webkit-mask: none; mask: none; border: 3px solid transparent; border-radius: 50%;
-	/* The logo on white, inside a ring of brushed gold. */
-	background: var(--award, none) center / cover no-repeat padding-box, linear-gradient(#fff, #fff) padding-box, conic-gradient(from 20deg, #c9a24b, #f1dfa6 12%, #c39a42 25%, #a87f33 38%, #d9b965 52%, #f1dfa6 62%, #c39a42 75%, #a87f33 88%, #c9a24b) border-box; }
+	/* The logo on white, inside a solid gold ring. */
+	background: var(--award, none) center / cover no-repeat padding-box, linear-gradient(#fff, #fff) padding-box, linear-gradient(#b8860b, #b8860b) border-box; }
 .fvg-honours li.award-west-coast-sevens::before { --award: url("../images/award-west-coast-sevens.webp"); }
 .fvg-honours li.award-canadian-championship::before { --award: url("../images/award-canadian-championship.webp"); }
 .fvg-honours li.award-vancouver-championship::before { --award: url("../images/award-vancouver-championship.webp"); }
@@ -124,6 +141,15 @@ img { height: auto; }
 	.fvg-honours li { flex: none; white-space: nowrap; }
 }
 
+/* When a banner photo follows, the titles lie over the top of it on see-through blue (40%).
+   The photo is darkened behind them, so white text keeps at least 4.5:1 contrast even on pale sky. Browsers that can't do that get a more solid blue. */
+.fvg-honours__strip { margin-block: 0 !important; padding-inline: var(--wp--style--root--padding-right) !important; }
+.fvg-honours:has(+ .fvg-banner) { position: relative; z-index: 1; }
+.fvg-honours:has(+ .fvg-banner) .fvg-honours__strip { position: absolute; top: 100%; left: 0; right: 0; margin-inline: 0 !important; background: rgb(9 77 139 / 0.85); }
+@supports (backdrop-filter: brightness(1)) or (-webkit-backdrop-filter: brightness(1)) {
+	.fvg-honours:has(+ .fvg-banner) .fvg-honours__strip { background: rgb(9 77 139 / 0.4); -webkit-backdrop-filter: brightness(0.55); backdrop-filter: brightness(0.55); }
+}
+
 /* Banner image touches the honours strip. */
 .fvg-banner { margin-block: 0 !important; overflow: hidden; }
 .fvg-banner img { width: 100%; height: clamp(320px, 52vw, 740px); object-fit: cover; display: block; }
@@ -131,7 +157,7 @@ img { height: auto; }
 /* Mission / Vision / Values cards. */
 .fvg-pillars > .wp-block-column { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .fvg-pillars .wp-block-image { margin-top: auto; }
-.fvg-pillars .wp-block-image img { width: 50px; }
+.fvg-pillars .wp-block-image img { width: 60px; }
 
 /* Story rows */
 .fvg-story { gap: clamp(2rem, 6vw, 3.75rem) !important; }
@@ -154,12 +180,25 @@ img { height: auto; }
 }
 
 /* Sponsor logo tiles */
-.is-style-logo-tile { width: 215px; aspect-ratio: 1; margin: 0 !important; display: grid; place-items: center; padding: 40px; background: var(--wp--preset--color--white); border: 1px solid var(--wp--preset--color--rule); transition: border-color .2s; }
+.is-style-logo-tile { box-sizing: border-box; width: 238px; aspect-ratio: 1; min-height: 0; margin: 0 !important; display: grid; place-items: center; padding: 32px; background: var(--wp--preset--color--white); border: 1px solid var(--wp--preset--color--rule); transition: border-color .2s; }
 .is-style-logo-tile img { filter: grayscale(100%); transition: filter .3s; }
 .is-style-logo-tile:hover, .is-style-logo-tile:focus-within { border-color: var(--wp--preset--color--blue); }
 .is-style-logo-tile:hover img, .is-style-logo-tile:focus-within img { filter: none; }
 
+/* The open spot: a made-up logo in the style of the real ones (grey until hover; #737373 is about the lightest grey that keeps white text readable), and the whole box is a link to become a sponsor.
+   The words are real text over a round badge, so they can be edited and read aloud.
+   --logo is the width of the logo images beside it, so the circle and the line under it match Dublin Calling's in size and height. */
+.fvg-logo-spot { container-type: inline-size; box-sizing: border-box; width: 238px; aspect-ratio: 1; margin: 0 !important; }
+.fvg-logo-spot a { --logo: calc(100cqw - 66px); --fvg-badge: #737373; position: relative; isolation: isolate; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; padding: calc(32px + 0.448 * var(--logo) - 1.65em) calc(50% - 2.1em) 0; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--white); text-align: center; text-decoration: none; text-transform: capitalize; font-size: max(0.75rem, 0.104 * var(--logo)); font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; transition: border-color .2s; }
+.fvg-logo-spot a::before { content: ""; position: absolute; z-index: -1; top: calc(32px + 0.113 * var(--logo)); left: 50%; width: calc(0.67 * var(--logo)); aspect-ratio: 1; transform: translateX(-50%); background: var(--fvg-badge); -webkit-mask: url("../images/sponsor-badge.svg") center / contain no-repeat; mask: url("../images/sponsor-badge.svg") center / contain no-repeat; transition: background-color .3s; }
+.fvg-logo-spot em { position: absolute; top: calc(32px + max(0.858 * var(--logo), 0.783 * var(--logo) + 12px)); left: 0; right: 0; transform: translateY(-50%); color: var(--fvg-badge); font-size: 0.75rem; font-style: normal; text-transform: uppercase; letter-spacing: 0.1em; transition: color .3s; }
+.fvg-logo-spot a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); --fvg-badge: var(--wp--preset--color--blue); }
+
+/* The intro is as wide as the row of three boxes. */
+section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
+/* Tablets: the boxes shrink a little so all three stay in one row. */
+@media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } }
 
 /* History: big team photos you slide through, like the original site's slider.
    Rule: the whole slider fits the screen height, so a photo is never cut off and the
@@ -268,6 +307,18 @@ img { height: auto; }
 .fvg-footer h2 { color: var(--wp--preset--color--white); }
 .fvg-footer ul { list-style: none; padding: 0; margin: 0; }
 .fvg-footer li { margin: 0.25rem 0; }
+/* Phones and small tablets stack the footer in one column, with everything centred. */
+@media (max-width: 781px) {
+	.fvg-footer .wp-block-column { text-align: center; }
+	.fvg-footer .wp-block-site-logo { width: max-content; margin-inline: auto; }
+	.fvg-footer :is(.wp-block-navigation, .wp-block-navigation__container, .wp-block-social-links) { align-items: center !important; justify-content: center; }
+	.fvg-footer .wp-block-navigation__container { width: 100%; }
+}
+.fvg-copyright { text-wrap: balance; }
+.fvg-copyright a { white-space: nowrap; }
+.fvg-copyright span { display: inline-block; }
+.fvg-copyright span::before { content: "·"; margin-inline: 0.15em 0.4em; }
+@media (max-width: 699px) { .fvg-copyright span { display: block; } .fvg-copyright span::before { content: none; } }
 
 /* Post cards */
 .fvg-post-card { height: 100%; }
@@ -279,10 +330,18 @@ img { height: auto; }
 /* ---------- Motion ---------- */
 @keyframes fvg-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes fvg-settle { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes fvg-slide-in { from { transform: translateX(var(--fvg-from)); } to { transform: none; } }
 .fvg-banner img { animation: fvg-settle 1.4s ease-out both; }
 @supports (animation-timeline: view()) {
 	.is-style-reveal, .fvg-reveal > * { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+	/* 50/50 rows: the photo slides in over its blue panel, from the side the panel comes from, while the words rise as usual. */
+	.fvg-reveal > .fvg-story { animation: none; }
+	.fvg-story > .wp-block-column:not(.fvg-story__media) { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+	.fvg-story .fvg-story__media { --fvg-from: 50vw; }
+	.fvg-story .fvg-story__media:first-child { --fvg-from: -50vw; }
+	@media (max-width: 781px) { .fvg-story .fvg-story__media { --fvg-from: 100vw; } .fvg-story .fvg-story__media:first-child { --fvg-from: -100vw; } }
+	.fvg-story .fvg-story__media .wp-block-image { animation: fvg-slide-in ease-out both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
 }
 .wp-element-button, .wp-block-button__link { transition: background-color .2s, transform .2s; }
 .wp-element-button:hover, .wp-block-button__link:hover { transform: translateY(-2px); }
