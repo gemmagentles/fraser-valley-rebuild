@@ -39,6 +39,9 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
 - The contact page looks like the original again: a "Get in touch" heading over a form (name, email, message, blue pill Submit button), then a map of the pitch on sand with a white "Training, Kitsilano" card on top. The form emails info@fraservalleygaels.com with no form plugin, and the map is a single OpenStreetMap frame that only loads when you scroll to it, with no map scripts.
 - Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
+- The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
+- The site no longer allows images from the old site's address.
+- The launch plan in the README is now a brand new WordPress install, so nothing from the hacked site's database, plugins, theme files or admin accounts comes across.
 
 ### Removed
 - The team photo grid on the history page, replaced by the slider.

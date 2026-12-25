@@ -6,8 +6,11 @@
 #   FLYWHEEL_SFTP_HOST   e.g. sftp.flywheelsites.com
 #   FLYWHEEL_SFTP_USER   your Flywheel SFTP username
 #   FLYWHEEL_SFTP_PASS   your Flywheel SFTP password
-#   FLYWHEEL_SITE_STAGING  the staging site's folder name on Flywheel
+#   FLYWHEEL_SITE_STAGING  the site to test on: its folder name on Flywheel
 #   FLYWHEEL_SITE_LIVE     the live site's folder name on Flywheel
+#
+# Both must be the NEW site (see "Launching on a fresh WordPress install" in
+# README.md). Never point either one at the old, hacked site.
 name: Deploy
 
 on:
