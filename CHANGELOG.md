@@ -20,7 +20,8 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
 - Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
-- A Shop button with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. On desktop it's a small tab joined to the right edge of the screen, and it stays in view as you scroll on wider screens (except on pages with the photo slider, where it would cover the arrows); on phones it's inside the bar, on the left. There's a "Shop at O’Neills" link in the footer too.
+- A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. It's at the left end of the header bar on every screen size, with a "Shop at O’Neills" link in the footer too.
+- The Facebook and Instagram icons are back in the header bar, like the original site, at the right end opposite Shop. On phones they sit beside the menu button.
 
 ### Changed
 - The phone menu icon now sits in the middle of the header bar's height instead of slightly too high.
@@ -33,7 +34,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Every title in the honours strip shows its competition’s own logo instead of a generic shield: Vancouver GAA for the Vancouver Championships, Canada GAA for the Canadian Championship, and the West Coast Sevens logo.
 - The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets, one on phones), and every logo sits in its white circle with the same margin.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
-- On phones the blue header bar fills the top of the screen from edge to edge, with Shop on the left and the menu button on the right. The crest sits below it, above the page heading.
+- On phones the blue header bar fills the top of the screen from edge to edge, with Shop on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading.
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - The pale diagonal lines behind the menu are back on desktop, like the original site: a white V behind the bar and crest, with sand sloping down from each side. Phones keep the plain sand background, as before.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.
