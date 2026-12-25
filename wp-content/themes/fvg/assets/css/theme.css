@@ -35,10 +35,25 @@ img { height: auto; }
 	.fvg-header__bar { border-radius: 999px; padding: 0.375rem 0.75rem !important; justify-content: flex-end !important; }
 	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); }
 	.fvg-header__bar .wp-block-site-logo img { width: 140px !important; height: auto; }
-	.fvg-header__bar .wp-block-navigation__responsive-container-open { width: 48px; height: 48px; justify-content: center; }
+	.fvg-header__bar .wp-block-navigation__responsive-container-open { width: 48px; height: 48px; align-items: center; justify-content: center; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open { padding: 2rem; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { font-size: 1.5rem; }
 }
+
+/* Shop link to the club's O'Neills page: a pill above the right end of the bar on desktop, and inside the left end of the bar on phones. */
+.fvg-header__bar .fvg-shop { position: absolute; margin: 0; }
+.fvg-shop .wp-block-button__link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1.25rem; }
+.fvg-shop .wp-block-button__link::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (min-width: 900px) {
+	.fvg-header__bar .fvg-shop { right: 0; bottom: calc(100% + 1rem); }
+}
+@media (max-width: 899px) {
+	.fvg-header__bar .fvg-shop { left: 0.5rem; top: 50%; transform: translateY(-50%); }
+	.fvg-shop .wp-block-button__link { padding-inline: 0.75rem; background: transparent; }
+	.fvg-shop .wp-block-button__link:hover { transform: none; text-decoration: underline; text-underline-offset: 6px; }
+	.fvg-shop .wp-block-button__link:focus-visible { outline-color: var(--wp--preset--color--white); outline-offset: -3px; }
+}
+@media (max-width: 359px) { .fvg-shop .wp-block-button__link::before { display: none; } }
 
 /* ---------- Section details ---------- */
 .fvg-divider { width: 48px; height: 2px; margin-inline: auto !important; border: 0; background: var(--wp--preset--color--blue); opacity: 1; }

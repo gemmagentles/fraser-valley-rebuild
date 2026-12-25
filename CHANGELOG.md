@@ -20,8 +20,10 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
 - Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
+- A Shop button with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. On desktop it sits above the right end of the menu bar; on phones it's inside the bar, on the left. There's a "Shop at O’Neills" link in the footer too.
 
 ### Changed
+- The phone menu icon now sits in the middle of the header bar's height instead of slightly too high.
 - Fonts are served from the site itself, and only two weights load.
 - Images are WebP and sized for the space they fill; new uploads are saved as WebP.
 - The contact page map is a "Get directions" link instead of a 20-script map plugin.
