@@ -255,8 +255,7 @@ pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles; colour comes 
                 button("Become a sponsor", "mailto:info@fraservalleygaels.com?subject=Sponsorship", "center")),
               bg="sand", pad=("60", "60"), cls="fvg-reveal"))
 
-LIVE = "https://www.fraservalleygaels.com/wp-content/uploads/"
-# (year, team, caption, image, alt). Images starting with http are still on the live site's Media Library.
+# (year, team, caption, image, alt).
 HIST = [
     ("2014", "Western Canadian Championship", "Wearing the Ukrainian jerseys.", "history-2014-western-canadian-championship.webp", "The Fraser Valley men’s team in Ukrainian jerseys at the 2014 Western Canadian Championship"),
     ("2015", "Men’s team", "", "history-2015-mens-team.webp", "The Fraser Valley men’s team in 2015"),
@@ -268,24 +267,15 @@ HIST = [
     ("2022", "Men’s spring league team", "", "history-2022-mens-spring-league.webp", "The 2022 men’s spring league team"),
     ("2022", "Women’s spring league team", "", "history-2022-womens-spring-league.webp", "The 2022 women’s spring league team"),
     ("2022", "Men’s championship team", "", "history-2022-mens-championship.webp", "The 2022 men’s championship team"),
-    ("2023", "Women’s championship team", "", LIVE + "2024/01/IMG_9555.jpg", "The 2023 women’s championship team"),
-    ("2023", "Men’s championship team", "", LIVE + "2024/01/IMG_9556.jpg", "The 2023 men’s championship team"),
-    ("2024", "Men’s junior team", "Championship winning team. The first of two wins for 2024 finals day.", LIVE + "2024/08/WBC-192-scaled-e1724399177765.jpg", "The 2024 men’s junior championship winning team"),
-    ("2024", "Men’s intermediate team", "Championship winning team. A tough game that went into extra time against St. Finnians.", LIVE + "2024/08/WBC-290-scaled.jpg", "The 2024 men’s intermediate championship winning team"),
+    ("2023", "Women’s championship team", "", "history-2023-womens-championship.webp", "The 2023 women’s championship team"),
+    ("2023", "Men’s championship team", "", "history-2023-mens-championship.webp", "The 2023 men’s championship team"),
+    ("2024", "Men’s junior team", "Championship winning team. The first of two wins for 2024 finals day.", "history-2024-mens-junior.webp", "The 2024 men’s junior championship winning team"),
+    ("2024", "Men’s intermediate team", "Championship winning team. A tough game that went into extra time against St. Finnians.", "history-2024-mens-intermediate.webp", "The 2024 men’s intermediate championship winning team"),
 ]
 
 
-def slide_img(f, alt):
-    if not f.startswith("http"):
-        return img(f, alt)
-    a = {"sizeSlug": "full", "linkDestination": "none"}
-    return (f"<!-- wp:image{attrs(a)} -->\n"
-            f'<figure class="wp-block-image size-full"><img src="{f}" alt="{alt}"/></figure>\n'
-            f"<!-- /wp:image -->")
-
-
 def slide(y, t, cap, f, alt):
-    parts = [slide_img(f, alt), p(y, cls="fvg-slide__year"), h(2, t, "center", {"fontSize": "x-large"})]
+    parts = [img(f, alt), p(y, cls="fvg-slide__year"), h(2, t, "center", {"fontSize": "x-large"})]
     if cap:
         parts.append(p(cap, "center", cls="fvg-slide__text"))
     return group(j(*parts), pad=None, cls="fvg-slide", align=None, lock=False, layout={"type": "default"}, tag="div")
