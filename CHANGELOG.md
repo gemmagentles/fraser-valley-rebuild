@@ -37,7 +37,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), and every logo sits in its white circle with the same margin and a gold ring.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
 - On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
-- There's 25px less empty space between the crest and the page heading.
+- There's 25px less empty space between the crest and the page heading, and another 20px less on desktop.
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - The pale diagonal lines behind the menu are back on desktop, like the original site: a white V behind the bar and crest, with sand sloping down from each side. Phones keep the plain sand background, as before.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.
