@@ -38,6 +38,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets) that start at the page’s left edge, under the heading, and every logo sits in its white circle with the same margin and a solid, rich gold ring.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
 - On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
+- Menu links have a line that slides in underneath from the left on hover or keyboard focus, and slides out to the right.
 - The sponsor boxes are 20% smaller, with a third dashed box that says "This could be you" and links to become a sponsor.
 - The Mission, Vision and Values icons are 20% bigger, and their headings are the same size as the 50/50 headings.
 - There's 25px less empty space between the crest and the page heading, and another 20px less on desktop.
