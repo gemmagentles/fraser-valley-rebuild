@@ -20,18 +20,24 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
 - Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
+- A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
+- A "Well done to our latest teams who won" heading bar on top of the home page’s titles, in deep blue with a finely drawn trophy cup on each side, like an engraving, that fades into the bar, so it’s clear the club is celebrating its wins. The heading can be edited like any other text.
+- The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It stays in view as you scroll on wider screens, except on pages with the photo slider, where it would cover the arrows. On tablets and phones they sit in the header bar.
 
 ### Changed
+- The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
 - Fonts are served from the site itself, and only two weights load.
 - Images are WebP and sized for the space they fill; new uploads are saved as WebP.
 - The contact page map is a "Get directions" link instead of a 20-script map plugin.
 - Page titles read "History | Fraser Valley Gaels" with no repeated words.
 - The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in the blue honours strip.
-- The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now reads year, team and level on top, with the competition name underneath.
+- The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
 - Every title in the honours strip shows its competition’s own logo instead of a generic shield: Vancouver GAA for the Vancouver Championships, Canada GAA for the Canadian Championship, and the West Coast Sevens logo.
-- The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets, one on phones), and every logo sits in its white circle with the same margin.
+- On phones the honours strip’s titles stay on one line that you slide with your finger, so the strip stays short however many titles the club adds.
+- The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), and every logo sits in its white circle with the same margin and a gold ring.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
-- On phones the crest now hangs from the middle of the header bar, like the original site, with the menu button on the right.
+- On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
+- There's 25px less empty space between the crest and the page heading.
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - The pale diagonal lines behind the menu are back on desktop, like the original site: a white V behind the bar and crest, with sand sloping down from each side. Phones keep the plain sand background, as before.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.

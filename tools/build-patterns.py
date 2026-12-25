@@ -96,7 +96,7 @@ def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", l
         a["ariaLabel"] = label
     style = {}
     if pad:
-        style = {"spacing": {"padding": {"top": f"var:preset|spacing|{pad[0]}", "bottom": f"var:preset|spacing|{pad[1]}"}}}
+        style = {"spacing": {"padding": {"top": "0" if pad[0] == "0" else f"var:preset|spacing|{pad[0]}", "bottom": f"var:preset|spacing|{pad[1]}"}}}
         a["style"] = style
     if bg:
         a["backgroundColor"] = bg
@@ -116,7 +116,7 @@ def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", l
         c.append("has-text-color")
     if bg:
         c.append("has-background")
-    st = f' style="padding-top:var(--wp--preset--spacing--{pad[0]});padding-bottom:var(--wp--preset--spacing--{pad[1]})"' if pad else ""
+    st = f' style="padding-top:{'0' if pad[0] == '0' else f'var(--wp--preset--spacing--{pad[0]})'};padding-bottom:var(--wp--preset--spacing--{pad[1]})"' if pad else ""
     al = f' aria-label="{label}"' if label else ""
     return f"<!-- wp:group{attrs(a)} -->\n<{tag} class=\"{' '.join(c)}\"{st}{al}>{inner}</{tag}>\n<!-- /wp:group -->"
 
@@ -187,14 +187,15 @@ pattern("accolades", "Season accolades", "Headings and lists of the season’s t
                 p("<strong>Women’s</strong>: Spring League Junior Winners, West Coast Sevens Junior Winners, Canadian Championship Junior Winners", "center")),
               bg="sand", pad=("20", "50"), cls="fvg-accolades"))
 
-pattern("honours-strip", "Honours strip", "A blue strip of recent titles, sitting on top of the banner photo.",
-        group(ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
+pattern("honours-strip", "Honours strip", "A trophy heading bar above a blue strip of recent titles, sitting on top of the banner photo.",
+        group(j(group(h(2, "Well done to our latest teams who won", "center"), bg="blue-dark", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
+                ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2025 · Men’s Senior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Men’s Intermediate</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Men’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2024 · Women’s Junior</em>Canadian Championship", "has-award-logo award-canadian-championship"),
-                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")]),
-              bg="blue", text="white", pad=("40", "40"), cls="fvg-honours", label="Club honours",
+                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")])),
+              bg="blue", text="white", pad=("0", "40"), cls="fvg-honours", label="Club honours",
               layout={"type": "constrained", "contentSize": "1160px"}))
 
 pattern("banner", "Full-width banner photo", "A full-width photo with a gentle settle-in motion.",
