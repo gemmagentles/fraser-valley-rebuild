@@ -235,7 +235,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Our sponsors</strong>Grey logos on white tiles that turn to colour on hover.</li>
+<li><strong>Our sponsors</strong>Grey logos on white tiles that turn to colour on hover, and a dashed “This could be you” box that links to becoming a sponsor.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

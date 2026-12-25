@@ -165,12 +165,21 @@ img { height: auto; }
 }
 
 /* Sponsor logo tiles */
-.is-style-logo-tile { width: 215px; aspect-ratio: 1; margin: 0 !important; display: grid; place-items: center; padding: 40px; background: var(--wp--preset--color--white); border: 1px solid var(--wp--preset--color--rule); transition: border-color .2s; }
+.is-style-logo-tile { box-sizing: border-box; width: 238px; aspect-ratio: 1; min-height: 0; margin: 0 !important; display: grid; place-items: center; padding: 32px; background: var(--wp--preset--color--white); border: 1px solid var(--wp--preset--color--rule); transition: border-color .2s; }
 .is-style-logo-tile img { filter: grayscale(100%); transition: filter .3s; }
 .is-style-logo-tile:hover, .is-style-logo-tile:focus-within { border-color: var(--wp--preset--color--blue); }
 .is-style-logo-tile:hover img, .is-style-logo-tile:focus-within img { filter: none; }
 
+/* The open spot: the whole dashed box is a link to become a sponsor. */
+.fvg-logo-spot { box-sizing: border-box; width: 238px; aspect-ratio: 1; margin: 0 !important; }
+.fvg-logo-spot a { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem; border: 2px dashed var(--wp--preset--color--blue); text-align: center; text-decoration: none; line-height: 1.25; transition: background-color .2s, color .2s; }
+.fvg-logo-spot strong { display: block; max-width: 8em; font-size: 1.625rem; line-height: 1.2; text-wrap: balance; }
+.fvg-logo-spot em { font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
+.fvg-logo-spot a:is(:hover, :focus-visible) { background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); }
+
 .fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
+/* Tablets: the boxes shrink a little so all three stay in one row. */
+@media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } .fvg-logo-spot strong { font-size: 1.375rem; } .fvg-logo-spot a { padding: 0.5rem; } }
 
 /* History: big team photos you slide through, like the original site's slider.
    Rule: the whole slider fits the screen height, so a photo is never cut off and the

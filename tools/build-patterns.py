@@ -252,16 +252,18 @@ pattern("stories", "Club story rows", "Three alternating rows of photo and text,
 pattern("story-image-left", "Photo and text row", "One row: photo on the left, eyebrow, heading and text on the right.",
         group(story(*S_ABOUT, True), pad=("50", "50"), cls="fvg-reveal"))
 
-pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles; colour comes back on hover.",
+SPONSOR_LINK = "mailto:info@fraservalleygaels.com?subject=Sponsorship"
+pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles, plus an open spot that invites new sponsors.",
         group(j(h(2, "Our sponsors", "center"),
                 p("We would like to thank all our sponsors for helping us continue the great work we do in Fraser Valley.", "center"),
-                '<!-- wp:group {"className":"fvg-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->\n<div class="wp-block-group fvg-logos">'
+                '<!-- wp:group {"align":"wide","className":"fvg-logos","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->\n<div class="wp-block-group alignwide fvg-logos">'
                 + j(img("sponsor-cls.webp", "Construction Labour Solutions", "is-style-logo-tile", {"linkDestination": "custom", "href": "https://constructionlaboursolutions.com/"})
                     .replace('<img ', '<a href="https://constructionlaboursolutions.com/"><img ').replace('/></figure>', '/></a></figure>'),
                     img("sponsor-dublin-calling.webp", "Dublin Calling Vancouver", "is-style-logo-tile", {"linkDestination": "custom", "href": "https://www.dublincalling.com/vancouver/home"})
-                    .replace('<img ', '<a href="https://www.dublincalling.com/vancouver/home"><img ').replace('/></figure>', '/></a></figure>'))
+                    .replace('<img ', '<a href="https://www.dublincalling.com/vancouver/home"><img ').replace('/></figure>', '/></a></figure>'),
+                    p(f'<a href="{SPONSOR_LINK}"><strong>This could be you</strong> <em>Become a sponsor</em></a>', cls="fvg-logo-spot"))
                 + "</div>\n<!-- /wp:group -->",
-                button("Become a sponsor", "mailto:info@fraservalleygaels.com?subject=Sponsorship", "center")),
+                button("Become a sponsor", SPONSOR_LINK, "center")),
               bg="sand", pad=("60", "60"), cls="fvg-reveal"))
 
 # (year, team, caption, image, alt).
@@ -399,7 +401,7 @@ SECTIONS = [
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
     ("Mission, vision and values", "Three sand cards with a blue icon each."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
-    ("Our sponsors", "Grey logos on white tiles that turn to colour on hover."),
+    ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a dashed “This could be you” box that links to becoming a sponsor."),
     ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
     ("Get in touch", "Slate heading over a simple email form with a blue pill button."),
