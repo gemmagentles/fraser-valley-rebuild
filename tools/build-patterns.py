@@ -45,8 +45,10 @@ def h(level, text, align=None, extra=None):
     return f"<!-- wp:heading{attrs(a)} -->\n<h{level} class=\"{' '.join(cls)}\">{text}</h{level}>\n<!-- /wp:heading -->"
 
 
-def p(text, align=None, cls=None, size=None):
+def p(text, align=None, cls=None, size=None, name=None):
     a, c = {}, []
+    if name:
+        a["metadata"] = {"name": name}
     if align:
         a["align"] = align
         c.append(f"has-text-align-{align}")
@@ -84,10 +86,16 @@ def button(text, href, align="left"):
             f"<!-- /wp:button --></div>\n<!-- /wp:buttons -->")
 
 
-def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", lock=True, layout=None, tag="section", label=None):
+def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", lock=True, layout=None, tag="section", label=None, name=None, fixed=False, allowed=None):
     a = {"tagName": tag} if tag != "div" else {}
     if lock:
-        a["templateLock"] = "contentOnly"
+        a["templateLock"] = lock if isinstance(lock, str) else "contentOnly"
+    if fixed:  # Can't be moved or deleted, even through "Edit pattern". Only admins can unlock it.
+        a["lock"] = {"move": True, "remove": True}
+    if allowed is not None:
+        a["allowedBlocks"] = allowed
+    if name:
+        a["metadata"] = {"name": name}
     if align:
         a["align"] = align
     if cls:
@@ -291,20 +299,48 @@ pattern("history-slider", "Team photo slider", "Big team photos you slide throug
                     layout={"type": "default"}, tag="div"),
               pad=("60", "60"), cls="fvg-slider", label="Our teams through the years", layout={"type": "default"}))
 
-ROLES = [("Chairperson", "Ciara Breslin"), ("Vice Chairperson", "Killian Nolan"), ("Secretary", "Fiona Keegan"),
-         ("Registrar", "James O’Leannachain"), ("Treasurer", "Rebecca Campbell"), ("Club Development Officer", "Eoin Long"),
-         ("PRO", "Aoibheann Crawley"), ("Sponsorship Officer", "Ross McCarthy"), ("Events Officers", "Casey O’Gorman and Saoirse O’Rourke"),
-         ("Van GAA and Canada GAA Rep", "Cathal Brennan"), ("Facilities Manager", "Aaron Farrell"), ("Competitions Coordinator", "Ceili Hoey"),
-         ("Committee Member", "Aidan Woods"), ("Ladies Reps", "Eimear Fearon, Ceili Hoey and Amy Kelly"), ("Mens Reps", "Eoin Byrne and Dylan Nugent")]
+# One card per person: (name, role, photo, alt). No photo yet means the blank avatar, with empty alt because the name sits right under it.
+AVATAR = ("committee-blank-avatar.webp", "")
+COMMITTEE = [
+    ("Ciara Breslin", "Chairperson", *AVATAR),
+    ("Killian Nolan", "Vice Chairperson", "committee-killian-nolan.webp", "Killian Nolan in a cap and black top beside the pitch"),
+    ("Fiona Keegan", "Secretary", *AVATAR),
+    ("James O’Leannachain", "Registrar", *AVATAR),
+    ("Rebecca Campbell", "Treasurer", *AVATAR),
+    ("Eoin Long", "Club Development Officer", *AVATAR),
+    ("Aoibheann Crawley", "PRO", *AVATAR),
+    ("Ross McCarthy", "Sponsorship Officer", *AVATAR),
+    ("Casey O’Gorman", "Events Officer", *AVATAR),
+    ("Saoirse O’Rourke", "Events Officer", *AVATAR),
+    ("Cathal Brennan", "Van GAA and Canada GAA Rep", *AVATAR),
+    ("Aaron Farrell", "Facilities Manager", *AVATAR),
+    ("Ceili Hoey", "Competitions Coordinator and Ladies Rep", *AVATAR),
+    ("Aidan Woods", "Committee Member", *AVATAR),
+    ("Eimear Fearon", "Ladies Rep", *AVATAR),
+    ("Amy Kelly", "Ladies Rep", *AVATAR),
+    ("Eoin Byrne", "Mens Rep", *AVATAR),
+    ("Dylan Nugent", "Mens Rep", *AVATAR),
+]
+
+
+def person(name, role, photo, alt):
+    return group(j(img(photo, alt, extra={"metadata": {"name": "Photo"}}), h(2, name, extra={"metadata": {"name": "Name"}}),
+                   p(role, cls="fvg-card__role", name="Role")),
+                 pad=None, cls="fvg-card", align=None, lock="all", name="Committee member",
+                 allowed=["core/image", "core/heading"],  # No paragraphs, so pressing Enter in a name can't add stray text.
+                 layout={"type": "default"}, tag="div")
+
+
 COM_INTRO = ("If you are looking for information about this Vancouver-based club, such as training, Gaelic football matches or social events, "
              "please contact any of the members on the committee. Here you can see who does what. A big thank you to all committee members: "
              "we know you volunteer your time and we greatly appreciate everything you all do! To all the other players, please let us know "
              "if you would like to join the committee for 2027.")
 pattern("committee-intro", "Committee intro", "Page heading and intro for the committee page.",
         group(j(h(1, "Introducing our 2026 committee", "center"), divider(), p(COM_INTRO, "center")), bg="sand", pad=("50", "50"), cls="fvg-reveal"))
-pattern("committee-roles", "Committee roles", "Every role and who holds it, as a grid of cards.",
-        group(ul([f"<strong>{r}</strong>{n}" for r, n in ROLES], "fvg-roles"), pad=("50", "60"),
-              layout={"type": "constrained", "contentSize": "1160px"}, cls="fvg-reveal"))
+pattern("committee-cards", "Committee photo cards", "A card for each committee member: photo on top, name and role underneath, like the original site.",
+        group(group(j(*[person(*x) for x in COMMITTEE]), pad=None, cls="fvg-cards fvg-reveal", align=None, lock="all", fixed=True, name="Cards",
+                    layout={"type": "default"}, tag="div"),
+              pad=("60", "60"), label="Committee members", name="Committee photo cards", fixed=True, layout={"type": "constrained", "contentSize": "1160px"}))
 
 MAPS = "https://www.google.com/maps/search/?api=1&amp;query=Prince+of+Wales+Park+Vancouver+BC"
 
@@ -364,7 +400,7 @@ SECTIONS = [
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover."),
     ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
-    ("Committee roles", "Sand cards with a blue edge: role on top, names underneath."),
+    ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
     ("Get in touch", "Slate heading over a simple email form with a blue pill button."),
     ("Where we train", "Map of the pitch on sand with a white card on top."),
 ]
@@ -415,8 +451,8 @@ pattern("page-home", "Home page", "The full home page: intro, honours strip, ban
         j(*[ref(s) for s in ["intro", "honours-strip", "banner", "pillars", "stories", "sponsors"]]), ("fvg-pages",), PAGE_HDR)
 pattern("page-history", "History page", "History intro and the team photo slider.",
         j(ref("history-intro"), ref("history-slider")), ("fvg-pages",), PAGE_HDR)
-pattern("page-committee", "Committee page", "Committee intro and the role cards.",
-        j(ref("committee-intro"), ref("committee-roles")), ("fvg-pages",), PAGE_HDR)
+pattern("page-committee", "Committee page", "Committee intro and a photo card for each member.",
+        j(ref("committee-intro"), ref("committee-cards")), ("fvg-pages",), PAGE_HDR)
 pattern("page-contact", "Contact page", "Email form and the map of where we train, like the original site.",
         j(ref("contact"), ref("training-location")), ("fvg-pages",), PAGE_HDR)
 
