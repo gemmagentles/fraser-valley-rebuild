@@ -111,11 +111,11 @@ p, li { text-wrap: pretty; }
 
 /* Heading bar on top of the honours strip. The heading is centred, like the titles below,
    and ends with a small line-drawn trophy in the style of the Mission, Vision and Values icons. */
-.fvg-honours__bar { display: flex; align-items: center; justify-content: center; min-height: clamp(6rem, 8vw, 7.5rem); padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
-.fvg-honours__bar h2 { display: flex; align-items: center; gap: 0.4em; max-width: none !important; margin: 0 !important; text-align: center; padding: 1rem 0; color: inherit; }
-.fvg-honours__bar h2::after { content: ""; flex: none; width: 1.5em; aspect-ratio: 1; background: url("../images/icon-trophy.svg") center / contain no-repeat; }
-/* On phones the heading takes two lines, with the trophy beside them. */
-@media (max-width: 499px) { .fvg-honours__bar h2 { max-width: 9.2em !important; } .fvg-honours__bar h2::after { width: 2em; } }
+.fvg-honours__bar { display: flex; align-items: center; justify-content: center; min-height: 4rem; padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
+.fvg-honours__bar h2 { display: flex; align-items: center; gap: 0.4em; max-width: none !important; margin: 0 !important; text-align: center; padding: 0.5rem 0; color: inherit; }
+.fvg-honours__bar h2::after { content: ""; flex: none; width: 1.3em; aspect-ratio: 1; background: url("../images/icon-trophy.svg") center / contain no-repeat; }
+/* On phones the heading is sized to stay on one line, so the bar stays slim. */
+@media (max-width: 499px) { .fvg-honours__bar h2 { font-size: clamp(1.25rem, 6vw, 1.625rem); white-space: nowrap; } }
 
 /* Honours strip: each list item gets a shield. */
 .fvg-honours ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; gap: 1.25rem clamp(1.5rem, 3.5vw, 5rem); }
