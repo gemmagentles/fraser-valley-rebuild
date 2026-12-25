@@ -3,7 +3,7 @@
  * Fraser Valley Gaels block theme.
  *
  * Keeps the front end lean: one small stylesheet, no jQuery, no slider
- * libraries, no external fonts. The small slider script only loads
+ * libraries, no external fonts. The history slider's small script only loads
  * on pages that use it. Everything else lives in theme.json, templates and patterns.
  *
  * @package fvg
@@ -48,12 +48,12 @@ add_action(
 );
 
 /**
- * Load the slider script only when a page has the team photo slider or the honours strip.
+ * Load the slider script only when a page has the team photo slider.
  */
 add_filter(
 	'render_block_core/group',
 	function ( $html, $block ) {
-		if ( preg_match( '/(^|\s)(fvg-slider|fvg-honours)(\s|$)/', $block['attrs']['className'] ?? '' ) ) {
+		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-slider' ) ) {
 			wp_enqueue_script( 'fvg-slider' );
 		}
 		return $html;

@@ -1,9 +1,9 @@
 /**
- * Team photo slider for the history page, and the one-line list of titles on phones.
+ * Team photo slider for the history page.
  *
  * The slides are a plain row you can swipe or scroll (CSS scroll-snap), so the
- * photos and titles still work if this file never loads. This adds previous and next
- * buttons, arrow-key support and a "3 of 14" count read out to screen readers.
+ * photos still work if this file never loads. This adds previous and next
+ * buttons either side of the photo, arrow-key support and a "3 of 14" count read out to screen readers.
  */
 ( function () {
 	'use strict';
@@ -12,51 +12,34 @@
 	var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 24a12 12 0 1 0 0-24 12 12 0 0 0 0 24Zm0-22a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z"/><path d="M6 13h9.6l-2.3 2.3a1 1 0 1 0 1.4 1.4l4-4a1 1 0 0 0 0-1.4l-4-4a1 1 0 1 0-1.4 1.4l2.3 2.3H6a1 1 0 0 0 0 2Z"/></svg>';
 
 	function setup( slider ) {
-		var titles = slider.classList.contains( 'fvg-honours' );
-		var item = titles ? 'title' : 'photo';
-		var track = slider.querySelector( titles ? 'ul' : '.fvg-slider__track' );
+		var track = slider.querySelector( '.fvg-slider__track' );
 		if ( ! track ) {
 			return;
 		}
-		var slides = Array.prototype.slice.call( track.querySelectorAll( titles ? ':scope > li' : ':scope > .fvg-slide' ) );
+		var slides = Array.prototype.slice.call( track.querySelectorAll( ':scope > .fvg-slide' ) );
 		if ( slides.length < 2 ) {
 			return;
 		}
 		var total = slides.length;
 		var current = 0;
 
+		slider.setAttribute( 'aria-roledescription', 'carousel' );
+		track.setAttribute( 'tabindex', '0' );
 		track.setAttribute( 'aria-label', ( slider.getAttribute( 'aria-label' ) || 'Photos' ) + '. Use the left and right arrow keys to move.' );
-		if ( titles ) {
-			// Still a plain list to screen readers. It only slides on phones, so it's only a tab stop there.
-			var phone = window.matchMedia( '(max-width: 700px)' );
-			var stop = function () {
-				if ( phone.matches ) {
-					track.setAttribute( 'tabindex', '0' );
-				} else {
-					track.removeAttribute( 'tabindex' );
-				}
-			};
-			phone.addEventListener( 'change', stop );
-			stop();
-			slider.classList.add( 'is-sliding' );
-		} else {
-			slider.setAttribute( 'aria-roledescription', 'carousel' );
-			track.setAttribute( 'tabindex', '0' );
-			slides.forEach( function ( s, i ) {
-				s.setAttribute( 'role', 'group' );
-				s.setAttribute( 'aria-roledescription', 'slide' );
-				s.setAttribute( 'aria-label', ( i + 1 ) + ' of ' + total );
-			} );
-		}
+		slides.forEach( function ( s, i ) {
+			s.setAttribute( 'role', 'group' );
+			s.setAttribute( 'aria-roledescription', 'slide' );
+			s.setAttribute( 'aria-label', ( i + 1 ) + ' of ' + total );
+		} );
 
 		var prev = document.createElement( 'button' );
 		prev.type = 'button';
 		prev.className = 'fvg-slider__prev';
-		prev.setAttribute( 'aria-label', 'Previous ' + item );
+		prev.setAttribute( 'aria-label', 'Previous photo' );
 		prev.innerHTML = arrow;
 		var next = prev.cloneNode( true );
 		next.className = 'fvg-slider__next';
-		next.setAttribute( 'aria-label', 'Next ' + item );
+		next.setAttribute( 'aria-label', 'Next photo' );
 		var count = document.createElement( 'p' );
 		count.className = 'fvg-slider__count';
 		count.setAttribute( 'aria-live', 'polite' );
@@ -145,5 +128,5 @@
 		update( 0 );
 	}
 
-	document.querySelectorAll( '.fvg-slider, .fvg-honours' ).forEach( setup );
+	document.querySelectorAll( '.fvg-slider' ).forEach( setup );
 }() );
