@@ -30,7 +30,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The contact page map is a "Get directions" link instead of a 20-script map plugin.
 - Page titles read "History | Fraser Valley Gaels" with no repeated words.
 - The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in the blue honours strip.
-- The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now reads year, team and level on top, with the competition name underneath.
+- The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
 - Every title in the honours strip shows its competition’s own logo instead of a generic shield: Vancouver GAA for the Vancouver Championships, Canada GAA for the Canadian Championship, and the West Coast Sevens logo.
 - The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets, one on phones), and every logo sits in its white circle with the same margin.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
