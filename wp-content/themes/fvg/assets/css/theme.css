@@ -39,6 +39,8 @@ img { height: auto; }
 	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: calc(100% + var(--fvg-crest-gap)); transform: translateX(-50%); line-height: 0; }
 	.fvg-header__bar .wp-block-site-logo img { width: 140px !important; height: auto; }
 	.fvg-header__bar .wp-block-navigation__responsive-container-open { width: 48px; height: 48px; align-items: center; justify-content: center; }
+	/* Three lines, a little bolder than WordPress draws them. */
+	.fvg-header__bar .wp-block-navigation__responsive-container-open svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 0.9; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open { padding: 2rem; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { font-size: 1.5rem; }
 }

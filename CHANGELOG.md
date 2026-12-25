@@ -25,7 +25,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It stays in view as you scroll on wider screens, except on pages with the photo slider, where it would cover the arrows. On tablets and phones they sit in the header bar.
 
 ### Changed
-- The phone menu icon now sits in the middle of the header bar's height instead of slightly too high.
+- The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
 - Fonts are served from the site itself, and only two weights load.
 - Images are WebP and sized for the space they fill; new uploads are saved as WebP.
 - The contact page map is a "Get directions" link instead of a 20-script map plugin.
