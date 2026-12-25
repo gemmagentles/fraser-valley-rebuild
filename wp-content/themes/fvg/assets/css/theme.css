@@ -139,7 +139,7 @@ img { height: auto; }
 /* Mission / Vision / Values cards. */
 .fvg-pillars > .wp-block-column { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .fvg-pillars .wp-block-image { margin-top: auto; }
-.fvg-pillars .wp-block-image img { width: 50px; }
+.fvg-pillars .wp-block-image img { width: 60px; }
 
 /* Story rows */
 .fvg-story { gap: clamp(2rem, 6vw, 3.75rem) !important; }

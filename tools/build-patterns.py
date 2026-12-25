@@ -211,7 +211,7 @@ pattern("banner", "Full-width banner photo", "A full-width photo with a gentle s
               pad=None, cls="fvg-banner", layout={"type": "default"}, tag="div"))
 
 def pillar(title, text, icon):
-    return col(j(h(2, title, "center", {"fontSize": "large"}), divider(), p(text, "center"),
+    return col(j(h(2, title, "center"), divider(), p(text, "center"),
                  img(icon, "", extra={"align": "center"}) .replace('class="wp-block-image size-full"', 'class="wp-block-image aligncenter size-full"')),
                bg="sand", pad="var:preset|spacing|50")
 
