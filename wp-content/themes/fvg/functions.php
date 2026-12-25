@@ -48,6 +48,26 @@ add_action(
 );
 
 /**
+ * Rule: no orphan words. The last two words of every heading, paragraph and list item
+ * stay together, so a line never ends with one word on its own, at any screen size.
+ * Very long pairs are left alone, so they can still wrap on small phones.
+ */
+function fvg_no_orphans( $html ) {
+	return preg_replace_callback(
+		'~(?<=[\s>])([^\s<>]+)\s+([^\s<>]+)(?=(?:\s*</[a-z0-9]+>)+\s*$)~iu',
+		function ( $m ) {
+			$pair = html_entity_decode( $m[1] . ' ' . $m[2], ENT_QUOTES, 'UTF-8' );
+			return mb_strlen( $pair ) > 24 ? $m[0] : $m[1] . '&nbsp;' . $m[2];
+		},
+		$html
+	) ?? $html;
+}
+foreach ( array( 'heading', 'paragraph', 'list-item', 'post-title' ) as $fvg_block ) {
+	add_filter( "render_block_core/$fvg_block", 'fvg_no_orphans', 20 );
+}
+unset( $fvg_block );
+
+/**
  * Load the slider script only when a page has the team photo slider.
  */
 add_filter(

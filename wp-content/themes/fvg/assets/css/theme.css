@@ -5,6 +5,10 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 :where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--blue); outline-offset: 3px; }
 .has-blue-background-color :focus-visible, .has-night-background-color :focus-visible { outline-color: var(--wp--preset--color--white); }
 img { height: auto; }
+/* No orphan words: even out centred text and headings, and avoid short last lines elsewhere. functions.php also keeps the last two words together. */
+:is(h1, h2, h3), .has-text-align-center { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+p.has-text-align-center { text-wrap: balance; }
 .has-blue-background-color a:not(.wp-element-button), .has-night-background-color a:not(.wp-element-button) { color: var(--wp--preset--color--white); }
 
 /* ---------- Header ---------- */
