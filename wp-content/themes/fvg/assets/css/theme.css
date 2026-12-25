@@ -30,8 +30,8 @@ img { height: auto; }
 	.fvg-header__bar .wp-block-navigation__container > li:nth-child(3) { margin-left: 120px; }
 }
 @media (max-width: 899px) {
-	/* The bar fills the top of the screen, edge to edge, with the crest in the sand below it. Shop is on the left and the menu button on the right. */
-	.fvg-header { --fvg-crest-gap: 1.75rem; padding: 0 0 calc(var(--fvg-crest-gap) + 149px) !important; }
+	/* The bar fills the top of the screen, edge to edge, with the crest in the sand below it. */
+	.fvg-header { --fvg-crest-gap: 1.75rem; padding: 0 0 calc(var(--fvg-crest-gap) + 124px) !important; }
 	/* The contact page is white under the header, so the crest needs some sand below it. */
 	body:has(.fvg-contact) .fvg-header { padding-bottom: calc(var(--fvg-crest-gap) * 2 + 149px) !important; }
 	.fvg-header__bar .wp-block-navigation__container { column-gap: 1.75rem; }
@@ -46,7 +46,7 @@ img { height: auto; }
 }
 
 /* Shop (the club's O'Neills page) and the social icons. On desktop they share a thin tab joined to the right edge of the screen.
-   On tablets and phones they sit in the bar instead: Shop at the left end, the icons at the right. */
+   On tablets and phones they sit in the bar instead. */
 .fvg-side .fvg-shop, .fvg-side .wp-block-button, .fvg-side .fvg-social { margin: 0; }
 .fvg-shop .wp-block-button__link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 0.75rem; background: transparent; }
 .fvg-shop .wp-block-button__link::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -70,17 +70,18 @@ img { height: auto; }
 	body:not(:has(.fvg-slider)) .fvg-header { overflow-x: visible; }
 	body:not(:has(.fvg-slider)) .fvg-header__bar .fvg-side { position: fixed; right: 0; top: 50%; transform: translateY(-50%); }
 }
-@media (max-width: 899px) {
-	.fvg-side { display: contents; }
-	.fvg-header__bar .fvg-shop { position: absolute; left: 0.5rem; top: 50%; transform: translateY(-50%); }
-}
-/* Small tablets show the links between Shop and the icons. Phones have the menu button in the corner. */
+@media (max-width: 899px) { .fvg-side { display: contents; } }
+/* Small tablets: the links, then Shop, then the icons, spread evenly along the bar. */
 @media (min-width: 600px) and (max-width: 899px) {
-	.fvg-header__bar .wp-block-navigation { margin-left: 100px; flex: 1; }
-	.fvg-side .fvg-social { order: 1; }
+	.fvg-header > .fvg-header__bar { --fvg-link-gap: calc(1.25rem + (100vw - 600px) / 5); gap: 0; justify-content: space-between !important; padding-left: 1.5rem !important; }
+	.fvg-header__bar .wp-block-navigation__container { flex-wrap: nowrap; column-gap: var(--fvg-link-gap); white-space: nowrap; }
+	.fvg-header__bar .fvg-shop .wp-block-button__link { padding-inline: 0; }
 }
-@media (max-width: 719px) { .fvg-header > .fvg-header__bar { gap: 0.5rem; } }
-@media (min-width: 600px) and (max-width: 719px) { .fvg-header__bar .wp-block-navigation__container { column-gap: 0.875rem; flex-wrap: nowrap; white-space: nowrap; } }
+/* Phones: Shop at the left end, the icons at the right, and the menu button in the corner. */
+@media (max-width: 599px) {
+	.fvg-header__bar .fvg-shop { position: absolute; left: 0.5rem; top: 50%; transform: translateY(-50%); }
+	.fvg-header__bar .wp-block-navigation { order: 1; }
+}
 
 /* ---------- Section details ---------- */
 .fvg-divider { width: 48px; height: 2px; margin-inline: auto !important; border: 0; background: var(--wp--preset--color--blue); opacity: 1; }
