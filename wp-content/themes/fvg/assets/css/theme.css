@@ -40,12 +40,23 @@ img { height: auto; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { font-size: 1.5rem; }
 }
 
-/* Shop link to the club's O'Neills page: a pill above the right end of the bar on desktop, and inside the left end of the bar on phones. */
+/* Shop link to the club's O'Neills page: a tab joined to the right edge of the screen on desktop (it follows the scroll on wide screens, see below), and inside the left end of the bar on phones. */
 .fvg-header__bar .fvg-shop { position: absolute; margin: 0; }
 .fvg-shop .wp-block-button__link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1.25rem; }
 .fvg-shop .wp-block-button__link::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 2 1 6l2.5 5L6 10v12h12V10l2.5 1L23 6l-7-4a4 4 0 0 1-8 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (min-width: 900px) {
-	.fvg-header__bar .fvg-shop { right: 0; bottom: calc(100% + 1rem); }
+	.fvg-header__bar .fvg-shop { right: calc((100% - 100vw) / 2); top: calc(100% + 1rem); }
+	.fvg-header { overflow-x: clip; }
+	.fvg-shop .wp-block-button__link { flex-direction: column; gap: 0.375rem; padding: 0.875rem 0.625rem 0.75rem 0.75rem; border-radius: 16px 0 0 16px; font-size: 0.875rem; box-shadow: 0 0 0 2px var(--wp--preset--color--white); }
+	.fvg-shop .wp-block-button__link::before { width: 26px; height: 26px; }
+	.fvg-shop .wp-block-button__link:hover { transform: none; }
+	.fvg-shop .wp-block-button__link:focus-visible { outline-color: var(--wp--preset--color--white); outline-offset: -5px; }
+}
+/* Only follow the scroll when the margins are wide enough that the tab can't cover text.
+   Pages with the photo slider keep it in the header, because the slider's arrows reach the edge of the screen. */
+@media (min-width: 1300px) {
+	body:not(:has(.fvg-slider)) .fvg-header { overflow-x: visible; }
+	body:not(:has(.fvg-slider)) .fvg-header__bar .fvg-shop { position: fixed; right: 0; top: 50%; transform: translateY(-50%); }
 }
 @media (max-width: 899px) {
 	.fvg-header__bar .fvg-shop { left: 0.5rem; top: 50%; transform: translateY(-50%); }
