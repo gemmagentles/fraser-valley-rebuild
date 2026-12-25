@@ -95,7 +95,7 @@ img { height: auto; }
 /* Heading bar on top of the honours strip. A finely drawn cup, like an engraving, fills the space on each side of the heading, however long the wording is.
    It fades out at the bottom, so it melts into the blue. On small screens it runs off the edges. */
 .fvg-honours__bar { display: flex; align-items: center; min-height: clamp(9rem, 15vw, 15rem); overflow: hidden; padding: 0 !important; margin-bottom: var(--wp--preset--spacing--40) !important; }
-.fvg-honours__bar::before, .fvg-honours__bar::after { content: ""; flex: 1 0 clamp(3.25rem, 18vw, 4.5rem); align-self: stretch; background: url("../images/trophy-engraving.svg") right 0.75rem / 10.5rem auto no-repeat; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
+.fvg-honours__bar::before, .fvg-honours__bar::after { content: ""; flex: 1 0 clamp(3.25rem, 18vw, 4.5rem); align-self: stretch; background: url("../images/trophy-engraving.svg") right 0.75rem / 10.5rem auto no-repeat; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); opacity: 0.35; }
 .fvg-honours__bar::after { transform: scaleX(-1); }
 .fvg-honours__bar h2 { max-width: none !important; margin: 0 !important; padding: 1.5rem clamp(0.5rem, 2vw, 2rem); color: inherit; font-size: clamp(1.5rem, 1.2rem + 2vw, 2.5rem); text-wrap: balance; }
 @media (min-width: 1200px) { .fvg-honours__bar::before, .fvg-honours__bar::after { background-position: center 1rem; background-size: min(96%, 25rem) auto; } }
