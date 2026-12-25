@@ -20,8 +20,8 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
 - Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
-- A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. It's at the left end of the header bar on every screen size, with a "Shop at O’Neills" link in the footer too.
-- The Facebook and Instagram icons are back in the header bar, like the original site, at the right end opposite Shop. On phones they sit beside the menu button.
+- A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
+- The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It stays in view as you scroll on wider screens, except on pages with the photo slider, where it would cover the arrows. On tablets and phones they sit in the header bar.
 
 ### Changed
 - The phone menu icon now sits in the middle of the header bar's height instead of slightly too high.
