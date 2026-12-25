@@ -161,7 +161,7 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:group {"className":"fvg-slide","layout":{"type":"default"}} -->
 <div class="wp-block-group fvg-slide"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="https://www.fraservalleygaels.com/wp-content/uploads/2024/01/IMG_9555.jpg" alt="The 2023 women’s championship team"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo fvg_img( 'history-2023-womens-championship.webp' ); ?>" alt="The 2023 women’s championship team"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"fvg-slide__year"} -->
@@ -175,7 +175,7 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:group {"className":"fvg-slide","layout":{"type":"default"}} -->
 <div class="wp-block-group fvg-slide"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="https://www.fraservalleygaels.com/wp-content/uploads/2024/01/IMG_9556.jpg" alt="The 2023 men’s championship team"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo fvg_img( 'history-2023-mens-championship.webp' ); ?>" alt="The 2023 men’s championship team"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"fvg-slide__year"} -->
@@ -189,7 +189,7 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:group {"className":"fvg-slide","layout":{"type":"default"}} -->
 <div class="wp-block-group fvg-slide"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="https://www.fraservalleygaels.com/wp-content/uploads/2024/08/WBC-192-scaled-e1724399177765.jpg" alt="The 2024 men’s junior championship winning team"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo fvg_img( 'history-2024-mens-junior.webp' ); ?>" alt="The 2024 men’s junior championship winning team"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"fvg-slide__year"} -->
@@ -207,7 +207,7 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:group {"className":"fvg-slide","layout":{"type":"default"}} -->
 <div class="wp-block-group fvg-slide"><!-- wp:image {"sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="https://www.fraservalleygaels.com/wp-content/uploads/2024/08/WBC-290-scaled.jpg" alt="The 2024 men’s intermediate championship winning team"/></figure>
+<figure class="wp-block-image size-full"><img src="<?php echo fvg_img( 'history-2024-mens-intermediate.webp' ); ?>" alt="The 2024 men’s intermediate championship winning team"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"fvg-slide__year"} -->

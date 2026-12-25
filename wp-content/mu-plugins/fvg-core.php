@@ -465,8 +465,8 @@ function fvg_csp_sources() {
 			// Google Analytics.
 			'script'  => array( 'https://www.googletagmanager.com', 'https://www.google-analytics.com' ),
 			'connect' => array( 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com' ),
-			// Photos still on the live site's Media Library, Gravatar, analytics pixels.
-			'img'     => array( 'https://www.fraservalleygaels.com', '*.gravatar.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com' ),
+			// Gravatar, analytics pixels.
+			'img'     => array( '*.gravatar.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com' ),
 			// The training map, and video embeds volunteers can add.
 			'frame'   => array( 'https://www.openstreetmap.org', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com' ),
 		)

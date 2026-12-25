@@ -30,25 +30,64 @@ Playground loads the theme from the `feature/rebuild-2027` branch and builds the
 - **Non-admins get a short block list**, no HTML editing and no off-brand patterns from the internet.
 - **Page descriptions for Google** come from each page's Excerpt box. The four main pages have good defaults already.
 
-## Moving the live site over
+## Launching on a fresh WordPress install
 
-Do this on Flywheel's **staging** site first.
+The rebuild goes onto a **brand new, empty WordPress site** on Flywheel. The old site was hacked, so its database, plugins, theme files and admin accounts are left behind. Never import or copy any of those, and never deploy the rebuild onto the old site.
 
-1. Deploy with **Actions > Deploy > Run workflow > staging**. Add the secrets listed at the top of `deploy.yml` first.
-2. In WordPress, go to **Appearance > Themes** and activate **Fraser Valley Gaels**.
-3. For each page (Home, History, Committee, Contact Us), open it, delete the old ACF blocks, and insert the matching layout from **Patterns > Fraser Valley pages**. Swap in photos from the Media Library where you want the originals.
-4. Set each page's template to **Page without title**: the layouts include their own heading.
-5. Add a page called **Design system** (slug `design-system`) and insert **Patterns > Fraser Valley pages > Design system page**.
-6. **Settings > General**: set the site language to English (Canada).
-7. Check the site, then turn off the plugins it no longer needs:
-   - tiny-slider and AOS, which were loaded by the old theme and go automatically
-   - Float Menu
-   - WP Google Maps and WP Google Maps Pro (the contact page has its own map now)
-   - WPForms Lite, once you've sent a test message from the new contact form
-   - Advanced Custom Fields Pro and ACF Theme Code Pro, once no page uses ACF blocks
-   - Smush can stay for compressing uploads, but switch off its lazy-load setting, since WordPress does this natively now.
-8. Run Lighthouse on staging and compare with the "before" scores in the case study.
-9. When you're happy, release to `main` and deploy to **live**.
+### 1. Release the code
+
+Deploys start from the **Actions** tab, and GitHub only shows the Deploy button once `deploy.yml` is on `main`. So the release comes first. Merging to `main` doesn't change any website by itself.
+
+### 2. Create the new site
+
+1. In Flywheel, create a **new site**. Don't clone the old one or use its staging site or backups.
+2. Use a new admin username and a new, unique password.
+3. Leave **Privacy Mode** on, and work on the temporary Flywheel address for now.
+4. Change your Flywheel password too, and turn on two-factor sign-in. Remove any Flywheel collaborators you don't recognise.
+
+### 3. Put the rebuild on it
+
+1. Add the secrets listed at the top of `deploy.yml`. Set both `FLYWHEEL_SITE_STAGING` and `FLYWHEEL_SITE_LIVE` to the **new** site's folder name, never the old one's.
+2. Run **Actions > Deploy > Run workflow > staging**.
+3. Turn on SSH for the new site in Flywheel, connect, and run:
+
+   ```sh
+   wp theme activate fvg
+   wp fvg seed
+   wp language core install en_CA --activate
+   wp option update timezone_string America/Vancouver
+   ```
+
+   `wp fvg seed` builds Home, History, Committee, Contact Us and Design system, and sets the home page and page addresses.
+4. Delete WordPress's sample page and "Hello world!" post, and any plugins or themes that came with the install and aren't used.
+
+### 4. Bring over what's missing
+
+- The club's photos and wording are already in the theme. Copy anything else across **by hand**: paste text as plain text, and re-save photos before uploading them.
+- Don't use WordPress export/import, a backup or a migration plugin. They can carry the hack across.
+- Give volunteers **new accounts** with the Editor role, not Administrator. Don't reuse old passwords.
+- If the club still wants Google Analytics, set it up again. The old site used a plugin for it, which doesn't come across.
+
+### 5. Check it
+
+1. Look at every page on a phone and a computer.
+2. Send a message from the contact form and check it reaches info@fraservalleygaels.com, including the spam folder. If it doesn't arrive reliably, the site needs a mail service such as SendGrid.
+3. Run Lighthouse and compare with the "before" scores in the case study.
+
+### 6. Switch the domain
+
+Flywheel says not to have the same domain on two sites, so there's a short gap. Pick a quiet time.
+
+1. On the **old** site, make the temporary Flywheel address primary, then delete `fraservalleygaels.com` from it. Turn on Privacy Mode there.
+2. On the **new** site, add `fraservalleygaels.com` with **Primary domain** ticked and the www option on. Flywheel updates the addresses inside the pages.
+3. Update the DNS if Flywheel shows a different IP address, then turn on **Simple SSL**. Leave the club's email (MX) records alone.
+4. Turn off **Privacy Mode** on the new site, and check every page and the contact form again.
+
+### 7. Delete the old site
+
+Once the new site has everything you need, **delete the old site** and its staging copy. Left online, it can still be used by hackers. Don't restore it or any of its backups.
+
+After launch, create a staging copy of the **new** site and point `FLYWHEEL_SITE_STAGING` at it.
 
 ## Git workflow
 
