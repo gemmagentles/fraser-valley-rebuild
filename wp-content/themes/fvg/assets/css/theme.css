@@ -185,19 +185,17 @@ p, li { text-wrap: pretty; }
 .is-style-logo-tile:hover, .is-style-logo-tile:focus-within { border-color: var(--wp--preset--color--blue); }
 .is-style-logo-tile:hover img, .is-style-logo-tile:focus-within img { filter: none; }
 
-/* The open spot: a made-up logo in the style of the real ones (grey until hover), and the whole box is a link to become a sponsor.
+/* The open spot: a made-up logo in the style of the real ones (the same grey as Dublin Calling's until hover), and the whole box is a link to become a sponsor.
    The words are real text over a badge shape, so they can be edited and read aloud. Sizes follow the box (1cqw is 1% of its width). */
 .fvg-logo-spot { container-type: inline-size; box-sizing: border-box; width: 238px; aspect-ratio: 1; margin: 0 !important; }
-.fvg-logo-spot a { position: relative; isolation: isolate; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 28cqw; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--white); text-align: center; text-decoration: none; text-transform: uppercase; font-size: max(0.75rem, 5.4cqw); font-weight: 700; line-height: 1.2; letter-spacing: 0.06em; --fvg-badge: var(--wp--preset--color--slate); transition: border-color .2s; }
+.fvg-logo-spot a { position: relative; isolation: isolate; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 28.5cqw 27cqw 0; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--white); text-align: center; text-decoration: none; text-transform: uppercase; font-size: 8.5cqw; font-weight: 700; line-height: 1.1; letter-spacing: 0.04em; --fvg-badge: #5c5c5c; transition: border-color .2s; }
 .fvg-logo-spot a::before { content: ""; position: absolute; z-index: -1; top: 13cqw; left: 50%; width: 55cqw; aspect-ratio: 116 / 128; transform: translateX(-50%); background: var(--fvg-badge); -webkit-mask: url("../images/sponsor-badge.svg") center / contain no-repeat; mask: url("../images/sponsor-badge.svg") center / contain no-repeat; transition: background-color .3s; }
-.fvg-logo-spot strong { font-size: 21cqw; line-height: 1; letter-spacing: 0.02em; }
 .fvg-logo-spot em { position: absolute; bottom: 10cqw; left: 0; right: 0; color: var(--fvg-badge); font-size: max(0.75rem, 5.5cqw); font-style: normal; letter-spacing: 0.12em; transition: color .3s; }
 .fvg-logo-spot a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); --fvg-badge: var(--wp--preset--color--blue); }
 /* Small boxes: a bigger badge, so its words stay readable. */
 @container (max-width: 200px) {
-	.fvg-logo-spot a { padding-top: 23cqw; letter-spacing: 0.02em; }
+	.fvg-logo-spot a { padding: 24.5cqw 26cqw 0; font-size: 9.8cqw; }
 	.fvg-logo-spot a::before { top: 6cqw; width: 64cqw; }
-	.fvg-logo-spot strong { font-size: 24cqw; }
 	.fvg-logo-spot em { bottom: 7cqw; }
 }
 
