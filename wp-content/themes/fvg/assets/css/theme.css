@@ -103,16 +103,13 @@ img { height: auto; }
 .fvg-eyebrow::after { content: ""; width: 70px; height: 1px; background: #979797; }
 .fvg-accolades ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 
-/* Heading bar on top of the honours strip. The heading starts at the page's left edge, in line with the titles below.
-   One oversized, finely drawn cup, like an engraving, runs off the top, bottom and right of the bar. */
-.fvg-honours__bar { --fvg-cup: clamp(17rem, 50vw, 46rem); position: relative; display: flex; align-items: center; min-height: clamp(9rem, 15vw, 15rem); overflow: hidden; padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
-.fvg-honours__bar::after { content: ""; position: absolute; inset-block: 0; right: calc(var(--fvg-cup) * -0.2); width: var(--fvg-cup); background: url("../images/trophy-engraving.svg") center top calc(var(--fvg-cup) * -0.06) / 100% auto no-repeat; opacity: 0.35; pointer-events: none; }
-.fvg-honours__bar h2 { position: relative; z-index: 1; max-width: none !important; margin: 0 !important; padding: 1.5rem 0; color: inherit; font-size: clamp(1.5rem, 1.2rem + 2vw, 2.5rem); text-wrap: balance; }
-/* On phones the heading takes two lines, and the cup starts where it ends. */
-@media (max-width: 700px) {
-	.fvg-honours__bar h2 { max-width: 7.5em !important; }
-	.fvg-honours__bar::after { left: max(13.5rem, calc(100% - var(--fvg-cup) * 0.8)); right: auto; }
-}
+/* Heading bar on top of the honours strip. The heading starts at the page's left edge, in line with the titles below,
+   and ends with a small line-drawn trophy in the style of the Mission, Vision and Values icons. */
+.fvg-honours__bar { display: flex; align-items: center; min-height: clamp(9rem, 15vw, 15rem); padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
+.fvg-honours__bar h2 { display: flex; align-items: center; gap: 0.4em; max-width: none !important; margin: 0 !important; padding: 1.5rem 0; color: inherit; font-size: clamp(1.5rem, 1.2rem + 2vw, 2.5rem); }
+.fvg-honours__bar h2::after { content: ""; flex: none; width: 1.5em; aspect-ratio: 1; background: url("../images/icon-trophy.svg") center / contain no-repeat; }
+/* On phones the heading takes two lines, with the trophy beside them. */
+@media (max-width: 499px) { .fvg-honours__bar h2 { max-width: 9.2em !important; } .fvg-honours__bar h2::after { width: 2em; } }
 
 /* Honours strip: each list item gets a shield. */
 .fvg-honours ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 1.25rem 1.5rem; }
