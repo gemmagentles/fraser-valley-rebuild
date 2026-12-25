@@ -106,17 +106,17 @@ p, li { text-wrap: pretty; }
 .fvg-eyebrow::after { content: ""; width: 70px; height: 1px; background: #979797; }
 .fvg-accolades ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 
-/* Heading bar on top of the honours strip. The heading starts at the page's left edge, in line with the titles below,
+/* Heading bar on top of the honours strip. The heading is centred, like the titles below,
    and ends with a small line-drawn trophy in the style of the Mission, Vision and Values icons. */
-.fvg-honours__bar { display: flex; align-items: center; min-height: clamp(6rem, 8vw, 7.5rem); padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
-.fvg-honours__bar h2 { display: flex; align-items: center; gap: 0.4em; max-width: none !important; margin: 0 !important; padding: 1rem 0; color: inherit; }
+.fvg-honours__bar { display: flex; align-items: center; justify-content: center; min-height: clamp(6rem, 8vw, 7.5rem); padding: 0 max(var(--wp--style--root--padding-right), calc((100% - 1160px) / 2 + var(--wp--style--root--padding-right))) !important; margin-bottom: 0 !important; }
+.fvg-honours__bar h2 { display: flex; align-items: center; gap: 0.4em; max-width: none !important; margin: 0 !important; text-align: center; padding: 1rem 0; color: inherit; }
 .fvg-honours__bar h2::after { content: ""; flex: none; width: 1.5em; aspect-ratio: 1; background: url("../images/icon-trophy.svg") center / contain no-repeat; }
 /* On phones the heading takes two lines, with the trophy beside them. */
 @media (max-width: 499px) { .fvg-honours__bar h2 { max-width: 9.2em !important; } .fvg-honours__bar h2::after { width: 2em; } }
 
 /* Honours strip: each list item gets a shield. */
-.fvg-honours ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 1.25rem 1.5rem; }
-@media (max-width: 1023px) { .fvg-honours ul { grid-template-columns: repeat(2, minmax(max-content, 1fr)); } }
+.fvg-honours ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, max-content); justify-content: center; gap: 1.25rem clamp(1.5rem, 3.5vw, 5rem); }
+@media (max-width: 1023px) { .fvg-honours ul { grid-template-columns: repeat(2, max-content); } }
 .fvg-honours li { display: grid; grid-template-columns: 44px auto; align-items: center; column-gap: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.25; font-size: 0.875rem; }
 .fvg-honours li::before { content: ""; grid-row: 1 / 3; width: 34px; height: 40px; background: currentColor;
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat;
