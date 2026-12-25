@@ -288,6 +288,8 @@ img { height: auto; }
 .fvg-footer h2 { color: var(--wp--preset--color--white); }
 .fvg-footer ul { list-style: none; padding: 0; margin: 0; }
 .fvg-footer li { margin: 0.25rem 0; }
+.fvg-copyright { text-wrap: balance; }
+.fvg-copyright :is(span, a) { display: inline-block; }
 
 /* Post cards */
 .fvg-post-card { height: 100%; }

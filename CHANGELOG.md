@@ -22,6 +22,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
 - A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
 - An "Our latest competition wins" heading bar on top of the home page’s titles, in deep blue with the heading on the left and one oversized, finely drawn trophy cup, like an engraving, running off the right side, so it’s clear the club is celebrating its wins. The heading can be edited like any other text.
+- A "Designed and Developed by Gemma Gentles" credit at the end of the copyright line in the footer, linking to Gemma's portfolio.
 - The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It always stays centred on the height of the screen, on every page, and slides out by 20px when you hover over it or reach it with the keyboard. Pages have slightly wider side margins on smaller desktop windows, so it never covers text or the photo slider's arrows. On tablets and phones they sit in the header bar.
 
 ### Changed
