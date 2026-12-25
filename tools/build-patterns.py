@@ -311,7 +311,7 @@ pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles, plus an open 
                     .replace('<img ', '<a href="https://constructionlaboursolutions.com/"><img ').replace('/></figure>', '/></a></figure>'),
                     img("sponsor-dublin-calling.webp", "Dublin Calling Vancouver", "is-style-logo-tile", {"linkDestination": "custom", "href": "https://www.dublincalling.com/vancouver/home"})
                     .replace('<img ', '<a href="https://www.dublincalling.com/vancouver/home"><img ').replace('/></figure>', '/></a></figure>'),
-                    p(f'<a href="{SPONSOR_LINK}"><strong>This could be you</strong> <em>Become a sponsor</em></a>', cls="fvg-logo-spot"))
+                    p(f'<a href="{SPONSOR_LINK}">This could be <strong>you</strong> <em>Become a sponsor</em></a>', cls="fvg-logo-spot"))
                 + "</div>\n<!-- /wp:group -->",
                 button("Become a sponsor", SPONSOR_LINK, "center")),
               bg="sand", pad=("60", "60"), cls="fvg-reveal"))

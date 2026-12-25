@@ -184,16 +184,17 @@ p, li { text-wrap: pretty; }
 
 /* The open spot: looks like the logo tiles (white, thin grey line, grey until hover), and the whole box is a link to become a sponsor. */
 .fvg-logo-spot { box-sizing: border-box; width: 238px; aspect-ratio: 1; margin: 0 !important; }
-.fvg-logo-spot a { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--slate); text-align: center; text-decoration: none; line-height: 1.25; transition: border-color .2s, color .3s; }
-.fvg-logo-spot strong { display: block; max-width: 8em; font-size: 1.625rem; line-height: 1.2; text-wrap: balance; }
-.fvg-logo-spot em { font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
+.fvg-logo-spot a { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; font-size: 1.375rem; border: 1px solid var(--wp--preset--color--rule); background: var(--wp--preset--color--white); color: var(--wp--preset--color--slate); text-align: center; text-decoration: none; line-height: 1.25; transition: border-color .2s, color .3s; }
+/* "you" is the star: bold, bigger, on its own line. */
+.fvg-logo-spot strong { font-size: 2.75rem; line-height: 1; }
+.fvg-logo-spot em { margin-top: 0.875rem; font-size: 1.0625rem; font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
 .fvg-logo-spot a:is(:hover, :focus-visible) { border-color: var(--wp--preset--color--blue); color: var(--wp--preset--color--blue); }
 
 /* The intro is as wide as the row of three boxes. */
 section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-logos { gap: 2.5rem !important; margin-block: 2.5rem !important; }
 /* Tablets: the boxes shrink a little so all three stay in one row. */
-@media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } .fvg-logo-spot strong { font-size: 1.375rem; } .fvg-logo-spot a { padding: 0.5rem; } }
+@media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } .fvg-logo-spot a { padding: 0.5rem; } }
 
 /* History: big team photos you slide through, like the original site's slider.
    Rule: the whole slider fits the screen height, so a photo is never cut off and the

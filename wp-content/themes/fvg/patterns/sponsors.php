@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"className":"fvg-logo-spot","lock":{"move":true,"remove":true}} -->
-<p class="fvg-logo-spot"><a href="mailto:info@fraservalleygaels.com?subject=Sponsorship"><strong>This could be you</strong> <em>Become a sponsor</em></a></p>
+<p class="fvg-logo-spot"><a href="mailto:info@fraservalleygaels.com?subject=Sponsorship">This could be <strong>you</strong> <em>Become a sponsor</em></a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
