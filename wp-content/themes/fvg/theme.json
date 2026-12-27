@@ -88,7 +88,7 @@
 			"link": {
 				"color": { "text": "var:preset|color|blue" },
 				"typography": { "textDecoration": "underline" },
-				":hover": { "color": { "text": "var:preset|color|night" } },
+				":hover": { "typography": { "textDecoration": "none" }, "color": { "text": "var:preset|color|night" } },
 				":focus-visible": { "outline": { "color": "var:preset|color|blue", "offset": "3px", "style": "solid", "width": "3px" } }
 			},
 			"heading": {
