@@ -68,6 +68,18 @@ foreach ( array( 'heading', 'paragraph', 'list-item', 'post-title' ) as $fvg_blo
 unset( $fvg_block );
 
 /**
+ * Social links set to open in a new tab say so to screen readers.
+ */
+add_filter(
+	'render_block_core/social-link',
+	function ( $html ) {
+		return str_contains( $html, 'target="_blank"' )
+			? str_replace( '</a>', '<span class="screen-reader-text"> (opens in a new tab)</span></a>', $html )
+			: $html;
+	}
+);
+
+/**
  * Load the slider script only when a page has the team photo slider.
  */
 add_filter(
