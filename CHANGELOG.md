@@ -29,7 +29,6 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
 - Fonts are served from the site itself, and only two weights load.
 - Images are WebP and sized for the space they fill; new uploads are saved as WebP.
-- The contact page map is a "Get directions" link instead of a 20-script map plugin.
 - Page titles read "History | Fraser Valley Gaels" with no repeated words.
 - The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in the blue honours strip.
 - The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
@@ -51,26 +50,27 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The history page is a slider again, like the original: one big team photo at a time with the next one peeking in, a blue bar with the year badge, the team name and caption underneath, and arrow buttons with a "1 of 14" count. You can also swipe or use the arrow keys. It has all 14 photos from the original (it had 8 small ones in a grid) and the original captions.
 - The history slider always fits the screen height: each photo is shown whole (never cropped) and as big as fits, with the year, team name, caption and count underneath, and the left and right arrows sit either side of the photo, level with its middle. On phones held upright, photos are sized by the screen width so there's no empty space above them.
 - History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
-- The contact page looks like the original again: a "Get in touch" heading over a form (name, email, message, blue pill Submit button), then a map of the pitch on sand with a white "Training, Kitsilano" card on top. The form emails info@fraservalleygaels.com with no form plugin, and the map is a single OpenStreetMap frame that only loads when you scroll to it, with no map scripts.
 - Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
 - The committee page has photo cards again, like the original Cards with Captions component: photo on top, name and role on a blue panel underneath, four across on desktop, three on tablets and two on phones. There's one card per person, so shared roles are separate cards, and someone with two roles has both on one card. Anyone without a photo yet shows the original blank avatar.
 - Every section is locked more tightly: volunteers can change words, links and photos, but can't delete or move a section, or add, move or delete the parts inside it, even through WordPress's "Edit pattern" button. They can still add a paragraph to running text, and add or remove titles in the honours strip's list. Admins can unlock a section to change its layout.
 - The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
 - The site no longer allows images from the old site's address.
 - The launch plan in the README is now a brand new WordPress install, so nothing from the hacked site's database, plugins, theme files or admin accounts comes across.
-- On desktop, the white "Kitsilano" card on the contact page hangs a quarter of its width off the left of the map, in the same overlapping style as the home page's 50/50 rows. The card and the map line up with the ends of the menu bar.
-- The contact page map appears straight away. A saved picture of the same map, pin included, shows first, and the live OpenStreetMap map fades in over it once it's ready.
-- The contact page header is plain white, without the sand background and diagonal lines.
-- The contact page has a new two-tone card. The heading, a short welcome, the club's email address, the training pitch and the social links are on club blue, with a diagonal like the header's. The form sits beside them, or underneath on phones.
-- The contact form is shorter and easier to use: name and email are side by side on bigger screens, each label sits inside a rounded pale grey box, the box you're typing in gets a club blue outline, and the button says "Send message".
-- If something is missing, the contact form says what to fix in words in that field's box and moves the cursor there. Messages send without leaving the page, so nothing typed is lost if sending fails. It still works with JavaScript turned off.
-- The heading on the training card is now "Training is in Kitsilano" instead of "Kitsilano", with the small label "Where we train" above it.
-- The contact page heading is now "Contact Fraser Valley Gaels" instead of "Get in touch", so search engines and screen-reader users know whose contact page it is.
-
-### Fixed
-- On desktop, the map pin for the training pitch now shows beside the white "Kitsilano" card on the contact page, instead of hiding behind it.
+- The contact page sits on the same pale grey as the other pages, from the header (with its diagonal lines) down to the end of the contact card.
+- The contact page has a new two-tone section. The heading, a short welcome, the club's email address, the training pitch with a "Get directions" link, and the social links are on club blue. The form sits beside them in a white box on a map of the pitch, or underneath on phones.
+- The map behind the contact form is a saved OpenStreetMap picture, so it shows straight away and loads nothing from other sites. It's zoomed out far enough to see how far the pitch is from downtown.
+- On phones and tablets, the top of the contact card is cut into a shallow V under the crest, at the same angle as the header's diagonal lines.
+- On desktop, the contact card's blue panel runs out to the left edge of the screen, like the blue panels behind the home page photos.
+- Facebook and Instagram links across the site, and the directions and map credit links on the contact page, open in a new tab, so a half-written message isn't lost. Screen readers say so, and an icon shows it everywhere except the header, where there's no room.
+- The contact page has a "Frequently asked questions" section under the form, with six questions that open to show the answer. The welcome at the top of the page links straight to it. It's also a ready-made section for other pages, and it works without JavaScript.
+- The Facebook and Instagram buttons on the contact card fill white with blue text when you point at them, instead of growing.
+- The contact form is shorter and easier to use: name and email are side by side on bigger screens, each label sits inside a rounded pale grey box with a soft inner shadow, the box you're typing in gets a club blue outline, and the button says "Send message".
+- If something is missing, the contact form says what to fix in words under that field's box and moves the cursor there. Messages send without leaving the page, so nothing typed is lost if sending fails. It still works with JavaScript turned off.
+- The contact page heading is now "Contact the Fraser Valley Gaels team" instead of "Get in touch", so search engines and screen-reader users know whose contact page it is.
 
 ### Removed
+- The separate "Where we train" map section. The map is now behind the contact form, the directions link is in the contact details, and the training details are in the frequently asked questions.
+- The live OpenStreetMap frame, so the site no longer allows frames from openstreetmap.org.
 - The text-only committee role cards, replaced by the photo cards.
 - The team photo grid on the history page, replaced by the slider.
 - jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.
