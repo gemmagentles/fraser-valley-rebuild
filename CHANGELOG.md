@@ -1,0 +1,65 @@
+# Changelog
+
+All notable changes to this project are written here, in plain words.
+The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- A new block theme for Fraser Valley Gaels, built from native WordPress blocks instead of ACF blocks.
+- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee photo cards, contact and training location.
+- Whole-page starting points for Home, History, Committee and Contact Us.
+- Locked layouts: each section lets people change words and photos but not break the design.
+- A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
+- Editor guard-rails for non-admins: a short list of blocks, no raw HTML editing, no off-brand patterns.
+- Gentle scroll-in motion that switches off for anyone who prefers less motion. The 50/50 photos slide in over their blue panels, from the side each one sits on.
+- A one-click WordPress Playground preview and a hand-started deploy to Flywheel (staging first).
+- `wp fvg seed` to build the main pages on a fresh site.
+- A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
+
+- Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
+- Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
+- A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
+- A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
+- A slim "Our latest competition wins" heading bar on top of the home page’s titles, in the same blue as the menu bar with the heading in the centre, followed by a small line-drawn trophy that matches the Mission, Vision and Values icons, so it’s clear the club is celebrating its wins. It is the same size as the other section headings (a little smaller on phones, to stay on one line), so the main page heading is always the biggest. The heading can be edited like any other text.
+- A "Designed and Developed by Gemma Gentles" credit at the end of the copyright line in the footer, linking to Gemma's portfolio.
+- The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It always stays centred on the height of the screen, on every page, and the part you hover over or reach with the keyboard (Shop, Facebook or Instagram) pushes out by 20px while the rest stays put. Pages have slightly wider side margins on smaller desktop windows, so it never covers text or the photo slider's arrows. On tablets and phones they sit in the header bar.
+
+### Changed
+- The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
+- Fonts are served from the site itself, and only two weights load.
+- Images are WebP and sized for the space they fill; new uploads are saved as WebP.
+- The contact page map is a "Get directions" link instead of a 20-script map plugin.
+- Page titles read "History | Fraser Valley Gaels" with no repeated words.
+- The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in the blue honours strip.
+- The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
+- Every title in the honours strip shows its competition’s own logo instead of a generic shield: Vancouver GAA for the Vancouver Championships, Canada GAA for the Canadian Championship, and the West Coast Sevens logo.
+- On phones the honours strip’s titles stay on one line that you slide with your finger, so the strip stays short however many titles the club adds.
+- The honours strip lies over the top of the trophy photo on see-through blue (40%). The photo is darkened behind it so the white text still passes WCAG AA contrast.
+- The honours strip lines its titles up in tidy rows and columns (three across on desktop, two on tablets), centred under the heading, and every logo sits in its white circle with the same margin and a solid, rich gold ring.
+- The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
+- On phones and small tablets, where the footer is one column, everything in it is centred.
+- On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
+- Menu links have a line that slides in underneath from the left on hover or keyboard focus, and slides out to the right.
+- No orphan words: headings, paragraphs and list items never end with one word alone on the last line, at any screen size. This also covers anything volunteers add later.
+- The sponsor boxes are 20% smaller, with a third matching box where a round badge, the same size as Dublin Calling’s logo, says "This Could Be You" and links to become a sponsor.
+- The Mission, Vision and Values icons are 20% bigger, and their headings are the same size as the 50/50 headings.
+- There's 25px less empty space between the crest and the page heading, and another 20px less on desktop.
+- On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
+- The pale diagonal lines behind the menu are back on desktop, like the original site: a white V behind the bar and crest, with sand sloping down from each side. Phones keep the plain sand background, as before.
+- Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.
+- The history page is a slider again, like the original: one big team photo at a time with the next one peeking in, a blue bar with the year badge, the team name and caption underneath, and arrow buttons with a "1 of 14" count. You can also swipe or use the arrow keys. It has all 14 photos from the original (it had 8 small ones in a grid) and the original captions.
+- The history slider always fits the screen height: each photo is shown whole (never cropped) and as big as fits, with the year, team name, caption and count underneath, and the left and right arrows sit either side of the photo, level with its middle. On phones held upright, photos are sized by the screen width so there's no empty space above them.
+- History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
+- The contact page looks like the original again: a "Get in touch" heading over a form (name, email, message, blue pill Submit button), then a map of the pitch on sand with a white "Training, Kitsilano" card on top. The form emails info@fraservalleygaels.com with no form plugin, and the map is a single OpenStreetMap frame that only loads when you scroll to it, with no map scripts.
+- Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
+- The committee page has photo cards again, like the original Cards with Captions component: photo on top, name and role on a blue panel underneath, four across on desktop, three on tablets and two on phones. There's one card per person, so shared roles are separate cards, and someone with two roles has both on one card. Anyone without a photo yet shows the original blank avatar.
+- Every section is locked more tightly: volunteers can change words, links and photos, but can't delete or move a section, or add, move or delete the parts inside it, even through WordPress's "Edit pattern" button. They can still add a paragraph to running text, and add or remove titles in the honours strip's list. Admins can unlock a section to change its layout.
+- The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
+- The site no longer allows images from the old site's address.
+- The launch plan in the README is now a brand new WordPress install, so nothing from the hacked site's database, plugins, theme files or admin accounts comes across.
+
+### Removed
+- The text-only committee role cards, replaced by the photo cards.
+- The team photo grid on the history page, replaced by the slider.
+- jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.
