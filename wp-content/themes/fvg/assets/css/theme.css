@@ -276,8 +276,8 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-contact .fvg-contact__panel h3 + ul { margin-top: -0.875rem; }
 .fvg-contact__panel a { color: inherit; }
 /* Text links that open a new tab get the external link icon. The social buttons already have an icon of their own. */
-:is(.fvg-contact, .fvg-faqs) a[target="_blank"]:not(.wp-block-social-link-anchor) { white-space: nowrap; }
-:is(.fvg-contact, .fvg-faqs) a[target="_blank"]:not(.wp-block-social-link-anchor)::after { content: ""; display: inline-block; width: 0.9em; height: 0.9em; margin-left: 0.4em; vertical-align: -0.08em; background: currentColor; -webkit-mask: var(--fvg-external) center / contain no-repeat; mask: var(--fvg-external) center / contain no-repeat; --fvg-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7M21 3l-10 10M18 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6'/%3E%3C/svg%3E"); }
+:is(.fvg-contact, .fvg-faqs, .fvg-footer .wp-block-navigation) a[target="_blank"]:not(.wp-block-social-link-anchor) { white-space: nowrap; }
+:is(.fvg-contact, .fvg-faqs, .fvg-footer .wp-block-navigation) a[target="_blank"]:not(.wp-block-social-link-anchor)::after { content: ""; display: inline-block; width: 0.9em; height: 0.9em; margin-left: 0.4em; vertical-align: -0.08em; background: currentColor; -webkit-mask: var(--fvg-external) center / contain no-repeat; mask: var(--fvg-external) center / contain no-repeat; --fvg-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7M21 3l-10 10M18 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6'/%3E%3C/svg%3E"); }
 .fvg-contact__details { list-style: none; padding: 0; }
 .fvg-contact__details li { position: relative; padding-left: 2.25rem; line-height: 1.4; overflow-wrap: anywhere; }
 .fvg-contact__details li + li { margin-top: 1.125rem; }

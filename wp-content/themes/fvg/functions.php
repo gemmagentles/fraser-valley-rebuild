@@ -70,16 +70,16 @@ foreach ( array( 'heading', 'paragraph', 'list-item', 'post-title' ) as $fvg_blo
 unset( $fvg_block );
 
 /**
- * Social links set to open in a new tab say so to screen readers.
+ * Social, menu and button links set to open in a new tab say so to screen readers.
  */
-add_filter(
-	'render_block_core/social-link',
-	function ( $html ) {
-		return str_contains( $html, 'target="_blank"' )
-			? str_replace( '</a>', '<span class="screen-reader-text"> (opens in a new tab)</span></a>', $html )
-			: $html;
-	}
-);
+function fvg_new_tab_note( $html ) {
+	return str_contains( $html, 'target="_blank"' )
+		? str_replace( '</a>', '<span class="screen-reader-text"> (opens in a new tab)</span></a>', $html )
+		: $html;
+}
+add_filter( 'render_block_core/social-link', 'fvg_new_tab_note' );
+add_filter( 'render_block_core/navigation-link', 'fvg_new_tab_note' );
+add_filter( 'render_block_core/button', 'fvg_new_tab_note' );
 
 /**
  * Load the questions and competition titles scripts only on pages that use them.
