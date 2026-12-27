@@ -12,6 +12,8 @@ p, li { text-wrap: pretty; }
 
 /* ---------- Header ---------- */
 .fvg-header { position: relative; z-index: 20; }
+/* The contact page header is plain white, with no sand. */
+body:has(.fvg-contact) .fvg-header { background-color: var(--wp--preset--color--white) !important; }
 .fvg-header__bar { position: relative; min-height: 60px; border-radius: 999px; }
 .fvg-header__bar .wp-block-site-logo { margin: 0; }
 .fvg-header__bar .wp-block-navigation a { padding-block: 0.6rem; text-decoration: none; }
@@ -22,12 +24,9 @@ p, li { text-wrap: pretty; }
 @media (min-width: 900px) {
 	/* Like the original: the bar runs through the middle of the crest (centred on the bar, nudged 7px down). */
 	.fvg-header { padding-top: 110px !important; padding-bottom: 65px !important; }
-	/* The contact page is white under the header, so the tip of the crest needs a little more sand. */
-	body:has(.fvg-contact) .fvg-header { padding-bottom: 85px !important; }
 	/* The original's diagonal lines: a white V behind the bar and crest, with the sand sloping down from each side.
 	   The slope is the original's (227px down for every 950px across), and the point stops just under the crest on very wide screens. */
 	.fvg-header::before { --fvg-v-side: 60px; --fvg-v-point: min(calc(var(--fvg-v-side) + 50vw * 0.239), 100%); content: ""; position: absolute; inset: 0 0 -20px; background: var(--wp--preset--color--white); clip-path: polygon(0 0, 100% 0, 100% var(--fvg-v-side), 50% var(--fvg-v-point), 0 var(--fvg-v-side)); pointer-events: none; }
-	body:has(.fvg-contact) .fvg-header::before { bottom: 0; }
 	.fvg-header__bar { justify-content: center !important; padding-inline: 2.5rem; }
 	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: calc(50% + 7px); transform: translate(-50%, -50%); line-height: 0; }
 	.fvg-header__bar .wp-block-site-logo img { width: 200px !important; height: auto; }
@@ -40,8 +39,6 @@ p, li { text-wrap: pretty; }
 @media (max-width: 899px) {
 	/* The bar fills the top of the screen, edge to edge, with the crest in the sand below it. */
 	.fvg-header { --fvg-crest-gap: 1.75rem; padding: 0 0 calc(var(--fvg-crest-gap) + 124px) !important; }
-	/* The contact page is white under the header, so the crest needs some sand below it. */
-	body:has(.fvg-contact) .fvg-header { padding-bottom: calc(var(--fvg-crest-gap) * 2 + 149px) !important; }
 	.fvg-header__bar .wp-block-navigation__container { column-gap: 1.75rem; }
 	.fvg-header > .fvg-header__bar { max-width: none; margin-inline: 0 !important; border-radius: 0; padding: 0.375rem 0.75rem !important; justify-content: flex-end !important; }
 	.fvg-header__bar .wp-block-site-logo { position: absolute; left: 50%; top: calc(100% + var(--fvg-crest-gap)); transform: translateX(-50%); line-height: 0; }
