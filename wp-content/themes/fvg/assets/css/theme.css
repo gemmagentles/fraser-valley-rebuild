@@ -15,10 +15,10 @@ p, li { text-wrap: pretty; }
 .fvg-header__bar { position: relative; min-height: 60px; border-radius: 999px; }
 .fvg-header__bar .wp-block-site-logo { margin: 0; }
 .fvg-header__bar .wp-block-navigation a { padding-block: 0.6rem; text-decoration: none; }
-/* Menu links: a line slides in under the word from the left, and carries on out to the right when you leave. */
-.fvg-header__bar .wp-block-navigation a:hover { text-decoration: none; }
-.fvg-header__bar .wp-block-navigation-item__label { padding-bottom: 6px; background: linear-gradient(currentColor, currentColor) right bottom / 0 2px no-repeat; transition: background-size .3s cubic-bezier(.4, 0, .2, 1); }
-.fvg-header__bar .wp-block-navigation :is(a:hover, a:focus-visible) .wp-block-navigation-item__label { background-position: left bottom; background-size: 100% 2px; }
+/* Menu links, in the header and the footer: a line slides in under the word from the left, and carries on out to the right when you leave. */
+:is(.fvg-header__bar, .fvg-footer) .wp-block-navigation a:hover { text-decoration: none; }
+:is(.fvg-header__bar, .fvg-footer) .wp-block-navigation-item__label { padding-bottom: 6px; background: linear-gradient(currentColor, currentColor) right bottom / 0 2px no-repeat; transition: background-size .3s cubic-bezier(.4, 0, .2, 1); }
+:is(.fvg-header__bar, .fvg-footer) .wp-block-navigation :is(a:hover, a:focus-visible) .wp-block-navigation-item__label { background-position: left bottom; background-size: 100% 2px; }
 @media (min-width: 900px) {
 	/* Like the original: the bar runs through the middle of the crest (centred on the bar, nudged 7px down). */
 	.fvg-header { padding-top: 110px !important; padding-bottom: 65px !important; }
