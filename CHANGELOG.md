@@ -58,6 +58,17 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
 - The site no longer allows images from the old site's address.
 - The launch plan in the README is now a brand new WordPress install, so nothing from the hacked site's database, plugins, theme files or admin accounts comes across.
+- On desktop, the white "Kitsilano" card on the contact page hangs a quarter of its width off the left of the map, in the same overlapping style as the home page's 50/50 rows. The card and the map line up with the ends of the menu bar.
+- The contact page map appears straight away. A saved picture of the same map, pin included, shows first, and the live OpenStreetMap map fades in over it once it's ready.
+- The contact page header is plain white, without the sand background and diagonal lines.
+- The contact page has a new two-tone card. The heading, a short welcome, the club's email address, the training pitch and the social links are on club blue, with a diagonal like the header's. The form sits beside them, or underneath on phones.
+- The contact form is shorter and easier to use: name and email are side by side on bigger screens, each label sits inside a rounded pale grey box, the box you're typing in gets a club blue outline, and the button says "Send message".
+- If something is missing, the contact form says what to fix in words in that field's box and moves the cursor there. Messages send without leaving the page, so nothing typed is lost if sending fails. It still works with JavaScript turned off.
+- The heading on the training card is now "Training is in Kitsilano" instead of "Kitsilano", with the small label "Where we train" above it.
+- The contact page heading is now "Contact Fraser Valley Gaels" instead of "Get in touch", so search engines and screen-reader users know whose contact page it is.
+
+### Fixed
+- On desktop, the map pin for the training pitch now shows beside the white "Kitsilano" card on the contact page, instead of hiding behind it.
 
 ### Removed
 - The text-only committee role cards, replaced by the photo cards.
