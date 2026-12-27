@@ -156,6 +156,8 @@ p, li { text-wrap: pretty; }
 /* Rule: every 50/50 image is the same size, whatever shape is uploaded. 4:3, cropped to fill. */
 .fvg-story .fvg-story__media .wp-block-image { margin: 0; }
 .fvg-story .fvg-story__media .wp-block-image img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3 !important; object-fit: cover; display: block; }
+/* The photo takes 60% of the row and the words 40%, so the photo is 20% bigger than in an even split. */
+@media (min-width: 900px) { .wp-block-columns.fvg-story > .wp-block-column.wp-block-column { flex-grow: 2; } .wp-block-columns.fvg-story > .wp-block-column.fvg-story__media { flex-grow: 3; } }
 .fvg-story + .fvg-story { margin-top: clamp(2.5rem, 6vw, 5rem); }
 @media (max-width: 781px) { .fvg-story .fvg-story__media { order: -1; } }
 /* Blue panel behind 50/50 images, carried over from the original half-and-half panel. It bleeds off the outer edge, away from the text. */
