@@ -3,8 +3,8 @@
  * Fraser Valley Gaels block theme.
  *
  * Keeps the front end lean: one small stylesheet, no jQuery, no slider
- * libraries, no external fonts. The small script for the questions only loads on pages
- * that use them. Everything else lives in theme.json, templates and patterns.
+ * libraries, no external fonts. The small scripts for the questions and the
+ * competition titles only load on pages that use them. Everything else lives in theme.json, templates and patterns.
  *
  * @package fvg
  */
@@ -34,16 +34,18 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'fvg-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), FVG_VERSION );
-		wp_register_script(
-			'fvg-faqs',
-			get_theme_file_uri( 'assets/js/faqs.js' ),
-			array(),
-			FVG_VERSION,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
+		foreach ( array( 'faqs', 'titles' ) as $script ) {
+			wp_register_script(
+				"fvg-$script",
+				get_theme_file_uri( "assets/js/$script.js" ),
+				array(),
+				FVG_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 	}
 );
 
@@ -80,13 +82,16 @@ add_filter(
 );
 
 /**
- * Load the questions script only on pages that use them.
+ * Load the questions and competition titles scripts only on pages that use them.
  */
 add_filter(
 	'render_block_core/group',
 	function ( $html, $block ) {
 		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-faqs' ) ) {
 			wp_enqueue_script( 'fvg-faqs' );
+		}
+		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-honours__strip' ) ) {
+			wp_enqueue_script( 'fvg-titles' );
 		}
 		return $html;
 	},
