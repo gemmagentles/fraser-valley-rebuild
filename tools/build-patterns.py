@@ -404,9 +404,28 @@ def shortcode(code):
     return f"<!-- wp:shortcode -->\n{code}\n<!-- /wp:shortcode -->"
 
 
-pattern("contact", "Get in touch", "Contact heading and the email form, like the original site.",
-        group(j(h(1, "Get in touch", "center", {"textColor": "slate"}), shortcode("[fvg_contact_form]")),
-              pad=("60", "60"), cls="fvg-contact fvg-reveal", layout={"type": "constrained", "contentSize": "660px"}))
+CONTACT_P = ("Questions about joining, training or sponsoring the club? Send us a message and someone "
+             "from the committee will get back to you.")
+
+
+def socials():
+    return ('<!-- wp:social-links {"iconColor":"white","iconColorValue":"#FFFFFF","showLabels":true,"className":"is-style-logos-only fvg-contact__social"} -->\n'
+            '<ul class="wp-block-social-links has-visible-labels has-icon-color is-style-logos-only fvg-contact__social">'
+            '<!-- wp:social-link {"url":"https://www.facebook.com/FraserValleyG","service":"facebook","label":"Facebook"} /-->\n\n'
+            '<!-- wp:social-link {"url":"https://www.instagram.com/fraservalleygaels/","service":"instagram","label":"Instagram"} /--></ul>\n'
+            '<!-- /wp:social-links -->')
+
+
+pattern("contact", "Get in touch", "A two-tone card: the club's contact details on blue, beside the email form.",
+        group(group(j(group(j(h(1, "Contact Fraser Valley Gaels", extra={"textColor": "white"}),
+                              p(CONTACT_P),
+                              ul([('<a href="mailto:info@fraservalleygaels.com">info@fraservalleygaels.com</a>', "is-email"),
+                                  ("Prince of Wales football pitch, Kitsilano, Vancouver", "is-place")], "fvg-contact__details"),
+                              socials()),
+                            bg="blue", text="white", pad=None, cls="fvg-contact__panel", align=None, lock=False, layout={"type": "default"}, tag="div"),
+                      shortcode("[fvg_contact_form]")),
+                    pad=None, cls="fvg-contact__card", align=None, lock=False, layout={"type": "default"}, tag="div"),
+              pad=("50", "60"), cls="fvg-contact fvg-reveal", layout={"type": "constrained", "contentSize": "1160px"}))
 pattern("training-location", "Where we train", "A map of the training pitch with a white card on top, like the original site.",
         group(j(shortcode("[fvg_map]"),
                 group(j(p("Where we train", cls="fvg-eyebrow"), h(2, "Training is in Kitsilano", extra={"textColor": "slate"}),
@@ -456,7 +475,7 @@ SECTIONS = [
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a matching “This could be you” box that links to becoming a sponsor."),
     ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
-    ("Get in touch", "Slate heading over a simple email form with a blue pill button."),
+    ("Get in touch", "One rounded card: the heading and contact details on blue, beside a short email form with the labels inside its boxes."),
     ("Where we train", "Map of the pitch on sand with a white card on top."),
 ]
 DS_INTRO = ("The colours, type, spacing and building blocks behind fraservalleygaels.com. "

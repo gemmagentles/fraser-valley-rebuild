@@ -247,7 +247,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Get in touch</strong>Slate heading over a simple email form with a blue pill button.</li>
+<li><strong>Get in touch</strong>One rounded card: the heading and contact details on blue, beside a short email form with the labels inside its boxes.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
