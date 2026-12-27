@@ -3,7 +3,8 @@
  * Fraser Valley Gaels block theme.
  *
  * Keeps the front end lean: one small stylesheet, no jQuery, no slider
- * libraries, no external fonts. Everything else lives in theme.json, templates and patterns.
+ * libraries, no external fonts. The small script for the questions only loads on pages
+ * that use them. Everything else lives in theme.json, templates and patterns.
  *
  * @package fvg
  */
@@ -33,6 +34,16 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'fvg-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), FVG_VERSION );
+		wp_register_script(
+			'fvg-faqs',
+			get_theme_file_uri( 'assets/js/faqs.js' ),
+			array(),
+			FVG_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 	}
 );
 
@@ -55,6 +66,33 @@ foreach ( array( 'heading', 'paragraph', 'list-item', 'post-title' ) as $fvg_blo
 	add_filter( "render_block_core/$fvg_block", 'fvg_no_orphans', 20 );
 }
 unset( $fvg_block );
+
+/**
+ * Social links set to open in a new tab say so to screen readers.
+ */
+add_filter(
+	'render_block_core/social-link',
+	function ( $html ) {
+		return str_contains( $html, 'target="_blank"' )
+			? str_replace( '</a>', '<span class="screen-reader-text"> (opens in a new tab)</span></a>', $html )
+			: $html;
+	}
+);
+
+/**
+ * Load the questions script only on pages that use them.
+ */
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-faqs' ) ) {
+			wp_enqueue_script( 'fvg-faqs' );
+		}
+		return $html;
+	},
+	10,
+	2
+);
 
 /**
  * Give the theme's history photos their real width and height. The browser then saves the

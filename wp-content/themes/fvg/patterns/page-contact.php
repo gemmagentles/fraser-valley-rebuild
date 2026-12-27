@@ -3,7 +3,7 @@
  * Title: Contact page
  * Slug: fvg/page-contact
  * Categories: fvg-pages
- * Description: Email form and the map of where we train, like the original site.
+ * Description: Contact intro, contact details, email form over the map, and common questions.
  * Block Types: core/post-content
  * Post Types: page
  * Template Types: front-page, page
@@ -12,6 +12,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
+<!-- wp:pattern {"slug":"fvg/contact-intro"} /-->
+
 <!-- wp:pattern {"slug":"fvg/contact"} /-->
 
-<!-- wp:pattern {"slug":"fvg/training-location"} /-->
+<!-- wp:pattern {"slug":"fvg/faqs"} /-->

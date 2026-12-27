@@ -32,7 +32,7 @@ def img(file, alt, cls="", extra=None, size="full"):
             f"<!-- /wp:image -->")
 
 
-def h(level, text, align=None, extra=None):
+def h(level, text, align=None, extra=None, anchor=None):
     a = {"level": level} if level != 2 else {}
     cls = ["wp-block-heading"]
     if align:
@@ -44,7 +44,8 @@ def h(level, text, align=None, extra=None):
             cls += [f"has-{extra['textColor']}-color", "has-text-color"]
         if "fontSize" in extra:
             cls.append(f"has-{extra['fontSize']}-font-size")
-    return f"<!-- wp:heading{attrs(a)} -->\n<h{level} class=\"{' '.join(cls)}\">{text}</h{level}>\n<!-- /wp:heading -->"
+    at = f' id="{anchor}"' if anchor else ""
+    return f"<!-- wp:heading{attrs(a)} -->\n<h{level} class=\"{' '.join(cls)}\"{at}>{text}</h{level}>\n<!-- /wp:heading -->"
 
 
 def p(text, align=None, cls=None, size=None, name=None):
@@ -86,6 +87,11 @@ def button(text, href, align="left"):
             f'<div class="wp-block-buttons"><!-- wp:button -->\n'
             f'<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="{href}">{text}</a></div>\n'
             f"<!-- /wp:button --></div>\n<!-- /wp:buttons -->")
+
+
+def new_tab(url, text):
+    """A link that opens a new tab and says so to screen readers. The icon comes from theme.css."""
+    return f'<a href="{url}" target="_blank" rel="noreferrer noopener">{text}<span class="screen-reader-text"> (opens in a new tab)</span></a>'
 
 
 def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", lock=True, layout=None, tag="section", label=None, name=None, allowed=None):
@@ -165,6 +171,12 @@ def col(inner, bg=None, pad=None, valign=None, width=None, cls=None):
     return f"<!-- wp:column{attrs(a)} -->\n<div class=\"{' '.join(c)}\"{s}>{inner}</div>\n<!-- /wp:column -->"
 
 
+def details(question, answer, opened=False):
+    a = {"showContent": True} if opened else {}
+    return (f'<!-- wp:details{attrs(a)} -->\n<details class="wp-block-details"{" open" if opened else ""}><summary>{question}</summary>'
+            f"{p(answer)}</details>\n<!-- /wp:details -->")
+
+
 def j(*parts):
     return "\n\n".join(parts)
 
@@ -178,7 +190,7 @@ def lock_down(markup, name=None):
     templateLock "contentOnly" isn't enough: WordPress shows everyone an "Edit pattern"
     button that switches it off. So blocks also get a lock against moving and
     deleting, and containers get templateLock "all" so nothing can be added or removed
-    inside. Repeated containers (cards, years) rely on that alone: an admin unlocks
+    inside. Repeated containers (cards, years, questions) rely on that alone: an admin unlocks
     the grid once, then can duplicate or delete any of them.
     Lists stay open, so volunteers can still add and remove list items.
     """
@@ -204,7 +216,7 @@ def lock_down(markup, name=None):
         if m[4]:  # Self-closing: a reference to another pattern.
             return m[0]
         container = m[2] in ("group", "columns", "column")
-        if depth < 2 or not (container or m[2] == "list-item"):
+        if depth < 2 or not (container or m[2] in ("list-item", "details")):
             a["lock"] = {"move": True, "remove": True}
         if depth == 0:
             # Text can run to another paragraph. Nothing else can be added.
@@ -437,23 +449,67 @@ def shortcode(code):
     return f"<!-- wp:shortcode -->\n{code}\n<!-- /wp:shortcode -->"
 
 
-pattern("contact", "Get in touch", "Contact heading and the email form, like the original site.",
-        group(j(h(1, "Get in touch", "center", {"textColor": "slate"}), shortcode("[fvg_contact_form]")),
-              pad=("60", "60"), cls="fvg-contact fvg-reveal", layout={"type": "constrained", "contentSize": "660px"}))
-pattern("training-location", "Where we train", "A map of the training pitch with a white card on top, like the original site.",
-        group(j(shortcode("[fvg_map]"),
-                group(j(p("Training", cls="fvg-eyebrow"), h(2, "Kitsilano", extra={"textColor": "slate"}),
-                        p("The men’s and women’s teams both train in Kitsilano, Vancouver, at the Prince of Wales football pitch. Follow us on <a href=\"https://www.facebook.com/FraserValleyG\">Facebook</a> or <a href=\"https://www.instagram.com/fraservalleygaels/\">Instagram</a> for real-time updates."),
-                        button("Get directions", MAPS)),
-                      pad=None, cls="fvg-map__card", align=None, lock=False, layout={"type": "default"}, tag="div")),
-              bg="sand", pad=("50", "60"), cls="fvg-map", layout={"type": "constrained", "contentSize": "1120px"}))
+CONTACT_P = ("Questions about joining, training or sponsoring the club? Check the <a href=\"#faqs\">FAQs below</a> for a quick answer. "
+             "If you can’t find an answer to your question, fill in the form.")
+
+pattern("contact-intro", "Contact intro", "The contact page heading, divider and a short welcome on sand.",
+        group(j(h(1, "Contact the Fraser Valley Gaels team", "center"), divider(), p(CONTACT_P, "center")),
+              bg="sand", pad=("50", "50"), cls="fvg-reveal"))
+
+
+MAP_CREDIT = "© " + new_tab("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")
+
+
+def socials():
+    return ('<!-- wp:social-links {"iconColor":"white","iconColorValue":"#FFFFFF","openInNewTab":true,"showLabels":true,"className":"is-style-logos-only fvg-contact__social"} -->\n'
+            '<ul class="wp-block-social-links has-visible-labels has-icon-color is-style-logos-only fvg-contact__social">'
+            '<!-- wp:social-link {"url":"https://www.facebook.com/FraserValleyG","service":"facebook","label":"Facebook"} /-->\n\n'
+            '<!-- wp:social-link {"url":"https://www.instagram.com/fraservalleygaels/","service":"instagram","label":"Instagram"} /--></ul>\n'
+            '<!-- /wp:social-links -->')
+
+
+pattern("contact", "Get in touch", "The club's contact details on blue, beside the email form on a map of the training pitch.",
+        group(group(j(group(j(h(2, "Contact details", extra={"textColor": "white"}),
+                              p("Send us a message via the contact form and one of our committee members will get back to you as soon as possible."),
+                              h(3, "Email directly", extra={"textColor": "white"}),
+                              ul([('<a href="mailto:info@fraservalleygaels.com">info@fraservalleygaels.com</a>', "is-email")], "fvg-contact__details"),
+                              h(3, "Location of training", extra={"textColor": "white"}),
+                              ul([(f'Prince of Wales football pitch, Kitsilano, Vancouver<br>{new_tab(MAPS, "Get directions")}', "is-place")], "fvg-contact__details"),
+                              socials()),
+                            bg="blue", text="white", pad=None, cls="fvg-contact__panel", align=None, lock=False, layout={"type": "default"}, tag="div"),
+                      group(j(shortcode("[fvg_contact_form]"), p(MAP_CREDIT, cls="fvg-contact__credit")),
+                            pad=None, cls="fvg-contact__map", align=None, lock=False, layout={"type": "default"}, tag="div")),
+                    pad=None, cls="fvg-contact__card", align=None, lock=False, layout={"type": "default"}, tag="div"),
+              bg="sand", pad=("0", "60"), cls="fvg-contact", layout={"type": "constrained", "contentSize": "1160px"}))
+FACEBOOK = new_tab("https://www.facebook.com/FraserValleyG", "Facebook")
+INSTAGRAM = new_tab("https://www.instagram.com/fraservalleygaels/", "Instagram")
+FAQS = [
+    ("Do I need experience to join?",
+     "No. Whether you have played for years or have never tried Gaelic football, you are welcome. Send us a message to see if we are currently accepting new members."),
+    ("Where do you train?",
+     f'The men’s and women’s teams both train at the Prince of Wales football pitch in Kitsilano, Vancouver. Follow us on {FACEBOOK} or {INSTAGRAM} for real-time updates.'),
+    ("When does the season run?",
+     "We usually train from March to August. Vancouver GAA runs a spring and a summer league, with matches usually at Burnaby Lakes."),
+    ("Do you have men’s and women’s teams?",
+     "Yes. Our men’s team was founded in 2014 and our women’s team in 2017."),
+    ("Is there a social side to the club?",
+     f'Yes. We have many events on and off the pitch. Follow us on {FACEBOOK} or {INSTAGRAM} to hear about them.'),
+    ("How can my business sponsor the club?",
+     "Send us a message using the form above and someone from the committee will get back to you."),
+]
+pattern("faqs", "Frequently asked questions", "Questions that open to show the answer. The first one starts open.",
+        group(j(h(2, "Frequently asked questions", "center", anchor="faqs"),
+                p("Quick answers about joining, training and supporting the club.", "center"),
+                group(j(*[details(q, a, i == 0) for i, (q, a) in enumerate(FAQS)]), pad=None, cls="fvg-faqs", align=None, lock=False,
+                      name="Questions", layout={"type": "default"}, tag="div")),
+              pad=("60", "60"), cls="fvg-reveal", layout={"type": "constrained", "contentSize": "860px"}))
 
 # ---------- Design system page ----------
 # Mirrors the "Fraser Valley Gaels design system" and the values in theme.json, so anyone can check the rules on the site itself.
 SWATCHES = [
     ("blue", "Club blue", "#094D8B", "Headings, links, buttons, header bar, honours strip. 8.6:1 on white, 7.9:1 on sand."),
     ("blue-dark", "Deep blue", "#06345E", "Button hover. White text on it is 12.6:1. Never use as text on club blue (1.5:1)."),
-    ("sand", "Sand", "#F6F5F2", "The quiet second background: intros, header band, sponsor and map sections."),
+    ("sand", "Sand", "#F6F5F2", "The quiet second background: intros, header band and sponsor sections."),
     ("white", "White", "#FFFFFF", "Main background, and text on blue and night."),
     ("ink", "Ink", "#29292B", "Body text. 14.5:1 on white, 13.3:1 on sand."),
     ("slate", "Slate", "#4A4A50", "Story headings and captions. 8.8:1 on white, 8.1:1 on sand."),
@@ -491,8 +547,8 @@ SECTIONS = [
     ("Team timeline", "Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Photos arrive in colour and fade to black and white as you scroll past, like time passing."),
     ("Share a memory", "The crest at the end of the timeline, and a button to send the club old photos."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
-    ("Get in touch", "Slate heading over a simple email form with a blue pill button."),
-    ("Where we train", "Map of the pitch on sand with a white card on top."),
+    ("Get in touch", "The contact details on blue, beside a short email form in a white box on a map of the training pitch."),
+    ("Frequently asked questions", "Sand bars that open to show the answer. The open question turns club blue."),
 ]
 DS_INTRO = ("The colours, type, spacing and building blocks behind fraservalleygaels.com. "
             "Use this page to check a new section looks like the rest of the club’s site. Every text colour pair here meets WCAG 2.2 AA.")
@@ -543,8 +599,8 @@ pattern("page-history", "History page", "Photo collage, the timeline of teams an
         j(ref("history-intro"), ref("history-timeline"), ref("history-share")), ("fvg-pages",), PAGE_HDR)
 pattern("page-committee", "Committee page", "Committee intro and a photo card for each member.",
         j(ref("committee-intro"), ref("committee-cards")), ("fvg-pages",), PAGE_HDR)
-pattern("page-contact", "Contact page", "Email form and the map of where we train, like the original site.",
-        j(ref("contact"), ref("training-location")), ("fvg-pages",), PAGE_HDR)
+pattern("page-contact", "Contact page", "Contact intro, contact details, email form over the map, and common questions.",
+        j(ref("contact-intro"), ref("contact"), ref("faqs")), ("fvg-pages",), PAGE_HDR)
 
 os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT):

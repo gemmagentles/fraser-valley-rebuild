@@ -305,10 +305,10 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 }
 
 /* -------------------------------------------------------------------------
- * 5. Contact page: a light email form and a map of the training pitch.
+ * 5. Contact page: a light email form.
  *    Replaces WPForms and WP Google Maps on the front end. The form posts to
- *    admin-post.php and emails the club; the map is one lazy-loaded
- *    OpenStreetMap frame, with no map scripts on the page.
+ *    admin-post.php and emails the club. The map behind it is a saved
+ *    picture in the theme, so no map scripts or frames load.
  * ---------------------------------------------------------------------- */
 /**
  * Where contact messages go. Change with the fvg_contact_to filter.
@@ -325,31 +325,31 @@ add_shortcode(
 		$sent   = isset( $_GET['fvg-sent'] ) ? sanitize_key( wp_unslash( $_GET['fvg-sent'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$notice = '';
 		if ( 'yes' === $sent ) {
-			$notice = '<p class="fvg-form__notice" role="status">' . esc_html__( 'Thanks, your message is on its way. Someone from the committee will get back to you.', 'fvg' ) . '</p>';
+			$notice = '<p id="fvg-form-notice" class="fvg-form__notice" role="status" tabindex="-1">' . esc_html__( 'Thanks, your message is on its way. Someone from the committee will get back to you.', 'fvg' ) . '</p>';
 		} elseif ( 'no' === $sent ) {
-			$notice = '<p class="fvg-form__notice is-error" role="alert">' . sprintf(
+			$notice = '<p id="fvg-form-notice" class="fvg-form__notice is-error" role="alert" tabindex="-1">' . sprintf(
 				/* translators: %s: club email address */
 				esc_html__( 'Sorry, that didn’t send. Please check every field is filled in, or email us at %s.', 'fvg' ),
 				'<a href="mailto:' . esc_attr( fvg_contact_to() ) . '">' . esc_html( fvg_contact_to() ) . '</a>'
 			) . '</p>';
 		}
-		$req = '<span class="fvg-form__req" aria-hidden="true">*</span>';
+		add_action( 'wp_footer', 'fvg_contact_form_script' );
 		ob_start();
 		?>
 		<form class="fvg-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php echo $notice; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<p class="fvg-form__field">
-				<label for="fvg-name"><?php esc_html_e( 'Name', 'fvg' ); ?> <?php echo $req; // phpcs:ignore ?></label>
+			<div class="fvg-form__item"><p class="fvg-form__field">
+				<label for="fvg-name"><?php esc_html_e( 'Name', 'fvg' ); ?></label>
 				<input id="fvg-name" name="fvg_name" type="text" autocomplete="name" required maxlength="120">
-			</p>
-			<p class="fvg-form__field">
-				<label for="fvg-email"><?php esc_html_e( 'Email', 'fvg' ); ?> <?php echo $req; // phpcs:ignore ?></label>
+			</p></div>
+			<div class="fvg-form__item"><p class="fvg-form__field">
+				<label for="fvg-email"><?php esc_html_e( 'Email', 'fvg' ); ?></label>
 				<input id="fvg-email" name="fvg_email" type="email" autocomplete="email" required maxlength="200">
-			</p>
-			<p class="fvg-form__field">
-				<label for="fvg-message"><?php esc_html_e( 'Comment or message', 'fvg' ); ?> <?php echo $req; // phpcs:ignore ?></label>
+			</p></div>
+			<div class="fvg-form__item"><p class="fvg-form__field">
+				<label for="fvg-message"><?php esc_html_e( 'Your message', 'fvg' ); ?></label>
 				<textarea id="fvg-message" name="fvg_message" rows="8" required maxlength="5000"></textarea>
-			</p>
+			</p></div>
 			<p class="fvg-form__hp" aria-hidden="true">
 				<label for="fvg-website">Leave this empty</label>
 				<input id="fvg-website" name="fvg_website" type="text" tabindex="-1" autocomplete="off">
@@ -357,13 +357,98 @@ add_shortcode(
 			<input type="hidden" name="action" value="fvg_contact">
 			<input type="hidden" name="fvg_back" value="<?php echo esc_url( get_permalink() ); ?>">
 			<?php wp_nonce_field( 'fvg_contact', 'fvg_nonce' ); ?>
-			<p class="fvg-form__hint"><?php esc_html_e( 'Fields marked * are required.', 'fvg' ); ?></p>
-			<button type="submit" class="wp-element-button"><?php esc_html_e( 'Submit', 'fvg' ); ?></button>
+			<button type="submit" class="wp-element-button"><?php esc_html_e( 'Send message', 'fvg' ); ?></button>
+			<p class="fvg-form__hint"><?php esc_html_e( 'All fields are required.', 'fvg' ); ?></p>
 		</form>
 		<?php
 		return ob_get_clean();
 	}
 );
+
+/**
+ * Friendlier contact form: a message under each field that needs fixing, and
+ * sending without leaving the page, so nothing typed is lost if it fails.
+ * Without JavaScript the browser's own checks and a normal submit still work.
+ */
+function fvg_contact_form_script() {
+	$text = array(
+		'fvg_name'    => __( 'Enter your name.', 'fvg' ),
+		'fvg_email'   => __( 'Enter email address, like name@example.com.', 'fvg' ),
+		'fvg_message' => __( 'Write your message.', 'fvg' ),
+		'sending'     => __( 'Sending…', 'fvg' ),
+		'failed'      => sprintf(
+			/* translators: %s: club email address */
+			__( 'Sorry, that didn’t send. Your message is still here, so please try again, or email us at %s.', 'fvg' ),
+			fvg_contact_to()
+		),
+	);
+	$js = <<<'JS'
+( function ( text ) {
+	const form = document.querySelector( '.fvg-form' );
+	if ( ! form ) { return; }
+	const fields = [ ...form.querySelectorAll( '[required]' ) ];
+	const button = form.querySelector( 'button[type="submit"]' );
+	const label = button.textContent;
+	form.noValidate = true;
+
+	const check = ( field ) => {
+		const ok = field.value.trim() !== '' && field.validity.valid;
+		let error = document.getElementById( field.id + '-error' );
+		if ( ok && error ) {
+			error.remove();
+			field.removeAttribute( 'aria-invalid' );
+			field.removeAttribute( 'aria-describedby' );
+		} else if ( ! ok && ! error ) {
+			error = document.createElement( 'p' );
+			error.id = field.id + '-error';
+			error.className = 'fvg-form__error';
+			error.textContent = text[ field.name ];
+			field.closest( '.fvg-form__item' ).append( error );
+			field.setAttribute( 'aria-invalid', 'true' );
+			field.setAttribute( 'aria-describedby', error.id );
+		}
+		return ok;
+	};
+	const notify = ( message, isError ) => {
+		form.querySelector( '.fvg-form__notice' )?.remove();
+		const notice = document.createElement( 'p' );
+		notice.id = 'fvg-form-notice';
+		notice.className = 'fvg-form__notice' + ( isError ? ' is-error' : '' );
+		notice.tabIndex = -1;
+		notice.textContent = message;
+		form.prepend( notice );
+		notice.focus();
+	};
+
+	// Once a field has an error, clear it as soon as it's fixed.
+	fields.forEach( ( field ) => field.addEventListener( 'input', () => {
+		if ( field.hasAttribute( 'aria-invalid' ) ) { check( field ); }
+	} ) );
+
+	form.addEventListener( 'submit', async ( event ) => {
+		event.preventDefault();
+		if ( button.getAttribute( 'aria-disabled' ) === 'true' ) { return; }
+		const wrong = fields.filter( ( field ) => ! check( field ) );
+		if ( wrong.length ) { wrong[ 0 ].focus(); return; }
+		button.setAttribute( 'aria-disabled', 'true' );
+		button.textContent = text.sending;
+		let page = null;
+		try {
+			const reply = await fetch( form.getAttribute( 'action' ), { method: 'POST', body: new FormData( form ) } );
+			if ( new URL( reply.url ).searchParams.get( 'fvg-sent' ) === 'yes' ) {
+				page = new DOMParser().parseFromString( await reply.text(), 'text/html' );
+			}
+		} catch ( e ) {} // Offline or blocked: the failed message below covers it.
+		button.removeAttribute( 'aria-disabled' );
+		button.textContent = label;
+		const thanks = page?.querySelector( '.fvg-form__notice' )?.textContent;
+		if ( thanks ) { form.reset(); }
+		notify( thanks || text.failed, ! thanks );
+	} );
+} )
+JS;
+	wp_print_inline_script_tag( $js . '( ' . wp_json_encode( $text ) . ' );' );
+}
 
 /**
  * Send a contact message, then go back to the page with a thank-you or an error.
@@ -388,33 +473,11 @@ function fvg_handle_contact() {
 			);
 		}
 	}
-	wp_safe_redirect( add_query_arg( 'fvg-sent', $ok ? 'yes' : 'no', $back ) . '#fvg-name' );
+	wp_safe_redirect( add_query_arg( 'fvg-sent', $ok ? 'yes' : 'no', $back ) . '#fvg-form-notice' );
 	exit;
 }
 add_action( 'admin_post_nopriv_fvg_contact', 'fvg_handle_contact' );
 add_action( 'admin_post_fvg_contact', 'fvg_handle_contact' );
-
-add_shortcode(
-	'fvg_map',
-	function () {
-		$lat = 49.2431792;
-		$lng = -123.159205;
-		$src = sprintf(
-			'https://www.openstreetmap.org/export/embed.html?bbox=%1$F%%2C%2$F%%2C%3$F%%2C%4$F&layer=mapnik&marker=%5$F%%2C%6$F',
-			$lng - 0.03,
-			$lat - 0.012,
-			$lng + 0.03,
-			$lat + 0.012,
-			$lat,
-			$lng
-		);
-		return sprintf(
-			'<div class="fvg-map__frame"><iframe src="%s" title="%s" loading="lazy" referrerpolicy="no-referrer"></iframe></div>',
-			esc_url( $src ),
-			esc_attr__( 'Map of the Prince of Wales football pitch in Kitsilano, Vancouver', 'fvg' )
-		);
-	}
-);
 
 /* -------------------------------------------------------------------------
  * 6. Security rules (keep these on; see CLAUDE.md).
@@ -467,8 +530,8 @@ function fvg_csp_sources() {
 			'connect' => array( 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com' ),
 			// Gravatar, analytics pixels.
 			'img'     => array( '*.gravatar.com', 'https://*.google-analytics.com', 'https://*.googletagmanager.com' ),
-			// The training map, and video embeds volunteers can add.
-			'frame'   => array( 'https://www.openstreetmap.org', 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com' ),
+			// Video embeds volunteers can add.
+			'frame'   => array( 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com' ),
 		)
 	);
 }

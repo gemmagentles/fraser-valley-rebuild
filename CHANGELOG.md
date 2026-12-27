@@ -7,7 +7,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - A new block theme for Fraser Valley Gaels, built from native WordPress blocks instead of ACF blocks.
-- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee photo cards, contact and training location.
+- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee photo cards, contact and frequently asked questions.
 - Whole-page starting points for Home, History, Committee and Contact Us.
 - Locked layouts: each section lets people change words and photos but not break the design.
 - A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
@@ -18,7 +18,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
 
 - Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
-- Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
+- Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
 - A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
 - A slim "Our latest competition wins" heading bar on top of the home page’s titles, in the same blue as the menu bar with the heading in the centre, followed by a small line-drawn trophy that matches the Mission, Vision and Values icons, so it’s clear the club is celebrating its wins. It is the same size as the other section headings (a little smaller on phones, to stay on one line), so the main page heading is always the biggest. The heading can be edited like any other text.
@@ -30,7 +30,6 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
 - Fonts are served from the site itself, and only two weights load.
 - Images are WebP and sized for the space they fill; new uploads are saved as WebP.
-- The contact page map is a "Get directions" link instead of a 20-script map plugin.
 - Page titles read "History | Fraser Valley Gaels" with no repeated words.
 - The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in the blue honours strip.
 - The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
@@ -53,15 +52,27 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Team photos on the timeline arrive in colour and fade to black and white as you scroll past them, like time passing. Each one opens full screen when you click or tap it, so people can find themselves. All the photos are the same size on the page, cropped only at the sky, grass and empty edges, and the full photo shows when it’s opened.
 - The history page opens with a black and white photo collage in club blue, with "History" across it in big letters. The photos run off both edges of the screen, however wide it is. It also shows the years the men’s and women’s teams were founded. Phones get their own taller version.
 - History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
-- The contact page looks like the original again: a "Get in touch" heading over a form (name, email, message, blue pill Submit button), then a map of the pitch on sand with a white "Training, Kitsilano" card on top. The form emails info@fraservalleygaels.com with no form plugin, and the map is a single OpenStreetMap frame that only loads when you scroll to it, with no map scripts.
-- Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
 - The committee page has photo cards again, like the original Cards with Captions component: photo on top, name and role on a blue panel underneath, four across on desktop, three on tablets and two on phones. There's one card per person, so shared roles are separate cards, and someone with two roles has both on one card. Anyone without a photo yet shows the original blank avatar.
 - Every section is locked more tightly: volunteers can change words, links and photos, but can't delete or move a section, or add, move or delete the parts inside it, even through WordPress's "Edit pattern" button. They can still add a paragraph to running text, and add or remove titles in the honours strip's list. Admins can unlock a section to change its layout.
 - The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
 - The site no longer allows images from the old site's address.
 - The launch plan in the README is now a brand new WordPress install, so nothing from the hacked site's database, plugins, theme files or admin accounts comes across.
+- The contact page sits on the same pale grey as the other pages, from the header (with its diagonal lines) down to the end of the contact card.
+- The contact page opens with the same kind of intro as the home page: the heading, divider and a short welcome under the crest.
+- The contact page has a new two-tone section. A short invitation to send a message, the club's email address, the training pitch with a "Get directions" link, and the social links are on club blue. The form sits beside them in a white box on a map of the pitch, or underneath on phones.
+- The map behind the contact form is a saved OpenStreetMap picture, so it shows straight away and loads nothing from other sites. It's zoomed out far enough to see how far the pitch is from downtown.
+- On phones and tablets, the top of the contact card is cut into a shallow V, at the same angle as the header's diagonal lines.
+- On desktop, the contact card's blue panel runs out to the left edge of the screen, like the blue panels behind the home page photos.
+- Facebook and Instagram links across the site, and the directions and map credit links on the contact page, open in a new tab, so a half-written message isn't lost. Screen readers say so, and text links show an icon for it. The Facebook and Instagram buttons don't, because they already have their own icons.
+- The contact page has a "Frequently asked questions" section under the form, with six questions that slide open to show the answer while the plus turns into a minus (or open instantly for anyone who has asked their device for less motion). The welcome at the top of the page links straight to it. It's also a ready-made section for other pages, and it works without JavaScript.
+- The Facebook and Instagram buttons on the contact card fill white with blue text when you point at them, instead of growing.
+- The contact form is shorter and easier to use: name and email are side by side on bigger screens, each label sits inside a rounded pale grey box with a soft inner shadow, the box you're typing in gets a club blue outline, and the button says "Send message".
+- If something is missing, the contact form says what to fix in words under that field's box and moves the cursor there. Messages send without leaving the page, so nothing typed is lost if sending fails. It still works with JavaScript turned off.
+- The contact page heading is now "Contact the Fraser Valley Gaels team" instead of "Get in touch", so search engines and screen-reader users know whose contact page it is.
 
 ### Removed
+- The separate "Where we train" map section. The map is now behind the contact form, the directions link is in the contact details, and the training details are in the frequently asked questions.
+- The live OpenStreetMap frame, so the site no longer allows frames from openstreetmap.org.
 - The text-only committee role cards, replaced by the photo cards.
 - The team photo grid and slider on the history page, and the slider’s script, replaced by the timeline.
 - jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.

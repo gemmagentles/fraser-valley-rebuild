@@ -49,7 +49,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item {"className":"fvg-swatch is-sand"} -->
-<li class="fvg-swatch is-sand"><strong>Sand</strong><code>#F6F5F2</code> <span>The quiet second background: intros, header band, sponsor and map sections.</span></li>
+<li class="fvg-swatch is-sand"><strong>Sand</strong><code>#F6F5F2</code> <span>The quiet second background: intros, header band and sponsor sections.</span></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item {"className":"fvg-swatch is-white"} -->
@@ -255,11 +255,11 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Get in touch</strong>Slate heading over a simple email form with a blue pill button.</li>
+<li><strong>Get in touch</strong>The contact details on blue, beside a short email form in a white box on a map of the training pitch.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Where we train</strong>Map of the pitch on sand with a white card on top.</li>
+<li><strong>Frequently asked questions</strong>Sand bars that open to show the answer. The open question turns club blue.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></section>
 <!-- /wp:group -->
