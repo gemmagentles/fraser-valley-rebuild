@@ -415,21 +415,24 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 @keyframes fvg-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes fvg-settle { from { transform: scale(1.06); } to { transform: none; } }
 @keyframes fvg-memory { from { filter: none; } to { filter: grayscale(1) contrast(1.05); } }
-@keyframes fvg-slide-in { from { transform: translateX(var(--fvg-from)); } to { transform: none; } }
 .fvg-banner img { animation: fvg-settle 1.4s ease-out both; }
 @supports (animation-timeline: view()) {
 	.is-style-reveal, .fvg-reveal > * { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. Fully grey while still on screen. */
 	.fvg-team .wp-block-image img { animation: fvg-memory linear both; animation-timeline: view(); animation-range: cover 52% cover 72%; }
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-	/* 50/50 rows: the photo slides in over its blue panel, from the side the panel comes from, while the words rise as usual. */
+	/* 50/50 rows: the words rise as usual. The photo has its own slide, below. */
 	.fvg-reveal > .fvg-story { animation: none; }
 	.fvg-story > .wp-block-column:not(.fvg-story__media) { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-	.fvg-story .fvg-story__media { --fvg-from: 50vw; }
-	.fvg-story .fvg-story__media:first-child { --fvg-from: -50vw; }
-	@media (max-width: 781px) { .fvg-story .fvg-story__media { --fvg-from: 100vw; } .fvg-story .fvg-story__media:first-child { --fvg-from: -100vw; } }
-	.fvg-story .fvg-story__media .wp-block-image { animation: fvg-slide-in ease-out both; animation-timeline: view(); animation-range: entry 5% cover 42%; }
 }
+/* 50/50 rows: the photo slides in over its blue panel, from the side the panel comes from. stories.js starts it when the row is on screen. Raise --fvg-slide-time to slow it down. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.fvg-story .fvg-story__media { --fvg-slide-time: 2s; --fvg-from: 50vw; }
+	.fvg-story .fvg-story__media:first-child { --fvg-from: -50vw; }
+	.fvg-story .fvg-story__media .wp-block-image { transition: transform var(--fvg-slide-time) cubic-bezier(.25, .6, .3, 1); }
+	.fvg-story .fvg-story__media.is-waiting .wp-block-image { transform: translateX(var(--fvg-from)); transition: none; }
+}
+@media screen and (max-width: 781px) and (prefers-reduced-motion: no-preference) { .fvg-story .fvg-story__media { --fvg-from: 100vw; } .fvg-story .fvg-story__media:first-child { --fvg-from: -100vw; } }
 .wp-element-button, .wp-block-button__link { transition: background-color .2s, transform .2s; }
 .wp-element-button:hover, .wp-block-button__link:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) {

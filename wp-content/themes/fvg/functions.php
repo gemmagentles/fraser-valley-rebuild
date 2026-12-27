@@ -3,8 +3,8 @@
  * Fraser Valley Gaels block theme.
  *
  * Keeps the front end lean: one small stylesheet, no jQuery, no slider
- * libraries, no external fonts. The small scripts for the questions and the
- * competition titles only load on pages that use them. Everything else lives in theme.json, templates and patterns.
+ * libraries, no external fonts. The small scripts for the questions, the
+ * competition titles and the 50/50 photos only load on pages that use them. Everything else lives in theme.json, templates and patterns.
  *
  * @package fvg
  */
@@ -34,7 +34,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'fvg-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), FVG_VERSION );
-		foreach ( array( 'faqs', 'titles' ) as $script ) {
+		foreach ( array( 'faqs', 'titles', 'stories' ) as $script ) {
 			wp_register_script(
 				"fvg-$script",
 				get_theme_file_uri( "assets/js/$script.js" ),
@@ -92,6 +92,21 @@ add_filter(
 		}
 		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-honours__strip' ) ) {
 			wp_enqueue_script( 'fvg-titles' );
+		}
+		return $html;
+	},
+	10,
+	2
+);
+
+/**
+ * Load the photo slide-in script only on pages with 50/50 rows.
+ */
+add_filter(
+	'render_block_core/columns',
+	function ( $html, $block ) {
+		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-story' ) ) {
+			wp_enqueue_script( 'fvg-stories' );
 		}
 		return $html;
 	},
