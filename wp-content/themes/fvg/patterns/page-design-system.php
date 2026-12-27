@@ -92,7 +92,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fvg-type-sample","fontSize":"xx-large","lock":{"move":true,"remove":true}} -->
-<p class="fvg-type-sample has-xx-large-font-size">Established in 2014</p>
+<p class="fvg-type-sample has-xx-large-font-size">The people of the Valley</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
@@ -239,7 +239,15 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Team photo slider</strong>Big team photos you slide through, with the year on a blue badge.</li>
+<li><strong>History collage</strong>Black and white photos of club members with club blue accents, running off both edges of the screen, behind big sand lettering.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Team timeline</strong>Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Photos arrive in colour and fade to black and white as you scroll past, like time passing.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Share a memory</strong>The crest at the end of the timeline, and a button to send the club old photos.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

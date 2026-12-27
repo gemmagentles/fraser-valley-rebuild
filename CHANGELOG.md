@@ -24,6 +24,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A slim "Our latest competition wins" heading bar on top of the home page’s titles, in the same blue as the menu bar with the heading in the centre, followed by a small line-drawn trophy that matches the Mission, Vision and Values icons, so it’s clear the club is celebrating its wins. It is the same size as the other section headings (a little smaller on phones, to stay on one line), so the main page heading is always the biggest. The heading can be edited like any other text.
 - A "Designed and Developed by Gemma Gentles" credit at the end of the copyright line in the footer, linking to Gemma's portfolio.
 - The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It always stays centred on the height of the screen, on every page, and the part you hover over or reach with the keyboard (Shop, Facebook or Instagram) pushes out by 20px while the rest stays put. Pages have slightly wider side margins on smaller desktop windows, so it never covers text or the photo slider's arrows. On tablets and phones they sit in the header bar.
+- A "Share a memory" section at the end of the history timeline, with a button that emails the club, so members can send in old photos and stories.
 
 ### Changed
 - The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
@@ -48,8 +49,9 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - The pale diagonal lines behind the menu are back on desktop, like the original site: a white V behind the bar and crest, with sand sloping down from each side. Phones keep the plain sand background, as before.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.
-- The history page is a slider again, like the original: one big team photo at a time with the next one peeking in, a blue bar with the year badge, the team name and caption underneath, and arrow buttons with a "1 of 14" count. You can also swipe or use the arrow keys. It has all 14 photos from the original (it had 8 small ones in a grid) and the original captions.
-- The history slider always fits the screen height: each photo is shown whole (never cropped) and as big as fits, with the year, team name, caption and count underneath, and the left and right arrows sit either side of the photo, level with its middle. On phones held upright, photos are sized by the screen width so there's no empty space above them.
+- The history page is a timeline instead of a slider, so every team is on the page at once. It starts with the first team in 2014 and you scroll forward to the newest, with big blue years down the middle, each year's photos left and right underneath, and a blue caption box on each photo. All 14 photos and their captions are kept.
+- Team photos on the timeline arrive in colour and fade to black and white as you scroll past them, like time passing. Each one opens full screen when you click or tap it, so people can find themselves. All the photos are the same size on the page, cropped only at the sky, grass and empty edges, and the full photo shows when it’s opened.
+- The history page opens with a black and white photo collage in club blue, with "History" across it in big letters. The photos run off both edges of the screen, however wide it is. It also shows the years the men’s and women’s teams were founded. Phones get their own taller version.
 - History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
 - The contact page looks like the original again: a "Get in touch" heading over a form (name, email, message, blue pill Submit button), then a map of the pitch on sand with a white "Training, Kitsilano" card on top. The form emails info@fraservalleygaels.com with no form plugin, and the map is a single OpenStreetMap frame that only loads when you scroll to it, with no map scripts.
 - Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
@@ -61,5 +63,5 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Removed
 - The text-only committee role cards, replaced by the photo cards.
-- The team photo grid on the history page, replaced by the slider.
+- The team photo grid and slider on the history page, and the slider’s script, replaced by the timeline.
 - jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.
