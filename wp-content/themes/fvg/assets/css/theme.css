@@ -400,6 +400,10 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-footer :is(.wp-block-navigation, .wp-block-navigation__container, .wp-block-social-links) { align-items: center !important; justify-content: center; }
 	.fvg-footer .wp-block-navigation__container { width: 100%; }
 }
+/* Social buttons: white with blue words, swapping to blue with white words and a white outline on hover. The opposite of the contact page's. */
+.fvg-footer .wp-block-social-link { transition: background-color .2s, color .2s, box-shadow .2s; }
+.fvg-footer .wp-block-social-link:hover { transform: none; }
+.fvg-footer .wp-block-social-link.wp-social-link:is(:hover, :has(:focus-visible)) { background-color: var(--wp--preset--color--blue) !important; color: var(--wp--preset--color--white) !important; box-shadow: inset 0 0 0 1px var(--wp--preset--color--white); }
 .fvg-copyright { text-wrap: balance; }
 .fvg-copyright a { white-space: nowrap; }
 .fvg-copyright span { display: inline-block; }
