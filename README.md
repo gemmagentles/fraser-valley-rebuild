@@ -8,9 +8,9 @@ The original hand-built theme lives in [gemmagentles/fraservalley](https://githu
 
 Open the site in WordPress Playground, in your browser, with nothing to install:
 
-**[Preview the rebuild](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/gemmagentles/fraser-valley-rebuild/feature/rebuild-2027/blueprint.json)**
+**[Preview the rebuild](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/gemmagentles/fraser-valley-rebuild/develop/blueprint.json)**
 
-Playground loads the theme from the `feature/rebuild-2027` branch and builds the pages, including the Design system page at `/design-system/`. Sign in with `admin` / `password` to try the editor. Nothing you do there touches the real site.
+Playground loads the theme from the `develop` branch and builds the pages, including the Design system page at `/design-system/`. Sign in with `admin` / `password` to try the editor. Nothing you do there touches the real site.
 
 ## What's in the repo
 

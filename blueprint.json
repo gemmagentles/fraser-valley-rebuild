@@ -10,7 +10,7 @@
       "themeData": {
         "resource": "git:directory",
         "url": "https://github.com/gemmagentles/fraser-valley-rebuild",
-        "ref": "feature/rebuild-2027",
+        "ref": "develop",
         "refType": "branch",
         "path": "wp-content/themes/fvg"
       },
@@ -22,7 +22,7 @@
       "filesTree": {
         "resource": "git:directory",
         "url": "https://github.com/gemmagentles/fraser-valley-rebuild",
-        "ref": "feature/rebuild-2027",
+        "ref": "develop",
         "refType": "branch",
         "path": "wp-content/mu-plugins"
       }
