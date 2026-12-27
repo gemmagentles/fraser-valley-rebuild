@@ -3,8 +3,8 @@
  * Fraser Valley Gaels block theme.
  *
  * Keeps the front end lean: one small stylesheet, no jQuery, no slider
- * libraries, no external fonts. The history slider's small script only loads
- * on pages that use it. Everything else lives in theme.json, templates and patterns.
+ * libraries, no external fonts. The small scripts for the history slider and
+ * the questions only load on pages that use them. Everything else lives in theme.json, templates and patterns.
  *
  * @package fvg
  */
@@ -37,6 +37,16 @@ add_action(
 		wp_register_script(
 			'fvg-slider',
 			get_theme_file_uri( 'assets/js/slider.js' ),
+			array(),
+			FVG_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'fvg-faqs',
+			get_theme_file_uri( 'assets/js/faqs.js' ),
 			array(),
 			FVG_VERSION,
 			array(
@@ -80,13 +90,16 @@ add_filter(
 );
 
 /**
- * Load the slider script only when a page has the team photo slider.
+ * Load the slider and questions scripts only on pages that use them.
  */
 add_filter(
 	'render_block_core/group',
 	function ( $html, $block ) {
 		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-slider' ) ) {
 			wp_enqueue_script( 'fvg-slider' );
+		}
+		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-faqs' ) ) {
+			wp_enqueue_script( 'fvg-faqs' );
 		}
 		return $html;
 	},
