@@ -190,7 +190,7 @@ def lock_down(markup, name=None):
     templateLock "contentOnly" isn't enough: WordPress shows everyone an "Edit pattern"
     button that switches it off. So blocks also get a lock against moving and
     deleting, and containers get templateLock "all" so nothing can be added or removed
-    inside. Repeated blocks (cards, slides, questions) rely on that alone: an admin unlocks
+    inside. Repeated containers (cards, years, questions) rely on that alone: an admin unlocks
     the grid once, then can duplicate or delete any of them.
     Lists stay open, so volunteers can still add and remove list items.
     """
@@ -328,43 +328,76 @@ pattern("sponsors", "Our sponsors", "Sponsor logos on white tiles, plus an open 
                 button("Become a sponsor", SPONSOR_LINK, "center")),
               bg="sand", pad=("60", "60"), cls="fvg-reveal"))
 
-# (year, team, caption, image, alt).
+# Oldest year first. Each year: (year, [(team, caption, image, alt), ...]).
 HIST = [
-    ("2014", "Western Canadian Championship", "Wearing the Ukrainian jerseys.", "history-2014-western-canadian-championship.webp", "The Fraser Valley men’s team in Ukrainian jerseys at the 2014 Western Canadian Championship"),
-    ("2015", "Men’s team", "", "history-2015-mens-team.webp", "The Fraser Valley men’s team in 2015"),
-    ("2017", "Women’s team", "The first ever women’s team for Fraser Valley, and the second in the whole of Vancouver.", "history-2017-womens-team.webp", "The first Fraser Valley women’s team, 2017"),
-    ("2019", "Men’s championship team", "", "history-2019-mens-championship.webp", "The 2019 men’s championship team"),
-    ("2019", "Women’s championship team", "", "history-2019-womens-championship.webp", "The 2019 women’s championship team"),
-    ("2021", "Women’s championship team", "", "history-2021-womens-championship.webp", "The 2021 women’s championship team"),
-    ("2021", "Men’s spring league team", "", "history-2021-mens-spring-league.webp", "The 2021 men’s spring league team"),
-    ("2022", "Men’s spring league team", "", "history-2022-mens-spring-league.webp", "The 2022 men’s spring league team"),
-    ("2022", "Women’s spring league team", "", "history-2022-womens-spring-league.webp", "The 2022 women’s spring league team"),
-    ("2022", "Men’s championship team", "", "history-2022-mens-championship.webp", "The 2022 men’s championship team"),
-    ("2023", "Women’s championship team", "", "history-2023-womens-championship.webp", "The 2023 women’s championship team"),
-    ("2023", "Men’s championship team", "", "history-2023-mens-championship.webp", "The 2023 men’s championship team"),
-    ("2024", "Men’s junior team", "Championship winning team. The first of two wins for 2024 finals day.", "history-2024-mens-junior.webp", "The 2024 men’s junior championship winning team"),
-    ("2024", "Men’s intermediate team", "Championship winning team. A tough game that went into extra time against St. Finnians.", "history-2024-mens-intermediate.webp", "The 2024 men’s intermediate championship winning team"),
+    ("2014", [
+        ("Western Canadian Championship", "Wearing the Ukrainian jerseys.", "history-2014-western-canadian-championship.webp", "The Fraser Valley men’s team in Ukrainian jerseys at the 2014 Western Canadian Championship"),
+    ]),
+    ("2015", [
+        ("Men’s team", "", "history-2015-mens-team.webp", "The Fraser Valley men’s team in 2015"),
+    ]),
+    ("2017", [
+        ("Women’s team", "The first ever women’s team for Fraser Valley, and the second in the whole of Vancouver.", "history-2017-womens-team.webp", "The first Fraser Valley women’s team, 2017"),
+    ]),
+    ("2019", [
+        ("Men’s championship team", "", "history-2019-mens-championship.webp", "The 2019 men’s championship team"),
+        ("Women’s championship team", "", "history-2019-womens-championship.webp", "The 2019 women’s championship team"),
+    ]),
+    ("2021", [
+        ("Women’s championship team", "", "history-2021-womens-championship.webp", "The 2021 women’s championship team"),
+        ("Men’s spring league team", "", "history-2021-mens-spring-league.webp", "The 2021 men’s spring league team"),
+    ]),
+    ("2022", [
+        ("Men’s championship team", "", "history-2022-mens-championship.webp", "The 2022 men’s championship team"),
+        ("Women’s spring league team", "", "history-2022-womens-spring-league.webp", "The 2022 women’s spring league team"),
+        ("Men’s spring league team", "", "history-2022-mens-spring-league.webp", "The 2022 men’s spring league team"),
+    ]),
+    ("2023", [
+        ("Women’s championship team", "", "history-2023-womens-championship.webp", "The 2023 women’s championship team"),
+        ("Men’s championship team", "", "history-2023-mens-championship.webp", "The 2023 men’s championship team"),
+    ]),
+    ("2024", [
+        ("Men’s intermediate team", "Championship winning team. A tough game that went into extra time against St. Finnians.", "history-2024-mens-intermediate.webp", "The 2024 men’s intermediate championship winning team"),
+        ("Men’s junior team", "Championship winning team. The first of two wins for 2024 finals day.", "history-2024-mens-junior.webp", "The 2024 men’s junior championship winning team"),
+    ]),
 ]
 
 
-def slide(y, t, cap, f, alt):
-    parts = [img(f, alt), p(y, cls="fvg-slide__year"), h(2, t, "center", {"fontSize": "x-large"})]
-    if cap:
-        parts.append(p(cap, "center", cls="fvg-slide__text"))
-    return group(j(*parts), pad=None, cls="fvg-slide", align=None, lock=False, name=f"{y} {t}",
-                 allowed=["core/image", "core/heading"],  # As on the committee cards: Enter can't add stray text.
-                 layout={"type": "default"}, tag="div")
+def plain(inner, cls, name, allowed=None):
+    return group(inner, pad=None, cls=cls, align=None, lock=False, name=name, allowed=allowed, layout={"type": "default"}, tag="div")
+
+
+def team(y, t, cap, f, alt):
+    # Click a photo to see it full screen, so people can find themselves.
+    label = [h(3, t)] + ([p(cap)] if cap else [])
+    return plain(j(img(f, alt, extra={"lightbox": {"enabled": True}}), plain(j(*label), "fvg-team__label", "Caption")),
+                 "fvg-team", f"{y} {t}")
+
+
+def year(y, teams):
+    return plain(j(h(2, y), *[team(y, *t) for t in teams]), "fvg-year", y)
 
 
 HIST_INTRO = ("Thank you to all the past and present members of Fraser Valley. You made this club what it is, and every year it continues to grow. "
               "As a player-run club, everyone volunteers their time to make it possible for us all to have this community. "
               "Helping promote Gaelic football around Vancouver keeps the sport alive. Look back at the progress we have made over the years below.")
-pattern("history-intro", "History intro", "Page heading and thank-you text for the history page.",
-        group(j(h(1, "Established in 2014", "center"), divider(), p(HIST_INTRO, "center")), bg="sand", pad=("50", "50"), cls="fvg-reveal"))
-pattern("history-slider", "Team photo slider", "Big team photos you slide through, with the year and team under each, like the original site.",
-        group(group(j(*[slide(*x) for x in HIST]), pad=None, cls="fvg-slider__track", align=None, lock=False, name="Photos",
-                    layout={"type": "default"}, tag="div"),
-              pad=("60", "60"), cls="fvg-slider", label="Our teams through the years", layout={"type": "default"}))
+COLLAGE_ALT = ("Black and white collage of Fraser Valley Gaels players: women’s and men’s players smiling, a team cheering, "
+              "a huddle, the 2014 team, and a player with a football")
+pattern("history-intro", "History intro", "Page heading, thank-you text and a photo collage with a big word across it, for the history page.",
+        group(j(h(1, "The people of the Valley", "center"), divider(), p(HIST_INTRO, "center"),
+                group(j(img("history-collage-desktop.webp", COLLAGE_ALT, "fvg-collage__art"),
+                        p("History", cls="fvg-collage__word"),
+                        p("<strong>2014</strong> Men’s team founded", cls="fvg-collage__year is-first"),
+                        p("<strong>2017</strong> Women’s team founded", cls="fvg-collage__year is-second")),
+                      pad=None, cls="fvg-collage", align="wide", lock=False, name="History collage", layout={"type": "default"}, tag="div")), bg="sand", pad=("50", "50"), cls="fvg-history-top"))
+pattern("history-timeline", "Team timeline", "Every team photo on one long timeline, oldest first, with big years down the middle and photos on both sides.",
+        group(plain(j(*[year(*x) for x in HIST]), "fvg-timeline__years", "Years"),
+              bg="sand", pad=("40", "0"), cls="fvg-timeline", label="Our teams through the years", layout={"type": "default"}))
+pattern("history-share", "Share a memory", "The end of the timeline: the crest, and a button to send the club old photos and stories.",
+        group(j(img("crest.webp", "", "fvg-share__crest"), h(2, "Were you part of it?", "center"),
+                p("If you have a photo or a story from your time with the Valley, we would love to see it.", "center"),
+                button("Share a memory", "mailto:info@fraservalleygaels.com?subject=A%20memory%20for%20the%20history%20page", "center")),
+              bg="sand", pad=("0", "60"), cls="fvg-share"))
 
 # One card per person: (name, role, photo, alt). No photo yet means the blank avatar, with empty alt because the name sits right under it.
 AVATAR = ("committee-blank-avatar.webp", "")
@@ -490,7 +523,7 @@ def swatch(slug, name, hexv, use):
 
 
 TYPE = [
-    ("Page heading", "xx-large", "Established in 2014"),
+    ("Page heading", "xx-large", "The people of the Valley"),
     ("Section heading", "x-large", "Our sponsors"),
     ("Large", "large", "Mission"),
     ("Body", "medium", "We are more than a football team, we are a community."),
@@ -510,7 +543,9 @@ SECTIONS = [
     ("Mission, vision and values", "Three sand cards with a blue icon each."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a matching “This could be you” box that links to becoming a sponsor."),
-    ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
+    ("History collage", "Black and white photos of club members with club blue accents, running off both edges of the screen, behind big sand lettering."),
+    ("Team timeline", "Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Photos arrive in colour and fade to black and white as you scroll past, like time passing."),
+    ("Share a memory", "The crest at the end of the timeline, and a button to send the club old photos."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
     ("Get in touch", "The contact details on blue, beside a short email form in a white box on a map of the training pitch."),
     ("Frequently asked questions", "Sand bars that open to show the answer. The open question turns club blue."),
@@ -560,8 +595,8 @@ def ref(slug):
 PAGE_HDR = " * Block Types: core/post-content\n * Post Types: page\n * Template Types: front-page, page\n"
 pattern("page-home", "Home page", "The full home page: intro, honours strip, banner, mission, stories and sponsors.",
         j(*[ref(s) for s in ["intro", "honours-strip", "banner", "pillars", "stories", "sponsors"]]), ("fvg-pages",), PAGE_HDR)
-pattern("page-history", "History page", "History intro and the team photo slider.",
-        j(ref("history-intro"), ref("history-slider")), ("fvg-pages",), PAGE_HDR)
+pattern("page-history", "History page", "Photo collage, the timeline of teams and an invitation to share memories.",
+        j(ref("history-intro"), ref("history-timeline"), ref("history-share")), ("fvg-pages",), PAGE_HDR)
 pattern("page-committee", "Committee page", "Committee intro and a photo card for each member.",
         j(ref("committee-intro"), ref("committee-cards")), ("fvg-pages",), PAGE_HDR)
 pattern("page-contact", "Contact page", "Contact intro, contact details, email form over the map, and common questions.",

@@ -3,8 +3,8 @@
  * Fraser Valley Gaels block theme.
  *
  * Keeps the front end lean: one small stylesheet, no jQuery, no slider
- * libraries, no external fonts. The small scripts for the history slider and
- * the questions only load on pages that use them. Everything else lives in theme.json, templates and patterns.
+ * libraries, no external fonts. The small script for the questions only loads on pages
+ * that use them. Everything else lives in theme.json, templates and patterns.
  *
  * @package fvg
  */
@@ -34,16 +34,6 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'fvg-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), FVG_VERSION );
-		wp_register_script(
-			'fvg-slider',
-			get_theme_file_uri( 'assets/js/slider.js' ),
-			array(),
-			FVG_VERSION,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
 		wp_register_script(
 			'fvg-faqs',
 			get_theme_file_uri( 'assets/js/faqs.js' ),
@@ -90,14 +80,11 @@ add_filter(
 );
 
 /**
- * Load the slider and questions scripts only on pages that use them.
+ * Load the questions script only on pages that use them.
  */
 add_filter(
 	'render_block_core/group',
 	function ( $html, $block ) {
-		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-slider' ) ) {
-			wp_enqueue_script( 'fvg-slider' );
-		}
 		if ( isset( $block['attrs']['className'] ) && str_contains( $block['attrs']['className'], 'fvg-faqs' ) ) {
 			wp_enqueue_script( 'fvg-faqs' );
 		}
@@ -105,6 +92,42 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/**
+ * Give the theme's history photos their real width and height. The browser then saves the
+ * right space before each one loads, so the timeline doesn't jump, and WordPress can load
+ * the photos further down only when they're needed.
+ */
+add_filter(
+	'render_block_core/image',
+	function ( $html ) {
+		if ( ! preg_match( '~<img\b[^>]*\bsrc="[^"]*/assets/images/(history-[a-z0-9-]+\.webp)"~', $html, $m ) ) {
+			return $html;
+		}
+		$size = wp_getimagesize( get_theme_file_path( 'assets/images/' . $m[1] ) );
+		$tag  = new WP_HTML_Tag_Processor( $html );
+		if ( $size && $tag->next_tag( 'img' ) && null === $tag->get_attribute( 'width' ) ) {
+			$tag->set_attribute( 'width', (string) $size[0] );
+			$tag->set_attribute( 'height', (string) $size[1] );
+		}
+		return $tag->get_updated_html();
+	}
+);
+
+/**
+ * Phones get their own, taller version of the history page's collage.
+ * If someone swaps the collage for another picture, that picture shows everywhere.
+ */
+add_filter(
+	'render_block_core/image',
+	function ( $html ) {
+		if ( ! str_contains( $html, 'history-collage-desktop.webp' ) ) {
+			return $html;
+		}
+		$source = sprintf( '<source media="(max-width: 699px)" srcset="%s" width="1180" height="1200">', fvg_img( 'history-collage-phone.webp' ) );
+		return preg_replace( '~<img\b[^>]*>~', '<picture>' . $source . '$0</picture>', $html, 1 ) ?? $html;
+	}
 );
 
 /**

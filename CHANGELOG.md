@@ -7,7 +7,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - A new block theme for Fraser Valley Gaels, built from native WordPress blocks instead of ACF blocks.
-- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee photo cards, contact and training location.
+- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee photo cards, contact and frequently asked questions.
 - Whole-page starting points for Home, History, Committee and Contact Us.
 - Locked layouts: each section lets people change words and photos but not break the design.
 - A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
@@ -18,12 +18,13 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A Design system page (/design-system/) showing the site's colours with their contrast ratios, type sizes, spacing, buttons, labels and every section, plus writing and accessibility rules. Anyone can find it: it's linked beside the copyright line in the footer, and search engines can list it.
 
 - Security rules, kept on by the core plugin: WordPress's Theme and Plugin File Editors are switched off, so nobody can change code from the dashboard, and plugins, translations and WordPress security releases update themselves.
-- Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics, the OpenStreetMap map and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
+- Only trusted scripts run on the public site. A Content Security Policy blocks any script that was injected into a page or the database, and any script from a site that isn't on the allow list (Google Analytics and YouTube or Vimeo embeds are allowed). It also adds the standard nosniff, frame, referrer and permissions headers. The dashboard and editor aren't affected.
 - A CLAUDE.md file with the site's security rules, including how to allow a new outside service.
 - A Shop link with a jersey icon that opens the club's O'Neills page, replacing the original site's floating shopping cart. There's a "Shop at O’Neills" link in the footer too.
 - A slim "Our latest competition wins" heading bar on top of the home page’s titles, in the same blue as the menu bar with the heading in the centre, followed by a small line-drawn trophy that matches the Mission, Vision and Values icons, so it’s clear the club is celebrating its wins. It is the same size as the other section headings (a little smaller on phones, to stay on one line), so the main page heading is always the biggest. The heading can be edited like any other text.
 - A "Designed and Developed by Gemma Gentles" credit at the end of the copyright line in the footer, linking to Gemma's portfolio.
 - The Facebook and Instagram icons are back where people see them straight away, together with Shop. On desktop all three share a thin tab joined to the right edge of the screen. It always stays centred on the height of the screen, on every page, and the part you hover over or reach with the keyboard (Shop, Facebook or Instagram) pushes out by 20px while the rest stays put. Pages have slightly wider side margins on smaller desktop windows, so it never covers text or the photo slider's arrows. On tablets and phones they sit in the header bar.
+- A "Share a memory" section at the end of the history timeline, with a button that emails the club, so members can send in old photos and stories.
 
 ### Changed
 - The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
@@ -47,10 +48,10 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
 - The pale diagonal lines behind the menu are back on desktop, like the original site: a white V behind the bar and crest, with sand sloping down from each side. Phones keep the plain sand background, as before.
 - Every 50/50 photo is now the same size (4:3, cropped to fill), whatever shape is uploaded, with more space between rows.
-- The history page is a slider again, like the original: one big team photo at a time with the next one peeking in, a blue bar with the year badge, the team name and caption underneath, and arrow buttons with a "1 of 14" count. You can also swipe or use the arrow keys. It has all 14 photos from the original (it had 8 small ones in a grid) and the original captions.
-- The history slider always fits the screen height: each photo is shown whole (never cropped) and as big as fits, with the year, team name, caption and count underneath, and the left and right arrows sit either side of the photo, level with its middle. On phones held upright, photos are sized by the screen width so there's no empty space above them.
+- The history page is a timeline instead of a slider, so every team is on the page at once. It starts with the first team in 2014 and you scroll forward to the newest, with big blue years down the middle, each year's photos left and right underneath, and a blue caption box on each photo. All 14 photos and their captions are kept.
+- Team photos on the timeline arrive in colour and fade to black and white as you scroll past them, like time passing. Each one opens full screen when you click or tap it, so people can find themselves. All the photos are the same size on the page, cropped only at the sky, grass and empty edges, and the full photo shows when it’s opened.
+- The history page opens with a black and white photo collage in club blue, with "History" across it in big letters. The photos run off both edges of the screen, however wide it is. It also shows the years the men’s and women’s teams were founded. Phones get their own taller version.
 - History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
-- Form field underlines are darker than the original (#808085 instead of #dedede) so they meet the WCAG 2.2 AA 3:1 contrast rule for form controls.
 - The committee page has photo cards again, like the original Cards with Captions component: photo on top, name and role on a blue panel underneath, four across on desktop, three on tablets and two on phones. There's one card per person, so shared roles are separate cards, and someone with two roles has both on one card. Anyone without a photo yet shows the original blank avatar.
 - Every section is locked more tightly: volunteers can change words, links and photos, but can't delete or move a section, or add, move or delete the parts inside it, even through WordPress's "Edit pattern" button. They can still add a paragraph to running text, and add or remove titles in the honours strip's list. Admins can unlock a section to change its layout.
 - The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
@@ -73,5 +74,5 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The separate "Where we train" map section. The map is now behind the contact form, the directions link is in the contact details, and the training details are in the frequently asked questions.
 - The live OpenStreetMap frame, so the site no longer allows frames from openstreetmap.org.
 - The text-only committee role cards, replaced by the photo cards.
-- The team photo grid on the history page, replaced by the slider.
+- The team photo grid and slider on the history page, and the slider’s script, replaced by the timeline.
 - jQuery, the two sliders, two copies of the scroll-animation library, the floating menu and its icon font, and the Google Maps plugin from the front end.

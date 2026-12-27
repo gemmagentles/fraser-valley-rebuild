@@ -75,12 +75,9 @@ p, li { text-wrap: pretty; }
 	.fvg-side .fvg-social li:last-child .wp-block-social-link-anchor { height: 52px; padding: 0 20px 12px 0 !important; border-radius: 0 0 0 30px; }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .fvg-header__bar .fvg-side a { transition: transform .2s ease-out; } }
-/* 60px side margins (the 40px tab plus its 20px push), so it never covers text, photos in the page or the slider's arrows. */
+/* 60px side margins (the 40px tab plus its 20px push), so it never covers text or photos in the page. */
 @media (min-width: 900px) {
 	body { --wp--style--root--padding-left: 3.75rem; --wp--style--root--padding-right: 3.75rem; }
-	.fvg-slider { --fvg-slide: min(1100px, 76vw, 100vw - 16rem) !important; }
-	.fvg-slider .fvg-slider__prev { left: max(4.25rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
-	.fvg-slider .fvg-slider__next { right: max(4.25rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
 }
 @media (max-width: 899px) { .fvg-side { display: contents; } }
 /* Small tablets: the links, then Shop, then the icons, spread evenly along the bar. */
@@ -195,41 +192,76 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 /* Tablets: the boxes shrink a little so all three stay in one row. */
 @media (min-width: 600px) and (max-width: 899px) { .fvg-logos { display: grid !important; grid-template-columns: repeat(3, minmax(0, 238px)); gap: 1.25rem !important; } .fvg-logos > * { width: 100%; } }
 
-/* History: big team photos you slide through, like the original site's slider.
-   Rule: the whole slider fits the screen height, so a photo is never cut off and the
-   arrows are always in view. Photos are shown whole (never cropped), as big as fits. */
-.fvg-slider { --fvg-slide: min(1100px, 76vw); position: relative; overflow-x: clip; box-sizing: border-box; height: 100vh; height: 100svh; min-height: 320px; max-height: 1100px; padding-block: clamp(1rem, 3vh, 2rem) !important; display: flex; flex-direction: column; }
-.fvg-slider__track { flex: 1 1 auto; min-height: 0; display: flex; gap: clamp(1.5rem, 7vw, 6rem); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding-inline: calc((100% - var(--fvg-slide)) / 2); margin: 0 !important; }
-.fvg-slider__track::-webkit-scrollbar { display: none; }
-.fvg-slider__track:focus-visible { outline-offset: -3px; }
-.fvg-slide { flex: 0 0 var(--fvg-slide); height: 100%; min-height: 0; scroll-snap-align: center; margin: 0 !important; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.fvg-slide > * { margin-block: 0 !important; }
-.fvg-slide .wp-block-image { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 16px solid var(--wp--preset--color--blue); }
-.fvg-slide .wp-block-image img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-.fvg-slide__year { position: relative; margin-top: -32px !important; padding: 0.1em 0.6em; background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); font-family: var(--wp--preset--font-family--roboto-condensed); font-weight: 700; font-size: clamp(1.25rem, 3vh, 2rem); line-height: 1.5; }
-.fvg-slide h2 { margin-top: clamp(0.5rem, 1.5vh, 1.25rem) !important; color: var(--wp--preset--color--slate); font-size: clamp(1.25rem, 3.2vh, 2.125rem) !important; line-height: 1.15; }
-.fvg-slide__text { margin-top: 0.5rem !important; max-width: 40rem; color: var(--wp--preset--color--blue); font-size: clamp(1rem, 2.2vh, 1.25rem); line-height: 1.35; }
-.fvg-slide:not(.is-current) { opacity: 0.55; transition: opacity .4s; }
-.fvg-slide.is-current { opacity: 1; }
-/* Arrows sit either side of the photo, level with its middle (the script sets --fvg-nav-y). */
-.fvg-slider__prev, .fvg-slider__next { position: absolute; z-index: 2; top: var(--fvg-nav-y, 40%); transform: translateY(-50%); width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--wp--preset--color--white); color: var(--wp--preset--color--blue); cursor: pointer; }
-.fvg-slider__prev { left: max(0.5rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
-.fvg-slider__next { right: max(0.5rem, calc((100% - var(--fvg-slide)) / 4 - 24px)); }
-.fvg-slider__prev svg, .fvg-slider__next svg { width: 100%; height: 100%; fill: currentColor; display: block; }
-.fvg-slider__prev svg { transform: rotate(180deg); }
-.fvg-slider__prev:hover:not(:disabled), .fvg-slider__next:hover:not(:disabled) { color: var(--wp--preset--color--blue-dark); }
-.fvg-slider__prev:disabled, .fvg-slider__next:disabled { opacity: 0.35; cursor: default; }
-.fvg-slider__count { flex: none; margin: clamp(0.5rem, 1.5vh, 1rem) 0 0 !important; text-align: center; font-size: 0.875rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--wp--preset--color--slate); }
-@media (max-width: 600px) { .fvg-slider { --fvg-slide: calc(100vw - 3rem); } .fvg-slider__track { gap: 1rem; } }
-/* Tall, narrow screens (phones held upright): width is the limit, so size photos by width and don't leave empty space above them. */
-@media (orientation: portrait) {
-	.fvg-slider { height: auto; min-height: 0; max-height: none; }
-	.fvg-slide { height: auto; }
-	.fvg-slide .wp-block-image { flex: none; aspect-ratio: 4 / 3; max-height: calc(100svh - 15rem); }
+/* History, top: a black and white collage with "History" in the page's own sand colour over it.
+   The collage is one picture, but the words are real text. Everything is sized from the collage's width (100cqw), so the words always sit in the same place on it.
+   The picture is twice as wide as that (2640 to 1320), so its outer photos run off both sides of the screen. Wider screens show more of them.
+   The photos are darkened behind the words, so the sand letters keep at least 3:1 contrast. */
+.fvg-history-top { overflow-x: clip; }
+.fvg-collage { container-type: inline-size; position: relative; max-width: max(1320px, 50vw) !important; margin-block: clamp(1.5rem, 3vw, 2.5rem) 0 !important; }
+.fvg-collage > * { margin: 0 !important; }
+.fvg-collage__art img { display: block; width: 200cqw; max-width: none; margin-left: -50cqw; height: auto; aspect-ratio: 2640 / 760; }
+.fvg-collage__word { position: absolute; top: calc(272 / 1320 * 100cqw); left: 0; right: 0; text-align: center; white-space: nowrap; color: var(--wp--preset--color--sand); font-weight: 700; font-size: calc(296 / 1320 * 100cqw); line-height: 1; letter-spacing: -0.005em; text-transform: uppercase; transform: scaleY(1.02); pointer-events: none; }
+.fvg-collage__year { position: absolute; width: min-content; color: var(--wp--preset--color--slate); font-size: max(0.875rem, 1.4cqw); line-height: 1.2; }
+.fvg-collage__year strong { display: block; color: var(--wp--preset--color--blue); font-size: max(1.625rem, 4.6cqw); line-height: 1; letter-spacing: 0; }
+.fvg-collage__year.is-first { width: max-content; max-width: calc(206 / 1320 * 100cqw); left: calc(40 / 1320 * 100cqw); bottom: calc(512 / 1320 * 100cqw); }
+.fvg-collage__year.is-second { left: calc(1194 / 1320 * 100cqw); top: calc(590 / 1320 * 100cqw); }
+@media (max-width: 699px) {
+	.fvg-collage { width: 100%; max-width: 480px !important; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+	.fvg-collage__art { grid-column: 1 / -1; }
+	.fvg-collage__art img { width: calc(590 / 390 * 100cqw); margin-left: calc(-100 / 390 * 100cqw); aspect-ratio: 590 / 600; }
+	.fvg-collage__word { top: calc(160 / 390 * 100cqw); left: calc(14 / 390 * 100cqw); text-align: left; font-size: calc(98 / 390 * 100cqw); transform: scaleY(1.77); transform-origin: top; }
+	.fvg-collage .fvg-collage__year { position: static; width: auto; max-width: none; text-align: center; font-size: 1rem; }
+	.fvg-collage__year strong { font-size: 3rem; }
 }
 
-/* Contact card: the club's details on blue, with a diagonal like the header's, beside the form. */
-/* Sits above the map section, so that section doesn't cut off the card's shadow. */
+/* History: every team on one long centre line, oldest first. The line is drawn once, behind everything.
+   Rule: the year sits in the middle, on the line, and everything below it belongs to it until the next year. Its teams go left, right, left, right.
+   A team with nobody beside it (the only one that year, or an odd one at the end) sits in the middle, so no side is left empty.
+   Rule: every photo is the same size, whatever shape is uploaded. 16:9 is as wide as the widest line-ups, so only sky, grass and empty edges are cropped. The full photo opens on click. */
+.fvg-timeline { --fvg-gap: clamp(2.5rem, 5vw, 5rem); --fvg-line: 2px; overflow-x: clip; }
+@media (min-width: 900px) { .fvg-timeline { padding-inline: 3.75rem; } } /* Clear of the Shop tab. */
+.fvg-timeline__years { position: relative; max-width: 1360px; margin-inline: auto !important; }
+.fvg-timeline__years::before { content: ""; position: absolute; inset-block: 0; left: calc(50% - var(--fvg-line) / 2); width: var(--fvg-line); background: var(--wp--preset--color--blue); }
+.fvg-year { position: relative; margin: 0 !important; }
+.fvg-year > h2 { margin: 0 !important; font-size: clamp(5.5rem, 13vw, 11rem) !important; line-height: 0.8 !important; letter-spacing: -0.02em; }
+.fvg-team { position: relative; margin: 0 !important; }
+.fvg-team .wp-block-image { margin: 0; }
+.fvg-team .wp-block-image img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; object-fit: cover; object-position: center 65%; }
+.fvg-team__label { position: relative; width: fit-content; max-width: min(24rem, 88%); margin: -1.25rem 0 0 !important; padding: 0.875rem 1.25rem 1rem; background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); }
+.fvg-team__label > * { margin: 0; color: inherit; }
+.fvg-team__label > * + * { margin-top: 0.375rem; line-height: 1.45; }
+
+/* The year breaks the line. */
+.fvg-year > h2 { width: fit-content; margin-inline: auto !important; padding: 1rem 0.75rem 1.5rem; background: var(--wp--preset--color--sand); }
+
+@media (min-width: 782px) {
+	.fvg-year { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fvg-gap) calc(var(--fvg-gap) * 2); padding-bottom: var(--fvg-gap); }
+	.fvg-year > h2 { grid-column: 1 / -1; padding: 1.5rem 1.5rem 2rem; margin-bottom: calc(var(--fvg-gap) * -0.25) !important; }
+	/* The label sits on the side nearest the line, joined to it by a thin line and a dot. */
+	.fvg-year > .fvg-team:nth-child(even) .fvg-team__label { margin-left: auto !important; }
+	.fvg-team__label::before { content: ""; position: absolute; top: 1.75rem; left: 100%; width: var(--fvg-gap); height: var(--fvg-line); background: var(--wp--preset--color--blue); }
+	.fvg-team__label::after { content: ""; position: absolute; top: calc(1.75rem + var(--fvg-line) / 2 - 7px); left: calc(100% + var(--fvg-gap) - 7px); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--wp--preset--color--blue); border-radius: 50%; background: var(--wp--preset--color--sand); }
+	.fvg-year > .fvg-team:nth-child(odd) .fvg-team__label::before { left: auto; right: 100%; }
+	.fvg-year > .fvg-team:nth-child(odd) .fvg-team__label::after { left: auto; right: calc(100% + var(--fvg-gap) - 7px); }
+	/* A team with nobody beside it: the same size, in the middle, right on the line. */
+	.fvg-year > .fvg-team:last-child:nth-child(even) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--fvg-gap)); }
+	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label { margin-inline: auto !important; text-align: center; }
+	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label::before,
+	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label::after { content: none; }
+}
+/* Phones: one column. The line runs on behind each photo to the next. */
+@media (max-width: 781px) {
+	.fvg-year { padding-bottom: 3.5rem; }
+	.fvg-team + .fvg-team { margin-top: 3.5rem !important; }
+	.fvg-team__label { margin: -1rem auto 0 !important; text-align: center; }
+}
+.fvg-timeline__years::before { top: 3rem; }
+
+/* The end of the line: the crest. */
+.fvg-share__crest { margin: 0 auto !important; }
+.fvg-share__crest img { display: block; width: clamp(110px, 12vw, 150px); margin-inline: auto; }
+
+/* Contact card: the club's details on blue, beside the form. */
 .fvg-contact .fvg-contact__panel { display: flex; flex-direction: column; gap: 1.625rem; padding: clamp(2.25rem, 4vw, 3.5rem) clamp(1.625rem, 4vw, 3rem); }
 .fvg-contact .fvg-contact__panel > * { margin: 0; }
 .fvg-contact .fvg-contact__panel h3 { font-size: 1.25rem; line-height: 1.3; }
@@ -382,10 +414,13 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 /* ---------- Motion ---------- */
 @keyframes fvg-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes fvg-settle { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes fvg-memory { from { filter: none; } to { filter: grayscale(1) contrast(1.05); } }
 @keyframes fvg-slide-in { from { transform: translateX(var(--fvg-from)); } to { transform: none; } }
 .fvg-banner img { animation: fvg-settle 1.4s ease-out both; }
 @supports (animation-timeline: view()) {
 	.is-style-reveal, .fvg-reveal > * { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. Fully grey while still on screen. */
+	.fvg-team .wp-block-image img { animation: fvg-memory linear both; animation-timeline: view(); animation-range: cover 52% cover 72%; }
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
 	/* 50/50 rows: the photo slides in over its blue panel, from the side the panel comes from, while the words rise as usual. */
 	.fvg-reveal > .fvg-story { animation: none; }
