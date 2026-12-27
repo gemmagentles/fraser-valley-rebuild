@@ -409,7 +409,7 @@ pattern("contact", "Get in touch", "Contact heading and the email form, like the
               pad=("60", "60"), cls="fvg-contact fvg-reveal", layout={"type": "constrained", "contentSize": "660px"}))
 pattern("training-location", "Where we train", "A map of the training pitch with a white card on top, like the original site.",
         group(j(shortcode("[fvg_map]"),
-                group(j(p("Training", cls="fvg-eyebrow"), h(2, "Kitsilano", extra={"textColor": "slate"}),
+                group(j(p("Where we train", cls="fvg-eyebrow"), h(2, "Training is in Kitsilano", extra={"textColor": "slate"}),
                         p("The men’s and women’s teams both train in Kitsilano, Vancouver, at the Prince of Wales football pitch. Follow us on <a href=\"https://www.facebook.com/FraserValleyG\">Facebook</a> or <a href=\"https://www.instagram.com/fraservalleygaels/\">Instagram</a> for real-time updates."),
                         button("Get directions", MAPS)),
                       pad=None, cls="fvg-map__card", align=None, lock=False, layout={"type": "default"}, tag="div")),

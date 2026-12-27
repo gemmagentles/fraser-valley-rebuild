@@ -399,19 +399,12 @@ add_shortcode(
 	function () {
 		$lat = 49.2431792;
 		$lng = -123.159205;
-		$src = sprintf(
-			'https://www.openstreetmap.org/export/embed.html?bbox=%1$F%%2C%2$F%%2C%3$F%%2C%4$F&layer=mapnik&marker=%5$F%%2C%6$F',
-			$lng - 0.03,
-			$lat - 0.012,
-			$lng + 0.03,
-			$lat + 0.012,
-			$lat,
-			$lng
-		);
-		return sprintf(
-			'<div class="fvg-map__frame"><iframe src="%s" title="%s" loading="lazy" referrerpolicy="no-referrer"></iframe></div>',
-			esc_url( $src ),
-			esc_attr__( 'Map of the Prince of Wales football pitch in Kitsilano, Vancouver', 'fvg' )
+		// On wide screens the white card covers the middle of the map, so that
+		// map is centred further west to put the pin in the open space beside the
+		// card. CSS shows one map at a time, and the hidden one never loads.
+		$maps = array(
+			'narrow' => 0,
+			'wide'   => 0.019,
 		);
 	}
 );
@@ -479,6 +472,19 @@ function fvg_csp_sources() {
  * @return bool
  */
 function fvg_csp_applies() {
+/**
+ * Keep the live map hidden over its picture until it has had time to draw.
+ */
+function fvg_map_script() {
+	$js = <<<'JS'
+document.querySelectorAll( '.fvg-map__live iframe' ).forEach( ( map ) => {
+	map.classList.add( 'is-loading' );
+	map.addEventListener( 'load', () => setTimeout( () => map.classList.remove( 'is-loading' ), 1500 ), { once: true } );
+} );
+JS;
+	wp_print_inline_script_tag( $js );
+}
+
 	return ! is_admin() && ! wp_doing_ajax() && ! wp_is_json_request() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! is_customize_preview() && ! isset( $_GET['preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 }
 
@@ -498,6 +504,35 @@ add_action(
 			return;
 		}
 		$src = fvg_csp_sources();
+		$html = '';
+		foreach ( $maps as $name => $west ) {
+			$src   = sprintf(
+				'https://www.openstreetmap.org/export/embed.html?bbox=%1$F%%2C%2$F%%2C%3$F%%2C%4$F&layer=mapnik&marker=%5$F%%2C%6$F',
+				$lng - $west - 0.03,
+				$lat - 0.012,
+				$lng - $west + 0.03,
+				$lat + 0.012,
+				$lat,
+				$lng
+			);
+			$html .= sprintf(
+				'<iframe class="fvg-map__%s" src="%s" title="%s" loading="lazy" referrerpolicy="no-referrer"></iframe>',
+				esc_attr( $name ),
+				esc_url( $src ),
+				esc_attr__( 'Map of the Prince of Wales football pitch in Kitsilano, Vancouver', 'fvg' )
+			);
+		}
+		// A saved picture of the same map shows straight away. The live map takes a
+		// few seconds to arrive from OpenStreetMap, then fades in over the top.
+		$picture = '<picture class="fvg-map__picture">';
+		foreach ( array( 'phone' => 474, 'tablet' => 899 ) as $name => $max ) {
+			$picture .= sprintf( '<source media="(max-width: %dpx)" srcset="%s">', $max, esc_url( get_theme_file_uri( "assets/images/training-map-{$name}.webp" ) ) );
+		}
+		$picture .= sprintf( '<img src="%s" alt="" decoding="async"></picture>', esc_url( get_theme_file_uri( 'assets/images/training-map-wide.webp' ) ) );
+		$picture .= '<span class="fvg-map__credit">© OpenStreetMap contributors</span>';
+
+		add_action( 'wp_footer', 'fvg_map_script' );
+		return '<div class="fvg-map__frame"><div class="fvg-map__live">' . $picture . $html . '</div></div>';
 		$csp = array(
 			"default-src 'self'",
 			"script-src 'self' 'nonce-" . fvg_csp_nonce() . "' " . implode( ' ', $src['script'] ),

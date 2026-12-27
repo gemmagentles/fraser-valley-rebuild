@@ -16,11 +16,11 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:group {"className":"fvg-map__card","layout":{"type":"default"},"lock":{"move":true,"remove":true},"templateLock":"all"} -->
 <div class="wp-block-group fvg-map__card"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
-<p class="fvg-eyebrow">Training</p>
+<p class="fvg-eyebrow">Where we train</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
-<h2 class="wp-block-heading has-slate-color has-text-color">Kitsilano</h2>
+<h2 class="wp-block-heading has-slate-color has-text-color">Training is in Kitsilano</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
