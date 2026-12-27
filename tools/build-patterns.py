@@ -417,8 +417,11 @@ def shortcode(code):
 
 
 CONTACT_P = ("Questions about joining, training or sponsoring the club? Check the <a href=\"#faqs\">FAQs below</a> for a quick answer. "
-             "If you can’t find an answer to your question, send us a message and someone "
-             "from the committee will get back to you.")
+             "If you can’t find an answer to your question, fill in the form.")
+
+pattern("contact-intro", "Contact intro", "The contact page heading, divider and a short welcome on sand.",
+        group(j(h(1, "Contact the Fraser Valley Gaels team", "center"), divider(), p(CONTACT_P, "center")),
+              bg="sand", pad=("50", "50"), cls="fvg-reveal"))
 
 
 MAP_CREDIT = "© " + new_tab("https://www.openstreetmap.org/copyright", "OpenStreetMap contributors")
@@ -433,16 +436,18 @@ def socials():
 
 
 pattern("contact", "Get in touch", "The club's contact details on blue, beside the email form on a map of the training pitch.",
-        group(group(j(group(j(h(1, "Contact the Fraser Valley Gaels team", extra={"textColor": "white"}),
-                              p(CONTACT_P),
-                              ul([('<a href="mailto:info@fraservalleygaels.com">info@fraservalleygaels.com</a>', "is-email"),
-                                  (f'Prince of Wales football pitch, Kitsilano, Vancouver<br>{new_tab(MAPS, "Get directions")}', "is-place")], "fvg-contact__details"),
+        group(group(j(group(j(h(2, "Contact details", extra={"textColor": "white"}),
+                              p("Send us a message via the contact form and one of our committee members will get back to you as soon as possible."),
+                              h(3, "Email directly", extra={"textColor": "white"}),
+                              ul([('<a href="mailto:info@fraservalleygaels.com">info@fraservalleygaels.com</a>', "is-email")], "fvg-contact__details"),
+                              h(3, "Location of training", extra={"textColor": "white"}),
+                              ul([(f'Prince of Wales football pitch, Kitsilano, Vancouver<br>{new_tab(MAPS, "Get directions")}', "is-place")], "fvg-contact__details"),
                               socials()),
                             bg="blue", text="white", pad=None, cls="fvg-contact__panel", align=None, lock=False, layout={"type": "default"}, tag="div"),
                       group(j(shortcode("[fvg_contact_form]"), p(MAP_CREDIT, cls="fvg-contact__credit")),
                             pad=None, cls="fvg-contact__map", align=None, lock=False, layout={"type": "default"}, tag="div")),
                     pad=None, cls="fvg-contact__card", align=None, lock=False, layout={"type": "default"}, tag="div"),
-              bg="sand", pad=("50", "60"), cls="fvg-contact fvg-reveal", layout={"type": "constrained", "contentSize": "1160px"}))
+              bg="sand", pad=("0", "60"), cls="fvg-contact", layout={"type": "constrained", "contentSize": "1160px"}))
 FACEBOOK = new_tab("https://www.facebook.com/FraserValleyG", "Facebook")
 INSTAGRAM = new_tab("https://www.instagram.com/fraservalleygaels/", "Instagram")
 FAQS = [
@@ -507,7 +512,7 @@ SECTIONS = [
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a matching “This could be you” box that links to becoming a sponsor."),
     ("Team photo slider", "Big team photos you slide through, with the year on a blue badge."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
-    ("Get in touch", "The heading and contact details on blue, beside a short email form in a white box on a map of the training pitch."),
+    ("Get in touch", "The contact details on blue, beside a short email form in a white box on a map of the training pitch."),
     ("Frequently asked questions", "Sand bars that open to show the answer. The open question turns club blue."),
 ]
 DS_INTRO = ("The colours, type, spacing and building blocks behind fraservalleygaels.com. "
@@ -559,8 +564,8 @@ pattern("page-history", "History page", "History intro and the team photo slider
         j(ref("history-intro"), ref("history-slider")), ("fvg-pages",), PAGE_HDR)
 pattern("page-committee", "Committee page", "Committee intro and a photo card for each member.",
         j(ref("committee-intro"), ref("committee-cards")), ("fvg-pages",), PAGE_HDR)
-pattern("page-contact", "Contact page", "Contact details, email form over the map, and common questions.",
-        j(ref("contact"), ref("faqs")), ("fvg-pages",), PAGE_HDR)
+pattern("page-contact", "Contact page", "Contact intro, contact details, email form over the map, and common questions.",
+        j(ref("contact-intro"), ref("contact"), ref("faqs")), ("fvg-pages",), PAGE_HDR)
 
 os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT):

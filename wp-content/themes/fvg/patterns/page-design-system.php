@@ -247,7 +247,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Get in touch</strong>The heading and contact details on blue, beside a short email form in a white box on a map of the training pitch.</li>
+<li><strong>Get in touch</strong>The contact details on blue, beside a short email form in a white box on a map of the training pitch.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
