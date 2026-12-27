@@ -44,7 +44,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
 - Menu links, in the header and the footer, have a line that slides in underneath from the left on hover or keyboard focus, and slides out to the right.
 - No orphan words: headings, paragraphs and list items never end with one word alone on the last line, at any screen size. This also covers anything volunteers add later.
-- The sponsor boxes are 20% smaller, with a third matching box where a round badge, the same size as Dublin Calling’s logo, says "This Could Be You" and links to become a sponsor.
+- The sponsor boxes are 20% smaller, with a third box that says "This could be you" in big type over a slanted corner, cut at the same angle as the header’s diagonal lines. It is grey like the logos beside it. On hover, club blue sweeps up to fill the box and "Become a sponsor" slides in. The whole box links to become a sponsor.
 - The Mission, Vision and Values icons are 20% bigger, and their headings are the same size as the 50/50 headings.
 - There's 25px less empty space between the crest and the page heading, and another 20px less on desktop.
 - On desktop the header bar runs through the middle of the crest, like the original, instead of the crest hanging below it.
