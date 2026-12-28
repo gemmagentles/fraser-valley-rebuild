@@ -27,7 +27,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A "Share a memory" section at the end of the history timeline, with a button that emails the club, so members can send in old photos and stories.
 
 ### Changed
-- Every underlined link on the site loses its underline on hover. The underline is always there the rest of the time, so links are still easy to spot.
+- Every underlined link on the site loses its underline on hover. It fades away and fades back, instead of blinking off. The underline is always there the rest of the time, so links are still easy to spot.
 - The Facebook and Instagram buttons on the contact page fade between their two colours, at the same speed as the ones in the footer.
 - The phone menu fades out when it closes, at the same speed as it fades in, instead of vanishing.
 - Frequently asked questions no longer gain an underline on hover, which was the opposite of the links. They darken softly instead, and the open question's bar fades between its colours.

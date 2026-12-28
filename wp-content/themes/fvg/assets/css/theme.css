@@ -10,6 +10,10 @@ h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 .has-blue-background-color a:not(.wp-element-button), .has-night-background-color a:not(.wp-element-button) { color: var(--wp--preset--color--white); }
 
+/* Links: the underline fades away on hover and fades back when you leave. It's see-through rather than removed, because browsers can't fade a removed line. */
+a:where(:not(.wp-element-button)) { transition: color .2s, text-decoration-color .2s; }
+a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
+
 /* ---------- Header ---------- */
 .fvg-header { position: relative; z-index: 20; }
 .fvg-header__bar { position: relative; min-height: 60px; border-radius: 999px; }
