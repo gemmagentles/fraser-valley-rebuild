@@ -240,6 +240,14 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-team__label > * { margin: 0; color: inherit; }
 .fvg-team__label > * + * { margin-top: 0.375rem; line-height: 1.45; }
 
+/* The enlarge button that appears on a photo: a club blue circle that darkens on hover, like the main buttons. 44px, so it's easy to press.
+   The !importants are only there to beat WordPress's own grey square. */
+.wp-lightbox-container .lightbox-trigger { width: 44px; height: 44px; border-radius: 50%; background-color: var(--wp--preset--color--blue) !important; -webkit-backdrop-filter: none; backdrop-filter: none; transition: opacity .2s, background-color .2s; }
+.wp-lightbox-container .lightbox-trigger:hover { background-color: var(--wp--preset--color--blue-dark) !important; }
+.wp-lightbox-container .lightbox-trigger svg { width: 16px; height: 16px; }
+/* Keyboard focus: a white line with a blue one around it, so it shows on any photo. */
+.wp-lightbox-container .lightbox-trigger:focus-visible { outline: 3px solid var(--wp--preset--color--white); outline-offset: 0; box-shadow: 0 0 0 6px var(--wp--preset--color--blue); }
+
 /* The year breaks the line. */
 .fvg-year > h2 { width: fit-content; margin-inline: auto !important; padding: 1rem 0.75rem 1.5rem; background: var(--wp--preset--color--sand); }
 
