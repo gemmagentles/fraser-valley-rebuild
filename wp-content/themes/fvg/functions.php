@@ -34,7 +34,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'fvg-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), FVG_VERSION );
-		foreach ( array( 'faqs', 'titles', 'stories' ) as $script ) {
+		foreach ( array( 'faqs', 'titles', 'stories', 'menu' ) as $script ) {
 			wp_register_script(
 				"fvg-$script",
 				get_theme_file_uri( "assets/js/$script.js" ),
@@ -46,6 +46,7 @@ add_action(
 				)
 			);
 		}
+		wp_enqueue_script( 'fvg-menu' ); // The phone menu is on every page.
 	}
 );
 
