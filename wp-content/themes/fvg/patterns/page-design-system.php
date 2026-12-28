@@ -138,7 +138,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
-<p>Spacing grows with the screen. Photos and panels have square corners. Anything you press, plus the header bar and logo badges, is a pill. No shadows, no gradients.</p>
+<p>Spacing grows with the screen. Photos and panels have square corners. Anything you press, plus the header bar and logo badges, is a pill. Form fields are the one exception: 12px corners and a faint inner shadow. Nothing else has a shadow, and there are no gradients.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"fvg-spaces","lock":{"move":true,"remove":true}} -->
@@ -198,6 +198,34 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
 <p>Focus: every link, button and field shows a 3px blue outline (white on blue or night backgrounds) when you move to it with the keyboard.</p>
 <!-- /wp:paragraph --></section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
+<p class="fvg-eyebrow">Components</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Form fields</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
+<p>The contact form’s fields, always on white. Each is a sand box with 12px corners, a faint inner shadow and a grey line along the top that keeps it 3:1 against the sand. The label sits inside the box in bold club blue, and what you type is Arial so it’s easy to read.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"fvg-field-samples","lock":{"move":true,"remove":true}} -->
+<ul class="wp-block-list fvg-field-samples"><!-- wp:list-item {"className":"fvg-form__field"} -->
+<li class="fvg-form__field"><strong>Resting</strong>Sand box, grey top line</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-form__field is-focus"} -->
+<li class="fvg-form__field is-focus"><strong>Typing</strong>2px club blue outline</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item {"className":"fvg-form__field is-error"} -->
+<li class="fvg-form__field is-error"><strong>Needs fixing</strong>2px red line, with a message underneath</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
 <!-- /wp:group -->
 
 <!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
