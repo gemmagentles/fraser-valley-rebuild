@@ -286,6 +286,8 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-contact__details .is-place { --fvg-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.500' r='2.500'/%3E%3C/svg%3E"); }
 .fvg-contact .fvg-contact__panel > .fvg-contact__social { gap: 0.75rem; margin-top: auto; padding: 0; font-size: 1.375rem; }
 .fvg-contact__social .wp-block-social-link-anchor { min-height: 44px; box-sizing: border-box; padding: 0.375rem 1rem !important; border: 1px solid currentColor !important; border-radius: 999px; }
+/* The swap fades at the same speed as the footer's. */
+.fvg-contact__social .wp-block-social-link.wp-social-link .wp-block-social-link-anchor { transition: background-color .2s, border-color .2s, color .2s, fill .2s; }
 .fvg-contact__social .wp-block-social-link-label { font-size: 1rem !important; }
 .fvg-contact__social .wp-block-social-link:hover { transform: none; }
 .fvg-contact__social .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:is(:hover, :focus-visible) { background: var(--wp--preset--color--white); border-color: var(--wp--preset--color--white) !important; color: var(--wp--preset--color--blue) !important; fill: var(--wp--preset--color--blue); }
