@@ -345,8 +345,11 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-faqs summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.125rem clamp(1.25rem, 3vw, 1.75rem); list-style: none; color: var(--wp--preset--color--blue); font-size: clamp(1.125rem, 1.6vw, 1.25rem); font-weight: 700; line-height: 1.35; }
 .fvg-faqs summary::-webkit-details-marker { display: none; }
 .fvg-faqs summary::after { content: ""; flex: none; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: background-size .28s ease-in-out, transform .28s ease-in-out; }
-.fvg-faqs summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+/* Closed questions darken on hover like the links. The open one, a blue bar, darkens like the buttons (below). */
+.fvg-faqs summary { transition: background-color .2s, color .2s; }
+@media (hover: hover) { .fvg-faqs summary:hover { color: var(--wp--preset--color--night); } }
 .fvg-faqs [open]:not(.is-closing) > summary { background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); }
+@media (hover: hover) { .fvg-faqs [open]:not(.is-closing) > summary:hover { background: var(--wp--preset--color--blue-dark); color: var(--wp--preset--color--white); } }
 .fvg-faqs [open]:not(.is-closing) > summary::after { background-size: 100% 2px, 2px 0; transform: rotate(180deg); }
 .fvg-faqs .wp-block-details > p { margin: 0; padding: 1.5rem clamp(1.25rem, 3vw, 1.75rem) 1.75rem; }
 @media (forced-colors: active) { .fvg-faqs > .wp-block-details { border: 1px solid; } .fvg-faqs summary::after { forced-color-adjust: none; background-color: transparent; color: CanvasText; } }

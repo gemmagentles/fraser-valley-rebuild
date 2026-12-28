@@ -29,6 +29,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 - Every underlined link on the site loses its underline on hover. The underline is always there the rest of the time, so links are still easy to spot.
 - The phone menu fades out when it closes, at the same speed as it fades in, instead of vanishing.
+- Frequently asked questions no longer gain an underline on hover, which was the opposite of the links. They darken softly instead, and the open question's bar fades between its colours.
 - The Design system page shows the form fields and explains their rounded corners and faint shadow.
 - The Facebook and Instagram buttons in the footer no longer grow on hover. They swap colours instead, from white with blue words to blue with white words and a white outline, the opposite of the ones on the contact page.
 - The phone menu icon is now three bolder lines, and sits in the middle of the header bar's height instead of slightly too high.
