@@ -13,7 +13,7 @@
 ( function () {
 	'use strict';
 
-	var GLIDE = 3.5;
+	var GLIDE = 4.4;
 	var photos = [];
 	var frame = 0;
 	var last = 0;
