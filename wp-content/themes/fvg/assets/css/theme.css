@@ -64,9 +64,13 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 .fvg-side .fvg-social .wp-block-social-link-anchor { width: 44px; height: 44px; padding: 0; align-items: center; justify-content: center; }
 @media (min-width: 900px) {
 	/* Vertical writing turns "Shop" sideways and stacks everything down the tab. 30px is the curve on the ends of the 60px menu bar. */
-	/* Rule: the tab is always centred on the screen's height. It has 20px of extra blue hidden off the edge. Only the part you hover or reach with the keyboard
-	   (Shop, Facebook or Instagram) pushes out by that much, so its blue gets 20px wider while the rest stays put. */
-	.fvg-header__bar .fvg-side { position: fixed; right: -20px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; display: flex; align-items: center; width: max-content; height: max-content; gap: 2px; }
+	/* Rule: the tab starts 20px below the page heading, then stays at that height as you scroll. --fvg-side-top is where a one-line heading ends, plus 20px: it follows the
+	   header and heading sizes on smaller desktops. The 404 page's heading sits lower. If the header, page padding or heading size changes, measure it again.
+	   On very short windows the tab moves up just enough to stay on screen (it's 206px tall). It has 20px of extra blue hidden off the edge. Only the part you hover
+	   or reach with the keyboard (Shop, Facebook or Instagram) pushes out by that much, so its blue gets 20px wider while the rest stays put. */
+	.fvg-side { --fvg-side-top: min(305px + 7.6vw, 395px); }
+	.error404 .fvg-side { --fvg-side-top: min(305px + 10.6vw, 435px); }
+	.fvg-header__bar .fvg-side { position: fixed; right: -20px; top: min(var(--fvg-side-top), 100vh - 206px - 8px); writing-mode: vertical-rl; display: flex; align-items: center; width: max-content; height: max-content; gap: 2px; }
 	/* Each part has its own 2px white outline, and they sit 2px apart so neighbours share one line. The lines between the parts match the one around the tab,
 	   and a part that pushes out takes its whole outline with it. */
 	.fvg-side a { position: relative; background: var(--wp--preset--color--blue) !important; box-shadow: 0 0 0 2px var(--wp--preset--color--white) !important; }
