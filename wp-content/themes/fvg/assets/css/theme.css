@@ -227,6 +227,36 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-collage__year strong { font-size: 3rem; }
 }
 
+/* The collage in pieces, put together by scrolling. history-collage.js sets --fvg-collage: 0 is spread out, 1 is finished. Without the script it stays finished.
+   inc/history-collage.php lists every piece, with where it sits and how far away it starts. --out is how much of that distance is left. */
+.fvg-collage__pieces { display: none; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	.fvg-history-top { overflow: clip; }
+	.fvg-collage__art { position: relative; }
+	.fvg-collage__pieces { position: absolute; inset: 0; pointer-events: none; }
+	.fvg-collage__pieces.is-desktop { display: block; --u: calc(100cqw / 1320); }
+	.fvg-piece { --t: clamp(0, (var(--fvg-collage, 1) - var(--from)) / (var(--to) - var(--from)), 1); --out: calc((1 - var(--t)) * (1 - var(--t)));
+		position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u));
+		transform: translate(calc(var(--dx) * var(--out) * var(--u)), calc(var(--dy) * var(--out) * var(--u))); }
+	.fvg-collage .fvg-piece img { display: block; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; }
+	.fvg-piece.is-blue { background: var(--wp--preset--color--blue); }
+	.fvg-piece.is-dark { background: #29292b; }
+	.fvg-piece.is-round { border-radius: 50%; }
+	.fvg-piece.is-fade { opacity: var(--t); }
+	.fvg-piece.is-grow { transform: scale(calc(1 - var(--out))); }
+	.fvg-piece.is-roll img { transform: rotate(calc(var(--out) * 540deg)); }
+	/* People rise from behind the bottom edge of their piece, so the straight cut under them never shows. */
+	.fvg-piece.is-pop { transform: none; clip-path: inset(-100vh -100vw 0); }
+	.fvg-piece.is-pop img { transform: translateY(calc(var(--dy) * var(--out) * var(--u))); }
+	/* "History" comes last, once the dark photos it needs behind it are in place. */
+	.fvg-collage__word { --t: clamp(0, (var(--fvg-collage, 1) - .65) / .25, 1); opacity: var(--t); translate: 0 calc((1 - var(--t)) * 12cqw); }
+	.fvg-collage__year { z-index: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (max-width: 699px) {
+	.fvg-collage__pieces.is-desktop { display: none; }
+	.fvg-collage__pieces.is-phone { display: block; --u: calc(100cqw / 390); }
+}
+
 /* History: every team on one long centre line, oldest first. The line is drawn once, behind everything.
    Rule: the year sits in the middle, on the line, and everything below it belongs to it until the next year. Its teams go left, right, left, right.
    A team with nobody beside it (the only one that year, or an odd one at the end) sits in the middle, so no side is left empty.

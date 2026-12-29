@@ -47,6 +47,8 @@ add_action(
 			);
 		}
 		wp_enqueue_script( 'fvg-menu' ); // The phone menu is on every page.
+		// In the head and not deferred, so the collage starts spread out from the first frame. history-collage.php loads it where the collage is.
+		wp_register_script( 'fvg-history-collage', get_theme_file_uri( 'assets/js/history-collage.js' ), array(), FVG_VERSION, false );
 	}
 );
 
@@ -150,6 +152,8 @@ add_filter(
 		return preg_replace( '~<img\b[^>]*>~', '<picture>' . $source . '$0</picture>', $html, 1 ) ?? $html;
 	}
 );
+
+require get_theme_file_path( 'inc/history-collage.php' );
 
 /**
  * Preload the heading font so the first screen doesn't reflow.
