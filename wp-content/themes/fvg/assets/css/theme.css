@@ -452,8 +452,8 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .fvg-banner img { animation: fvg-settle 1.4s ease-out both; }
 @supports (animation-timeline: view()) {
 	.is-style-reveal, .fvg-reveal > * { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. Fully grey by about the middle of the screen. */
-	.fvg-team .wp-block-image img { animation: fvg-fade linear both, fvg-memory linear both; animation-timeline: --fvg-team, view(); animation-range: entry 0% entry 80%, cover 35% cover 55%; }
+	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. The fade starts soon after a photo is in place and runs slowly, over 40% of its trip up the screen. */
+	.fvg-team .wp-block-image img { animation: fvg-fade linear both, fvg-memory linear both; animation-timeline: --fvg-team, view(); animation-range: entry 0% entry 80%, cover 30% cover 70%; }
 	/* Before that, each photo and its label fade in and slide up into place together. The sand behind the photo keeps the centre line from showing through while it fades. */
 	.fvg-team { view-timeline: --fvg-team; animation: fvg-slide-up linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
 	.fvg-team .wp-block-image { background: var(--wp--preset--color--sand); }
