@@ -279,7 +279,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Honours strip</strong>Blue strip of titles: year, team and level on top, competition underneath, with the competition’s logo.</li>
+<li><strong>Honours strip</strong>A row of titles, each with its competition’s round logo above the year, team and level. Over a photo, the club blue behind them fades into it.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

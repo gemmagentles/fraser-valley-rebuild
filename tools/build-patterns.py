@@ -257,7 +257,7 @@ pattern("accolades", "Season accolades", "Headings and lists of the season’s t
                 p("<strong>Women’s</strong>: Spring League Junior Winners, West Coast Sevens Junior Winners, Canadian Championship Junior Winners", "center")),
               bg="sand", pad=("20", "50"), cls="fvg-accolades"))
 
-pattern("honours-strip", "Honours strip", "A trophy heading bar above a blue strip of recent titles, sitting on top of the banner photo.",
+pattern("honours-strip", "Honours strip", "Recent titles in a row, each with a round logo, lying over the top of the banner photo.",
         group(j(group(h(2, "Our latest competition wins", "center"), bg="blue", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
                 group(ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
                   ("<em>2025 · Men’s Senior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
@@ -538,7 +538,7 @@ def type_row(label, size, sample):
 SPACE = [("XS", "0.5rem"), ("S", "1rem"), ("M", "1.5–2rem"), ("L", "2–3.75rem"), ("XL", "3–6.25rem"), ("XXL", "4–7.5rem")]
 SECTIONS = [
     ("Page intro with headline", "Big heading, short blue divider and centred text on sand."),
-    ("Honours strip", "Blue strip of titles: year, team and level on top, competition underneath, with the competition’s logo."),
+    ("Honours strip", "A row of titles, each with its competition’s round logo above the year, team and level. Over a photo, the club blue behind them fades into it."),
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
     ("Mission, vision and values", "Three sand cards with an icon each. Any icon uploaded is trimmed and sized to match the others."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),

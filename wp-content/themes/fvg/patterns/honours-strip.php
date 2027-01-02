@@ -3,7 +3,7 @@
  * Title: Honours strip
  * Slug: fvg/honours-strip
  * Categories: fvg-sections
- * Description: A trophy heading bar above a blue strip of recent titles, sitting on top of the banner photo.
+ * Description: Recent titles in a row, each with a round logo, lying over the top of the banner photo.
  * Viewport Width: 1400
  */
 
