@@ -524,6 +524,13 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 @keyframes fvg-slide-up { from { transform: translateY(80px); } to { transform: none; } }
 @keyframes fvg-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fvg-settle { from { transform: scale(1.06); } to { transform: none; } }
+@property --fvg-grey { syntax: "<percentage>"; inherits: false; initial-value: -14%; }
+@keyframes fvg-sweep { from { --fvg-grey: -14%; } to { --fvg-grey: 100%; } }
+/* Walking away: smaller, and the photo a little paler, like looking back at something from further off. */
+@keyframes fvg-away { to { scale: 0.5; } }
+@keyframes fvg-paper { to { background-color: var(--wp--preset--color--white); } }
+@keyframes fvg-pale { to { opacity: 0.6; } }
+@keyframes fvg-drift { from { translate: 0 calc(var(--drift) / 2); } to { translate: 0 calc(var(--drift) / -2); } }
 @keyframes fvg-memory { from { filter: none; } to { filter: grayscale(1) contrast(1.05); } }
 /* Rule: photos follow your scroll, words arrive once and stay. Words and groups rise gently into place as they come on screen, and the blue divider draws itself from the middle.
    arrive.js adds .fvg-arrivals to the page and .has-arrived to each item. Without it everything is simply in place. Keep this list the same as the one in arrive.js. */
@@ -544,35 +551,47 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-timeline__years::after { content: ""; position: absolute; inset-block: 0; left: calc(50% - 2px); width: 4px; background: var(--wp--preset--color--blue); transform-origin: top; animation: fvg-fill linear both; animation-timeline: view(); animation-range: cover 40vh cover calc(100% - 60vh); }
 	.fvg-timeline__years > .fvg-year { z-index: 1; }
 
-	/* Each year holds still in the middle of the screen. The next bit of scrolling doesn't move the page, it fades the photos to grey, and only then does the year move on.
+	/* Each year slows almost to a stop in the middle of the screen. The next bit of scrolling sweeps grey up its photos, and only then does the year move on.
+	   Rule: every bit of scrolling moves something you can see, or the page feels frozen. So the grey has an edge that travels the way you scroll, and the year keeps drifting up by --drift.
 	   A second row in the same year slides in and lands on top of the first, like a pile of photos. It's all position: sticky, so the scrollbar, keys and touch work as normal.
+	   While the grey passes, a finished year also shrinks towards a point on the line, as if it's walking away. Everything in it shrinks around that same point (--away-x, --away-y), so it stays one group.
 	   Left alone: the editor, and screens too short to fit a year and its photos.
-	   --hold is how far you scroll while it stays still, and --look is the part of that before the fade starts. --at is how far the year has scrolled when a row lands. */
+	   --hold is how far you scroll while it stays, and --look is the part of that before the grey starts. --at is how far the year has scrolled when a row lands. */
 	@media (min-height: 540px) {
 		.wp-site-blocks:not(.is-root-container) .fvg-timeline__years { container-type: inline-size; }
 		.wp-site-blocks:not(.is-root-container) .fvg-year {
-			--frame: clamp(0.75rem, 1.4vw, 1.125rem); --look: 12svh; --hold: 55svh; --strip: 7.75rem; --room: calc(100cqw - 2rem); --between: 0px;
+			--frame: clamp(0.75rem, 1.4vw, 1.125rem); --look: 1svh; --hold: 38svh; --drift: 10svh; --strip: 7.75rem; --room: calc(100cqw - 2rem); --between: 0px;
 			--big: min(clamp(5.5rem, 13vw, 11rem), 18svh); --head: calc(var(--big) * 0.8 + 2.5rem);
-			--card: min(var(--room), (100svh - var(--head) - var(--strip) - var(--frame) - 4.75rem) * 1.25 + var(--frame) * 2);
+			--card: min(var(--room), (100svh - var(--head) - var(--strip) - var(--frame) - 4.75rem - var(--drift) / 2) * 1.25 + var(--frame) * 2);
 			--tall: calc((var(--card) - var(--frame) * 2) * 0.8 + var(--frame) + var(--strip));
 			--top: max(3.75rem, (100svh - var(--head) - var(--tall)) / 2);
 			view-timeline: --fvg-year; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--between); width: calc(var(--card) + 1px); margin-inline: auto !important; padding-bottom: 3.5rem;
+			animation: fvg-drift linear both; animation-timeline: --fvg-year; animation-range: cover calc(100svh - var(--top)) cover calc(100svh - var(--top) + var(--last, 0) * (var(--tall) + var(--hold)) + var(--hold) + 2svh);
 		}
-		.wp-site-blocks:not(.is-root-container) .fvg-year::after { content: ""; flex: 0 0 100%; height: calc(var(--hold) + 6svh); }
+		.wp-site-blocks:not(.is-root-container) .fvg-year::after { content: ""; flex: 0 0 100%; height: calc(var(--hold) + 2svh); }
 		/* The bottom margin makes the year let go at the same moment as its photos. The first row takes the same amount back. */
-		.wp-site-blocks:not(.is-root-container) .fvg-year > h2 { flex: 0 0 100%; box-sizing: border-box; position: sticky; top: var(--top); margin: 0 0 var(--tall) !important; padding: 1rem 0 1.5rem; font-size: var(--big) !important; text-align: center; }
+		.wp-site-blocks:not(.is-root-container) .fvg-year > h2 { flex: 0 0 100%; box-sizing: border-box; position: sticky; top: var(--top); margin: 0 0 var(--tall) !important; padding: 1rem 0 1.5rem;
+			--at: calc(100svh - var(--top) + var(--last, 0) * (var(--tall) + var(--hold))); transform-origin: 50% calc(var(--head) + var(--tall) * 0.35); animation: fvg-away linear forwards; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) + var(--hold) * 0.2) cover calc(var(--at) + var(--hold) * 0.2 + 95svh); font-size: var(--big) !important; text-align: center; }
 		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team {
 			--at: calc(100svh - var(--top) + var(--row, 0) * (var(--tall) + var(--hold)));
 			display: flex; flex-direction: column; flex: 0 0 var(--card); width: var(--card); position: sticky; top: calc(var(--top) + var(--head)); margin: var(--hold) 0 0 !important;
-			animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at);
+			transform-origin: var(--away-x, 50%) calc(var(--tall) * 0.35);
+			animation: fvg-slide-up linear both, fvg-away linear forwards; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 70svh) cover calc(var(--at) - 25svh), cover calc(var(--at) + var(--hold) * 0.2) cover calc(var(--at) + var(--hold) * 0.2 + 95svh);
 		}
-		.wp-site-blocks:not(.is-root-container) .fvg-team .fvg-team__label { flex: 1; min-height: var(--strip); padding-block: 0.5rem 0.75rem; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at); }
-		.wp-site-blocks:not(.is-root-container) .fvg-team .wp-block-image img { animation-timeline: --fvg-year, --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at), cover calc(var(--at) + var(--look)) cover calc(var(--at) + var(--hold)); }
+		.wp-site-blocks:not(.is-root-container) .fvg-team .fvg-team__label { flex: 1; min-height: var(--strip); padding-block: 0.5rem 0.75rem; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 70svh) cover calc(var(--at) - 25svh); }
+		.wp-site-blocks:not(.is-root-container) .fvg-team .wp-block-image img { animation: fvg-fade linear both, fvg-pale linear forwards; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 70svh) cover calc(var(--at) - 25svh), cover calc(var(--at) + var(--hold)) cover calc(var(--at) + var(--hold) + 70svh); }
+		.wp-site-blocks:not(.is-root-container) .fvg-team .wp-block-image { animation: fvg-paper linear forwards; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 25svh) cover var(--at); }
+		/* The grey: a see-through sheet over the photo that takes the colour out of whatever is behind it. --fvg-grey is how far up it has come. */
+		.wp-site-blocks:not(.is-root-container) .fvg-team .wp-block-image::after { content: ""; position: absolute; inset: -1px; pointer-events: none; -webkit-backdrop-filter: grayscale(1) contrast(1.05); backdrop-filter: grayscale(1) contrast(1.05); -webkit-mask-image: linear-gradient(to top, #000 var(--fvg-grey), transparent calc(var(--fvg-grey) + 14%)); mask-image: linear-gradient(to top, #000 var(--fvg-grey), transparent calc(var(--fvg-grey) + 14%)); animation: fvg-sweep linear both; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) + var(--look)) cover calc(var(--at) + var(--hold)); }
 		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:nth-child(2) { margin-top: calc(var(--tall) * -1) !important; }
 		/* Tabbing to a photo that's under another one brings it to the front. */
 		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:has(:focus-visible) { z-index: 2; }
 	}
 	@media (min-height: 540px) and (max-width: 781px) {
+		.fvg-year:has(> .fvg-team:nth-child(3)) { --last: 1; }
+		.fvg-year:has(> .fvg-team:nth-child(4)) { --last: 2; }
+		.fvg-year:has(> .fvg-team:nth-child(5)) { --last: 3; }
+		.fvg-year:has(> .fvg-team:nth-child(6)) { --last: 4; }
 		.fvg-year > .fvg-team:nth-child(3) { --row: 1; }
 		.fvg-year > .fvg-team:nth-child(4) { --row: 2; }
 		.fvg-year > .fvg-team:nth-child(5) { --row: 3; }
@@ -581,6 +600,11 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	@media (min-height: 540px) and (min-width: 782px) {
 		.wp-site-blocks:not(.is-root-container) .fvg-year { --strip: 7.5rem; --between: calc(var(--fvg-gap) * 2); --room: calc(50cqw - var(--fvg-gap) - 0.25rem); width: calc(var(--card) * 2 + var(--between) + 1px); padding-bottom: var(--fvg-gap); }
 		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:nth-child(3) { margin-top: calc(var(--tall) * -1) !important; }
+		.fvg-year > .fvg-team:nth-child(even) { --away-x: calc(100% + var(--fvg-gap)); }
+		.fvg-year > .fvg-team:nth-child(odd) { --away-x: calc(var(--fvg-gap) * -1); }
+		.fvg-year > .fvg-team:last-child:nth-child(even) { --away-x: 50%; }
+		.fvg-year:has(> .fvg-team:nth-child(4)) { --last: 1; }
+		.fvg-year:has(> .fvg-team:nth-child(6)) { --last: 2; }
 		.fvg-year > .fvg-team:nth-child(4), .fvg-year > .fvg-team:nth-child(5) { --row: 1; }
 		.fvg-year > .fvg-team:nth-child(n + 6) { --row: 2; }
 	}
