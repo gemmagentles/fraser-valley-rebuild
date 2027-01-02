@@ -27,6 +27,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A "Share a memory" section at the end of the history timeline, with a button that emails the club, so members can send in old photos and stories.
 
 ### Changed
+- Things that sit together arrive in order, a moment apart: Mission, Vision and Values, the competition titles, sponsors, questions and each row of committee cards.
 - Words arrive once and stay. Headings and text rise gently into place as they come on screen, instead of fading in step with the scroll, which could leave them half-faded. The opening heading, blue divider and intro on each page arrive too.
 - The menu comes back when you scroll up, as a slim bar at the top of the screen, and goes away when you scroll down. It works on phones too.
 - The page you’re on keeps a line under its name in the menu, and screen readers announce it.

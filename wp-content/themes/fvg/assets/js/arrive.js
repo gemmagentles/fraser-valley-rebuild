@@ -29,6 +29,8 @@
 				lead = item;
 				groups.set( lead, [] );
 			}
+			// Each one starts a moment after the one before it.
+			item.style.setProperty( '--fvg-turn', groups.get( lead ).length );
 			groups.get( lead ).push( item );
 		} );
 

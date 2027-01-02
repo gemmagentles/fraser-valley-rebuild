@@ -519,7 +519,7 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
    arrive.js adds .fvg-arrivals to the page and .has-arrived to each item. Without it everything is simply in place. Keep this list the same as the one in arrive.js. */
 @media screen and (prefers-reduced-motion: no-preference) {
 	.fvg-arrivals :is(.is-style-reveal, .fvg-reveal > :not(.fvg-story, .fvg-pillars, .fvg-logos, .fvg-faqs), .fvg-reveal > :is(.fvg-pillars, .fvg-logos, .fvg-faqs) > *, .fvg-story > .wp-block-column:not(.fvg-story__media), .fvg-history-top > :is(h1, .fvg-divider, p), .fvg-honours__strip li):not(.has-arrived) { opacity: 0; }
-	.fvg-arrivals .has-arrived { animation: fvg-rise .6s cubic-bezier(.22, .8, .3, 1) backwards; }
+	.fvg-arrivals .has-arrived { animation: fvg-rise .6s cubic-bezier(.22, .8, .3, 1) calc(var(--fvg-turn, 0) * 70ms) backwards; }
 	.fvg-arrivals .fvg-divider.has-arrived { animation-name: fvg-draw; }
 }
 @supports (animation-timeline: view()) {
