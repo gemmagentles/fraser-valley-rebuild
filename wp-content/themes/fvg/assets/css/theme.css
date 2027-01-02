@@ -3,6 +3,8 @@
 /* ---------- Base ---------- */
 /* Room for the menu that returns when you scroll up, so it never sits on the heading or field you've just moved to. */
 html { scroll-padding-top: 88px; }
+/* Links to another part of the same page glide there. */
+@media screen and (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 :where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--blue); outline-offset: 3px; }
 .has-blue-background-color :focus-visible, .has-night-background-color :focus-visible { outline-color: var(--wp--preset--color--white); }
