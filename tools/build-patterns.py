@@ -550,6 +550,12 @@ SECTIONS = [
     ("Get in touch", "The contact details on blue, beside a short email form in a white box on a map of the training pitch."),
     ("Frequently asked questions", "Sand bars that open to show the answer. The open question turns club blue."),
 ]
+MOTION = [
+    ("Quick, 0.2 seconds", "Hovers and buttons."),
+    ("Medium, 0.3 seconds", "Menus, questions, moving between pages, and hovers that slide or fill."),
+    ("Slow, 0.6 seconds", "Words and groups arriving. Things side by side start 0.07 seconds apart."),
+    ("With the scroll", "Photos, the history collage and the line down the timeline move only when you do."),
+]
 DS_INTRO = ("The colours, type, spacing and building blocks behind fraservalleygaels.com. "
             "Use this page to check a new section looks like the rest of the club’s site. Every text colour pair here meets WCAG 2.2 AA.")
 
@@ -566,6 +572,10 @@ pattern("page-design-system", "Design system page", "Colours, type, spacing, but
           group(j(p("Foundations", cls="fvg-eyebrow"), h(2, "Spacing and shape", extra={"textColor": "slate"}),
                   p("Spacing grows with the screen. Photos and panels have square corners. Anything you press, plus the header bar and logo badges, is a pill. Form fields are the one exception: 12px corners and a faint inner shadow. Nothing else has a shadow, and there are no gradients."),
                   ul([(f"<strong>{n}</strong>{v}", "fvg-space") for n, v in SPACE], "fvg-spaces")),
+                pad=("40", "40"), layout={"type": "constrained", "contentSize": "1160px"}),
+          group(j(p("Foundations", cls="fvg-eyebrow"), h(2, "Motion", extra={"textColor": "slate"}),
+                  p("Photos follow your scroll, words arrive once and stay, and the menu comes back when you scroll up. Nothing bounces, loops or flashes."),
+                  ul([f"<strong>{n}</strong>{d}" for n, d in MOTION], "fvg-roles")),
                 pad=("40", "40"), layout={"type": "constrained", "contentSize": "1160px"}),
           group(j(p("Components", cls="fvg-eyebrow"), h(2, "Buttons, labels and dividers", extra={"textColor": "slate"}),
                   p("Buttons are short and start with a verb. The eyebrow label sits above a heading, and the short blue divider sits under a page heading."),

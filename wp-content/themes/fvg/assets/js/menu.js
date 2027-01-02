@@ -41,7 +41,7 @@
 			copy.setAttribute( 'aria-hidden', 'true' );
 			copy.inert = true;
 			menu.after( copy );
-			copy.animate( { opacity: [ 1, 0 ] }, { duration: 200, easing: 'ease', fill: 'forwards' } ).onfinish = clear;
+			copy.animate( { opacity: [ 1, 0 ] }, { duration: 300, easing: 'ease', fill: 'forwards' } ).onfinish = clear;
 		} ).observe( menu, { attributes: true, attributeFilter: [ 'class' ] } );
 	} );
 } )();

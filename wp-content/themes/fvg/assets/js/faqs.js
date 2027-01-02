@@ -36,7 +36,7 @@
 
 			running = box.animate(
 				{ height: [ from + 'px', ( opening ? box.offsetHeight : summary.offsetHeight ) + 'px' ] },
-				{ duration: 280, easing: 'ease-in-out' }
+				{ duration: 300, easing: 'ease-in-out' }
 			);
 			running.onfinish = function () {
 				running = null;

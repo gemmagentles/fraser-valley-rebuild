@@ -168,6 +168,38 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list --></section>
 <!-- /wp:group -->
 
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40"}}},"layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
+<p class="fvg-eyebrow">Foundations</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">Motion</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"lock":{"move":true,"remove":true}} -->
+<p>Photos follow your scroll, words arrive once and stay, and the menu comes back when you scroll up. Nothing bounces, loops or flashes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"fvg-roles","lock":{"move":true,"remove":true}} -->
+<ul class="wp-block-list fvg-roles"><!-- wp:list-item -->
+<li><strong>Quick, 0.2 seconds</strong>Hovers and buttons.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Medium, 0.3 seconds</strong>Menus, questions, moving between pages, and hovers that slide or fill.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Slow, 0.6 seconds</strong>Words and groups arriving. Things side by side start 0.07 seconds apart.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>With the scroll</strong>Photos, the history collage and the line down the timeline move only when you do.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></section>
+<!-- /wp:group -->
+
 <!-- wp:group {"tagName":"section","templateLock":"contentOnly","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"backgroundColor":"sand","layout":{"type":"constrained","contentSize":"1160px"},"lock":{"move":true,"remove":true},"allowedBlocks":["core/paragraph"]} -->
 <section class="wp-block-group alignfull has-sand-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"fvg-eyebrow","lock":{"move":true,"remove":true}} -->
 <p class="fvg-eyebrow">Components</p>
