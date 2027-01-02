@@ -287,7 +287,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Mission, vision and values</strong>Three sand cards with a blue icon each.</li>
+<li><strong>Mission, vision and values</strong>Three sand cards with an icon each. Any icon uploaded is trimmed and sized to match the others.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

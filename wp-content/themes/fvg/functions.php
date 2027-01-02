@@ -179,6 +179,7 @@ add_filter(
 );
 
 require get_theme_file_path( 'inc/history-collage.php' );
+require get_theme_file_path( 'inc/card-icons.php' );
 
 /**
  * Preload the heading font so the first screen doesn't reflow.

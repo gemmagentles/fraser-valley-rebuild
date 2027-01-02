@@ -540,7 +540,7 @@ SECTIONS = [
     ("Page intro with headline", "Big heading, short blue divider and centred text on sand."),
     ("Honours strip", "Blue strip of titles: year, team and level on top, competition underneath, with the competition’s logo."),
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
-    ("Mission, vision and values", "Three sand cards with a blue icon each."),
+    ("Mission, vision and values", "Three sand cards with an icon each. Any icon uploaded is trimmed and sized to match the others."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a “This could be you” box that fills with club blue on hover and links to becoming a sponsor."),
     ("History collage", "Black and white photos of club members with club blue accents, running off both edges of the screen, behind big sand lettering."),

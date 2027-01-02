@@ -184,7 +184,16 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 /* Mission / Vision / Values cards. */
 .fvg-pillars > .wp-block-column { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .fvg-pillars .wp-block-image { margin-top: auto; }
-.fvg-pillars .wp-block-image img { width: 60px; }
+/* Rule: every card icon looks the same size, whatever is uploaded. Each one sits in the same 80 x 60 space.
+   inc/card-icons.php trims the empty edges and sizes the drawing. Any it can't read just fit inside the space. */
+.fvg-pillars .wp-block-image img { display: block; width: 80px; height: 60px; object-fit: contain; }
+.fvg-pillars .wp-block-image:has(.fvg-icon) { display: flex; align-items: center; justify-content: center; width: 80px; height: 60px; }
+.fvg-pillars .fvg-icon { display: block; flex: none; position: relative; overflow: hidden; }
+.fvg-pillars .wp-block-image .fvg-icon img { position: absolute; max-width: none; object-fit: fill; }
+/* A white background disappears into the card. */
+.fvg-pillars .fvg-icon.is-on-light img { mix-blend-mode: multiply; }
+/* Editor only: the tip under a selected icon. */
+.fvg-icon-tip { width: 100%; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.4; text-align: center; }
 
 /* Story rows */
 .fvg-story { gap: clamp(2rem, 6vw, 3.75rem) !important; }
