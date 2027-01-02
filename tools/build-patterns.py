@@ -94,7 +94,7 @@ def new_tab(url, text):
     return f'<a href="{url}" target="_blank" rel="noreferrer noopener">{text}<span class="screen-reader-text"> (opens in a new tab)</span></a>'
 
 
-def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", lock=True, layout=None, tag="section", label=None, name=None, allowed=None):
+def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", lock=True, layout=None, tag="section", label=None, name=None, allowed=None, hidden=False):
     a = {"tagName": tag} if tag != "div" else {}
     if lock:
         a["templateLock"] = "contentOnly"
@@ -102,6 +102,9 @@ def group(inner, bg=None, text=None, pad=("50", "50"), cls=None, align="full", l
         a["allowedBlocks"] = allowed
     if name:
         a["metadata"] = {"name": name}
+    if hidden:
+        # WordPress's own Hide setting: the block stays in the editor but isn't on the page.
+        a.setdefault("metadata", {})["blockVisibility"] = False
     if align:
         a["align"] = align
     if cls:
@@ -383,13 +386,14 @@ HIST_INTRO = ("Thank you to all the past and present members of Fraser Valley. Y
               "Helping promote Gaelic football around Vancouver keeps the sport alive. Look back at the progress we have made over the years below.")
 COLLAGE_ALT = ("Black and white collage of Fraser Valley Gaels players: women’s and men’s players smiling, a team cheering, "
               "a huddle, the 2014 team, and a player with a football")
+# The collage is hidden for now (#42). Take out hidden=True to bring it back.
 pattern("history-intro", "History intro", "Page heading, thank-you text and a photo collage with a big word across it, for the history page.",
         group(j(h(1, "The people of the Valley", "center"), divider(), p(HIST_INTRO, "center"),
                 group(j(img("history-collage-desktop.webp", COLLAGE_ALT, "fvg-collage__art"),
                         p("History", cls="fvg-collage__word"),
                         p("<strong>2014</strong> Men’s team founded", cls="fvg-collage__year is-first"),
                         p("<strong>2017</strong> Women’s team founded", cls="fvg-collage__year is-second")),
-                      pad=None, cls="fvg-collage", align="wide", lock=False, name="History collage", layout={"type": "default"}, tag="div")), bg="sand", pad=("50", "50"), cls="fvg-history-top"))
+                      pad=None, cls="fvg-collage", align="wide", lock=False, name="History collage", layout={"type": "default"}, tag="div", hidden=True)), bg="sand", pad=("50", "50"), cls="fvg-history-top"))
 pattern("history-timeline", "Team timeline", "Every team photo on one long timeline, oldest first, with big years down the middle and photos on both sides.",
         group(plain(j(*[year(*x) for x in HIST]), "fvg-timeline__years", "Years"),
               bg="sand", pad=("40", "0"), cls="fvg-timeline", label="Our teams through the years", layout={"type": "default"}))
