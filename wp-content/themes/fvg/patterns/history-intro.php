@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 <p class="has-text-align-center">Thank you to all the past and present members of Fraser Valley. You made this club what it is, and every year it continues to grow. As a player-run club, everyone volunteers their time to make it possible for us all to have this community. Helping promote Gaelic football around Vancouver keeps the sport alive. Look back at the progress we have made over the years below.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"metadata":{"name":"History collage","blockVisibility":false},"align":"wide","className":"fvg-collage","layout":{"type":"default"},"lock":{"move":true,"remove":true},"templateLock":"all"} -->
+<!-- wp:group {"metadata":{"name":"History collage"},"align":"wide","className":"fvg-collage","layout":{"type":"default"},"lock":{"move":true,"remove":true},"templateLock":"all"} -->
 <div class="wp-block-group alignwide fvg-collage"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"fvg-collage__art","lock":{"move":true,"remove":true}} -->
 <figure class="wp-block-image size-full fvg-collage__art"><img src="<?php echo fvg_img( 'history-collage-desktop.webp' ); ?>" alt="Black and white collage of Fraser Valley Gaels players: women’s and men’s players smiling, a team cheering, a huddle, the 2014 team, and a player with a football"/></figure>
 <!-- /wp:image -->

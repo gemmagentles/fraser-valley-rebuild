@@ -272,24 +272,19 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 /* History: every team on one long centre line, oldest first. The line is drawn once, behind everything.
    Rule: the year sits in the middle, on the line, and everything below it belongs to it until the next year. Its teams go left, right, left, right.
    A team with nobody beside it (the only one that year, or an odd one at the end) sits in the middle, so no side is left empty.
-   Rule: every photo is the same size, whatever shape is uploaded. 5:4, so each polaroid is close to square. The saved photos are already cropped to it around the team; anything else is cropped here. */
+   Rule: every photo is the same size, whatever shape is uploaded. 16:9 is as wide as the widest line-ups, so only sky, grass and empty edges are cropped. The full photo opens on click. */
 .fvg-timeline { --fvg-gap: clamp(2.5rem, 5vw, 5rem); --fvg-line: 2px; overflow-x: clip; }
-@media (min-width: 782px) { .fvg-timeline { padding-inline: 1.25rem; } }
 @media (min-width: 900px) { .fvg-timeline { padding-inline: 3.75rem; } } /* Clear of the Shop tab. */
 .fvg-timeline__years { position: relative; max-width: 1360px; margin-inline: auto !important; }
 .fvg-timeline__years::before { content: ""; position: absolute; inset-block: 0; left: calc(50% - var(--fvg-line) / 2); width: var(--fvg-line); background: var(--wp--preset--color--blue); }
 .fvg-year { position: relative; margin: 0 !important; }
 .fvg-year > h2 { margin: 0 !important; font-size: clamp(5.5rem, 13vw, 11rem) !important; line-height: 0.8 !important; letter-spacing: -0.02em; }
-/* Each team is a polaroid: a white frame with a deep strip at the bottom, and the team's name handwritten on it.
-   The photo is 5:4, which makes the whole card close to square. A fully square photo would cut players out of the longer line-ups. */
-@font-face { font-family: "Caveat"; font-weight: 600; font-display: swap; src: url("../fonts/caveat-semibold.woff2") format("woff2"); }
-.fvg-team { --frame: clamp(0.75rem, 1.4vw, 1.125rem); position: relative; box-sizing: border-box; margin: 0 !important; padding: var(--frame) var(--frame) 0; background: var(--wp--preset--color--white); box-shadow: 0 1px 2px rgb(4 7 7 / 0.1), 0 3px 10px rgb(4 7 7 / 0.07); }
+.fvg-team { position: relative; margin: 0 !important; }
 .fvg-team .wp-block-image { margin: 0; }
-.fvg-team .wp-block-image img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 5 / 4 !important; object-fit: cover; object-position: center 60%; }
-.fvg-team__label { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 5.25rem; margin: 0 !important; padding: 0.75rem 0.25rem 1rem; text-align: center; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 600; letter-spacing: 0; }
-.fvg-team__label > * { margin: 0 !important; }
-.fvg-team__label h3 { font-family: inherit; font-weight: inherit; font-size: clamp(1.625rem, 2.4vw, 2.125rem); line-height: 1.1; letter-spacing: 0; color: var(--wp--preset--color--blue); }
-.fvg-team__label p { text-wrap: balance; margin-top: 0.25rem !important; font-size: 1.375rem; line-height: 1.2; color: var(--wp--preset--color--ink); }
+.fvg-team .wp-block-image img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; object-fit: cover; object-position: center 65%; }
+.fvg-team__label { position: relative; width: fit-content; max-width: min(24rem, 88%); margin: -1.25rem 0 0 !important; padding: 0.875rem 1.25rem 1rem; background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); }
+.fvg-team__label > * { margin: 0; color: inherit; }
+.fvg-team__label > * + * { margin-top: 0.375rem; line-height: 1.45; }
 
 /* The enlarge button that appears on a photo: a club blue circle that darkens on hover, like the main buttons. 44px, so it's easy to press.
    The !importants are only there to beat WordPress's own grey square. */
@@ -305,20 +300,23 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 @media (min-width: 782px) {
 	.fvg-year { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fvg-gap) calc(var(--fvg-gap) * 2); padding-bottom: var(--fvg-gap); }
 	.fvg-year > h2 { grid-column: 1 / -1; padding: 1.5rem 1.5rem 2rem; margin-bottom: calc(var(--fvg-gap) * -0.25) !important; }
-	/* Each card is joined to the line by a thin line and a dot. */
-	.fvg-team::before { content: ""; position: absolute; top: 10rem; left: 100%; width: var(--fvg-gap); height: var(--fvg-line); background: var(--wp--preset--color--blue); }
-	.fvg-year > .fvg-team:nth-child(odd)::before { left: auto; right: 100%; }
-	.fvg-team::after { content: ""; position: absolute; top: calc(10rem + var(--fvg-line) / 2 - 7px); left: calc(100% + var(--fvg-gap) - 7px); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--wp--preset--color--blue); border-radius: 50%; background: var(--wp--preset--color--sand); }
-	.fvg-year > .fvg-team:nth-child(odd)::after { left: auto; right: calc(100% + var(--fvg-gap) - 7px); }
+	/* The label sits on the side nearest the line, joined to it by a thin line and a dot. */
+	.fvg-year > .fvg-team:nth-child(even) .fvg-team__label { margin-left: auto !important; }
+	.fvg-team__label::before { content: ""; position: absolute; top: 1.75rem; left: 100%; width: var(--fvg-gap); height: var(--fvg-line); background: var(--wp--preset--color--blue); }
+	.fvg-team__label::after { content: ""; position: absolute; top: calc(1.75rem + var(--fvg-line) / 2 - 7px); left: calc(100% + var(--fvg-gap) - 7px); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--wp--preset--color--blue); border-radius: 50%; background: var(--wp--preset--color--sand); }
+	.fvg-year > .fvg-team:nth-child(odd) .fvg-team__label::before { left: auto; right: 100%; }
+	.fvg-year > .fvg-team:nth-child(odd) .fvg-team__label::after { left: auto; right: calc(100% + var(--fvg-gap) - 7px); }
 	/* A team with nobody beside it: the same size, in the middle, right on the line. */
 	.fvg-year > .fvg-team:last-child:nth-child(even) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--fvg-gap)); }
-	.fvg-year > .fvg-team:last-child:nth-child(even)::before, .fvg-year > .fvg-team:last-child:nth-child(even)::after { content: none; }
+	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label { margin-inline: auto !important; text-align: center; }
+	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label::before,
+	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label::after { content: none; }
 }
 /* Phones: one column. The line runs on behind each photo to the next. */
 @media (max-width: 781px) {
 	.fvg-year { padding-bottom: 3.5rem; }
-	.fvg-team { margin-inline: 1rem !important; }
 	.fvg-team + .fvg-team { margin-top: 3.5rem !important; }
+	.fvg-team__label { margin: -1rem auto 0 !important; text-align: center; }
 }
 .fvg-timeline__years::before { top: 3rem; }
 
@@ -515,57 +513,16 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-arrivals .fvg-divider.has-arrived { animation-name: fvg-draw; }
 }
 @supports (animation-timeline: view()) {
-	/* Team photos arrive in colour and fade to black and white with your scroll, like time passing. On very short screens that happens as they pass. Everywhere else they hold still first (further down). */
+	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. The fade starts soon after a photo is in place and runs slowly, over 40% of its trip up the screen. */
 	.fvg-team .wp-block-image img { animation: fvg-fade linear both, fvg-memory linear both; animation-timeline: --fvg-team, view(); animation-range: entry 0% entry 80%, cover 30% cover 70%; }
-	/* Before that, each polaroid slides up into place while its photo develops out of the dark and its writing fades in. */
+	/* Before that, each photo and its label fade in and slide up into place together. The sand behind the photo keeps the centre line from showing through while it fades. */
 	.fvg-team { view-timeline: --fvg-team; animation: fvg-slide-up linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-	.fvg-team .wp-block-image { background: var(--wp--preset--color--slate); }
+	.fvg-team .wp-block-image { background: var(--wp--preset--color--sand); }
 	.fvg-team__label { animation: fvg-fade linear both; animation-timeline: --fvg-team; animation-range: entry 0% entry 80%; }
 	/* The timeline's line starts pale and fills with club blue as you travel down it. The tip stays 60% of the way down the screen. */
 	.fvg-timeline__years::before { background: #b9c7d6; }
 	.fvg-timeline__years::after { content: ""; position: absolute; inset-block: 0; left: calc(50% - 2px); width: 4px; background: var(--wp--preset--color--blue); transform-origin: top; animation: fvg-fill linear both; animation-timeline: view(); animation-range: cover 40vh cover calc(100% - 60vh); }
 	.fvg-timeline__years > .fvg-year { z-index: 1; }
-
-	/* Each year holds still in the middle of the screen. The next bit of scrolling doesn't move the page, it fades the photos to grey, and only then does the year move on.
-	   A second row in the same year slides in and lands on top of the first, like a pile of photos. It's all position: sticky, so the scrollbar, keys and touch work as normal.
-	   Left alone: the editor, and screens too short to fit a year and its photos.
-	   --hold is how far you scroll while it stays still, and --look is the part of that before the fade starts. --at is how far the year has scrolled when a row lands. */
-	@media (min-height: 540px) {
-		.wp-site-blocks:not(.is-root-container) .fvg-timeline__years { container-type: inline-size; }
-		.wp-site-blocks:not(.is-root-container) .fvg-year {
-			--frame: clamp(0.75rem, 1.4vw, 1.125rem); --look: 12svh; --hold: 55svh; --strip: 7.75rem; --room: calc(100cqw - 2rem); --between: 0px;
-			--big: min(clamp(5.5rem, 13vw, 11rem), 18svh); --head: calc(var(--big) * 0.8 + 2.5rem);
-			--card: min(var(--room), (100svh - var(--head) - var(--strip) - var(--frame) - 4.75rem) * 1.25 + var(--frame) * 2);
-			--tall: calc((var(--card) - var(--frame) * 2) * 0.8 + var(--frame) + var(--strip));
-			--top: max(3.75rem, (100svh - var(--head) - var(--tall)) / 2);
-			view-timeline: --fvg-year; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--between); width: calc(var(--card) + 1px); margin-inline: auto !important; padding-bottom: 3.5rem;
-		}
-		.wp-site-blocks:not(.is-root-container) .fvg-year::after { content: ""; flex: 0 0 100%; height: calc(var(--hold) + 6svh); }
-		/* The bottom margin makes the year let go at the same moment as its photos. The first row takes the same amount back. */
-		.wp-site-blocks:not(.is-root-container) .fvg-year > h2 { flex: 0 0 100%; box-sizing: border-box; position: sticky; top: var(--top); margin: 0 0 var(--tall) !important; padding: 1rem 0 1.5rem; font-size: var(--big) !important; text-align: center; }
-		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team {
-			--at: calc(100svh - var(--top) + var(--row, 0) * (var(--tall) + var(--hold)));
-			display: flex; flex-direction: column; flex: 0 0 var(--card); width: var(--card); position: sticky; top: calc(var(--top) + var(--head)); margin: var(--hold) 0 0 !important;
-			animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at);
-		}
-		.wp-site-blocks:not(.is-root-container) .fvg-team .fvg-team__label { flex: 1; min-height: var(--strip); padding-block: 0.5rem 0.75rem; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at); }
-		.wp-site-blocks:not(.is-root-container) .fvg-team .wp-block-image img { animation-timeline: --fvg-year, --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at), cover calc(var(--at) + var(--look)) cover calc(var(--at) + var(--hold)); }
-		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:nth-child(2) { margin-top: calc(var(--tall) * -1) !important; }
-		/* Tabbing to a photo that's under another one brings it to the front. */
-		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:has(:focus-visible) { z-index: 2; }
-	}
-	@media (min-height: 540px) and (max-width: 781px) {
-		.fvg-year > .fvg-team:nth-child(3) { --row: 1; }
-		.fvg-year > .fvg-team:nth-child(4) { --row: 2; }
-		.fvg-year > .fvg-team:nth-child(5) { --row: 3; }
-		.fvg-year > .fvg-team:nth-child(n + 6) { --row: 4; }
-	}
-	@media (min-height: 540px) and (min-width: 782px) {
-		.wp-site-blocks:not(.is-root-container) .fvg-year { --strip: 7.5rem; --between: calc(var(--fvg-gap) * 2); --room: calc(50cqw - var(--fvg-gap) - 0.25rem); width: calc(var(--card) * 2 + var(--between) + 1px); padding-bottom: var(--fvg-gap); }
-		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:nth-child(3) { margin-top: calc(var(--tall) * -1) !important; }
-		.fvg-year > .fvg-team:nth-child(4), .fvg-year > .fvg-team:nth-child(5) { --row: 1; }
-		.fvg-year > .fvg-team:nth-child(n + 6) { --row: 2; }
-	}
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
 }
 /* 50/50 rows: the photo slides in over its blue panel as you scroll, from the side the panel comes from. stories.js sets --fvg-out: 1 is off to the side, 0 is in place. */
