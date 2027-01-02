@@ -290,19 +290,23 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 /* History: every team on one long centre line, oldest first. The line is drawn once, behind everything.
    Rule: the year sits in the middle, on the line, and everything below it belongs to it until the next year. Its teams go left, right, left, right.
    A team with nobody beside it (the only one that year, or an odd one at the end) sits in the middle, so no side is left empty.
-   Rule: every photo is the same size, whatever shape is uploaded. 16:9 is as wide as the widest line-ups, so only sky, grass and empty edges are cropped. The full photo opens on click. */
+   Rule: every photo is the same size, whatever shape is uploaded. 5:4, so each polaroid is close to square. The saved photos are already cropped to it around the team; anything else is cropped here. */
 .fvg-timeline { --fvg-gap: clamp(2.5rem, 5vw, 5rem); --fvg-line: 2px; overflow-x: clip; }
 @media (min-width: 900px) { .fvg-timeline { padding-inline: 3.75rem; } } /* Clear of the Shop tab. */
 .fvg-timeline__years { position: relative; max-width: 1360px; margin-inline: auto !important; }
 .fvg-timeline__years::before { content: ""; position: absolute; inset-block: 0; left: calc(50% - var(--fvg-line) / 2); width: var(--fvg-line); background: var(--wp--preset--color--blue); }
 .fvg-year { position: relative; margin: 0 !important; }
 .fvg-year > h2 { margin: 0 !important; font-size: clamp(5.5rem, 13vw, 11rem) !important; line-height: 0.8 !important; letter-spacing: -0.02em; }
-.fvg-team { position: relative; margin: 0 !important; }
+/* Each team is a polaroid: a white frame with a deep strip at the bottom, and the team's name handwritten on it.
+   The photo is 5:4, which makes the whole card close to square. A fully square photo would cut players out of the longer line-ups. */
+@font-face { font-family: "Caveat"; font-weight: 600; font-display: swap; src: url("../fonts/caveat-semibold.woff2") format("woff2"); }
+.fvg-team { --frame: clamp(0.75rem, 1.4vw, 1.125rem); position: relative; box-sizing: border-box; margin: 0 !important; padding: var(--frame) var(--frame) 0; background: var(--wp--preset--color--white); box-shadow: 0 1px 2px rgb(4 7 7 / 0.1), 0 3px 10px rgb(4 7 7 / 0.07); }
 .fvg-team .wp-block-image { margin: 0; }
-.fvg-team .wp-block-image img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; object-fit: cover; object-position: center 65%; }
-.fvg-team__label { position: relative; width: fit-content; max-width: min(24rem, 88%); margin: -1.25rem 0 0 !important; padding: 0.875rem 1.25rem 1rem; background: var(--wp--preset--color--blue); color: var(--wp--preset--color--white); }
-.fvg-team__label > * { margin: 0; color: inherit; }
-.fvg-team__label > * + * { margin-top: 0.375rem; line-height: 1.45; }
+.fvg-team .wp-block-image img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 5 / 4 !important; object-fit: cover; object-position: center 60%; }
+.fvg-team__label { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; min-height: 5.25rem; margin: 0 !important; padding: 0.75rem 0.25rem 1rem; text-align: center; font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 600; letter-spacing: 0; }
+.fvg-team__label > * { margin: 0 !important; }
+.fvg-team__label h3 { font-family: inherit; font-weight: inherit; font-size: clamp(1.625rem, 2.4vw, 2.125rem); line-height: 1.1; letter-spacing: 0; color: var(--wp--preset--color--blue); }
+.fvg-team__label p { text-wrap: balance; margin-top: 0.25rem !important; font-size: 1.375rem; line-height: 1.2; color: var(--wp--preset--color--ink); }
 
 /* The enlarge button that appears on a photo: a club blue circle that darkens on hover, like the main buttons. 44px, so it's easy to press.
    The !importants are only there to beat WordPress's own grey square. */
@@ -318,23 +322,20 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 @media (min-width: 782px) {
 	.fvg-year { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fvg-gap) calc(var(--fvg-gap) * 2); padding-bottom: var(--fvg-gap); }
 	.fvg-year > h2 { grid-column: 1 / -1; padding: 1.5rem 1.5rem 2rem; margin-bottom: calc(var(--fvg-gap) * -0.25) !important; }
-	/* The label sits on the side nearest the line, joined to it by a thin line and a dot. */
-	.fvg-year > .fvg-team:nth-child(even) .fvg-team__label { margin-left: auto !important; }
-	.fvg-team__label::before { content: ""; position: absolute; top: 1.75rem; left: 100%; width: var(--fvg-gap); height: var(--fvg-line); background: var(--wp--preset--color--blue); }
-	.fvg-team__label::after { content: ""; position: absolute; top: calc(1.75rem + var(--fvg-line) / 2 - 7px); left: calc(100% + var(--fvg-gap) - 7px); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--wp--preset--color--blue); border-radius: 50%; background: var(--wp--preset--color--sand); }
-	.fvg-year > .fvg-team:nth-child(odd) .fvg-team__label::before { left: auto; right: 100%; }
-	.fvg-year > .fvg-team:nth-child(odd) .fvg-team__label::after { left: auto; right: calc(100% + var(--fvg-gap) - 7px); }
+	/* Each card is joined to the line by a thin line and a dot. */
+	.fvg-team::before { content: ""; position: absolute; top: 10rem; left: 100%; width: var(--fvg-gap); height: var(--fvg-line); background: var(--wp--preset--color--blue); }
+	.fvg-year > .fvg-team:nth-child(odd)::before { left: auto; right: 100%; }
+	.fvg-team::after { content: ""; position: absolute; top: calc(10rem + var(--fvg-line) / 2 - 7px); left: calc(100% + var(--fvg-gap) - 7px); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--wp--preset--color--blue); border-radius: 50%; background: var(--wp--preset--color--sand); }
+	.fvg-year > .fvg-team:nth-child(odd)::after { left: auto; right: calc(100% + var(--fvg-gap) - 7px); }
 	/* A team with nobody beside it: the same size, in the middle, right on the line. */
 	.fvg-year > .fvg-team:last-child:nth-child(even) { grid-column: 1 / -1; justify-self: center; width: calc(50% - var(--fvg-gap)); }
-	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label { margin-inline: auto !important; text-align: center; }
-	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label::before,
-	.fvg-year > .fvg-team:last-child:nth-child(even) .fvg-team__label::after { content: none; }
+	.fvg-year > .fvg-team:last-child:nth-child(even)::before, .fvg-year > .fvg-team:last-child:nth-child(even)::after { content: none; }
 }
 /* Phones: one column. The line runs on behind each photo to the next. */
 @media (max-width: 781px) {
 	.fvg-year { padding-bottom: 3.5rem; }
+	.fvg-team { margin-inline: 1rem !important; }
 	.fvg-team + .fvg-team { margin-top: 3.5rem !important; }
-	.fvg-team__label { margin: -1rem auto 0 !important; text-align: center; }
 }
 .fvg-timeline__years::before { top: 3rem; }
 
@@ -533,9 +534,9 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 @supports (animation-timeline: view()) {
 	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. The fade starts soon after a photo is in place and runs slowly, over 40% of its trip up the screen. */
 	.fvg-team .wp-block-image img { animation: fvg-fade linear both, fvg-memory linear both; animation-timeline: --fvg-team, view(); animation-range: entry 0% entry 80%, cover 30% cover 70%; }
-	/* Before that, each photo and its label fade in and slide up into place together. The sand behind the photo keeps the centre line from showing through while it fades. */
+	/* Before that, each polaroid slides up into place while its photo develops out of the dark and its writing fades in. */
 	.fvg-team { view-timeline: --fvg-team; animation: fvg-slide-up linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
-	.fvg-team .wp-block-image { background: var(--wp--preset--color--sand); }
+	.fvg-team .wp-block-image { background: var(--wp--preset--color--slate); }
 	.fvg-team__label { animation: fvg-fade linear both; animation-timeline: --fvg-team; animation-range: entry 0% entry 80%; }
 	/* The timeline's line starts pale and fills with club blue as you travel down it. The tip stays 60% of the way down the screen. */
 	.fvg-timeline__years::before { background: #b9c7d6; }

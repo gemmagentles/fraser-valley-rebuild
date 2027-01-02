@@ -303,7 +303,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Team timeline</strong>Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Photos arrive in colour and fade to black and white as you scroll past, like time passing.</li>
+<li><strong>Team timeline</strong>Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Each photo is a white polaroid with the team’s name handwritten (Caveat) on the bottom strip. That font is only for the polaroids. Photos arrive in colour and fade to black and white as you scroll past, like time passing.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

@@ -544,7 +544,7 @@ SECTIONS = [
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a “This could be you” box that fills with club blue on hover and links to becoming a sponsor."),
     ("History collage", "Black and white photos of club members with club blue accents, running off both edges of the screen, behind big sand lettering."),
-    ("Team timeline", "Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Photos arrive in colour and fade to black and white as you scroll past, like time passing."),
+    ("Team timeline", "Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Each photo is a white polaroid with the team’s name handwritten (Caveat) on the bottom strip. That font is only for the polaroids. Photos arrive in colour and fade to black and white as you scroll past, like time passing."),
     ("Share a memory", "The crest at the end of the timeline, and a button to send the club old photos."),
     ("Committee photo cards", "One card per person: photo on top, name and role on a blue panel underneath. Four across on desktop, two on phones."),
     ("Get in touch", "The contact details on blue, beside a short email form in a white box on a map of the training pitch."),
