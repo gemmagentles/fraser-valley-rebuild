@@ -2,8 +2,9 @@
  * Slides the photos in the 50/50 rows in from their own side as you scroll.
  *
  * Where a photo sits depends on how far down the screen its row is: it starts
- * to move as the row comes up from the bottom, and is in place by the time it
- * reaches the middle. Scrolling back up slides it out again. The photo glides
+ * to move as the row comes up from the bottom, and is in place, beside its words,
+ * once the top of the row is halfway up the screen. On phones, where the photo sits
+ * above its words, it takes until the photo reaches the middle. Scrolling back up slides it out again. The photo glides
  * after the scroll instead of being stuck to it, so a quick flick of the wheel
  * still gives a slow slide. Lower GLIDE to make it slower.
  *
@@ -29,7 +30,8 @@
 		var top = box.top + window.scrollY;
 		var start = top - view * 0.95;
 		// The last row on a short page may never reach the middle, so it finishes at the end of the page.
-		var end = Math.min( top + ( box.height - view ) / 2, document.documentElement.scrollHeight - view );
+		var settled = window.innerWidth > 781 ? top - view * 0.5 : top + ( box.height - view ) / 2;
+		var end = Math.min( settled, document.documentElement.scrollHeight - view );
 
 		// Rows on screen before any scrolling stay in place.
 		if ( start <= 0 || end <= start ) {
