@@ -27,6 +27,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A "Share a memory" section at the end of the history timeline, with a button that emails the club, so members can send in old photos and stories.
 
 ### Changed
+- The line down the middle of the history timeline starts pale and fills with club blue as you scroll from 2014 to 2024.
 - On desktop, the 50/50 photos settle sooner, beside their words, instead of trailing behind them. The slide, side and glide are the same.
 - Things that sit together arrive in order, a moment apart: Mission, Vision and Values, the competition titles, sponsors, questions and each row of committee cards.
 - Words arrive once and stay. Headings and text rise gently into place as they come on screen, instead of fading in step with the scroll, which could leave them half-faded. The opening heading, blue divider and intro on each page arrive too.

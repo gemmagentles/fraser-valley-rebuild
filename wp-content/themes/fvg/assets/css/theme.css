@@ -509,6 +509,7 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	::view-transition-new(root) { animation: fvg-fade .3s .1s ease-out both; }
 }
 @keyframes fvg-rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes fvg-fill { from { transform: scaleY(0); } }
 @keyframes fvg-draw { from { transform: scaleX(0); } }
 @keyframes fvg-slide-up { from { transform: translateY(80px); } to { transform: none; } }
 @keyframes fvg-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -529,6 +530,10 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-team { view-timeline: --fvg-team; animation: fvg-slide-up linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
 	.fvg-team .wp-block-image { background: var(--wp--preset--color--sand); }
 	.fvg-team__label { animation: fvg-fade linear both; animation-timeline: --fvg-team; animation-range: entry 0% entry 80%; }
+	/* The timeline's line starts pale and fills with club blue as you travel down it. The tip stays 60% of the way down the screen. */
+	.fvg-timeline__years::before { background: #b9c7d6; }
+	.fvg-timeline__years::after { content: ""; position: absolute; inset-block: 0; left: calc(50% - 2px); width: 4px; background: var(--wp--preset--color--blue); transform-origin: top; animation: fvg-fill linear both; animation-timeline: view(); animation-range: cover 40vh cover calc(100% - 60vh); }
+	.fvg-timeline__years > .fvg-year { z-index: 1; }
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
 }
 /* 50/50 rows: the photo slides in over its blue panel as you scroll, from the side the panel comes from. stories.js sets --fvg-out: 1 is off to the side, 0 is in place. */
