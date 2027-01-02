@@ -182,6 +182,10 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 .fvg-story .fvg-story__media { position: relative; isolation: isolate; padding-block: var(--fvg-panel-y); }
 .fvg-story .fvg-story__media::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: 12%; right: -50vw; background: var(--wp--preset--color--blue); }
 .fvg-story .fvg-story__media:first-child::before { left: -50vw; right: 12%; }
+/* The latest wins row has a mountain range on its blue panel. --range is its height, and --peak is how far the tallest summit sits past the photo's right edge. */
+.fvg-story.fvg-story--wins .fvg-story__media::before { --range: 668px; --peak: 16px; background: var(--wp--preset--color--blue) url("../images/mountains.svg") right calc(50vw - var(--range) * 2.4536 - var(--peak)) top 0 / auto var(--range) no-repeat; }
+@media (max-width: 1100px) { .fvg-story.fvg-story--wins .fvg-story__media::before { --range: 500px; --peak: -24px; } }
+@media (max-width: 781px) { .fvg-story.fvg-story--wins .fvg-story__media::before { --range: 350px; --peak: -120px; } }
 @media (max-width: 781px) {
   .fvg-story .fvg-story__media { padding-block: 2.5rem 0; margin-bottom: 2.5rem; }
   /* Same side as desktop: image-first rows get the panel from the left, text-first rows (the middle one on home) from the right. */

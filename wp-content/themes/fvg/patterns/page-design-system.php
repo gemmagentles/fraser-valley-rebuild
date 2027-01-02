@@ -291,7 +291,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Latest wins (50/50)</strong>One entry per competition: round logo, competition name and the winning teams under it, beside the trophy photo.</li>
+<li><strong>Latest wins (50/50)</strong>One entry per competition: round logo, competition name and the winning teams under it, beside the trophy photo. Its blue panel has a mountain range drawn in thin white lines.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

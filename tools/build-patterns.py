@@ -544,7 +544,7 @@ SECTIONS = [
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
     ("Mission, vision and values", "Three sand cards with an icon each. Any icon uploaded is trimmed and sized to match the others."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
-    ("Latest wins (50/50)", "One entry per competition: round logo, competition name and the winning teams under it, beside the trophy photo."),
+    ("Latest wins (50/50)", "One entry per competition: round logo, competition name and the winning teams under it, beside the trophy photo. Its blue panel has a mountain range drawn in thin white lines."),
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a “This could be you” box that fills with club blue on hover and links to becoming a sponsor."),
     ("History collage", "Black and white photos of club members with club blue accents, running off both edges of the screen, behind big sand lettering."),
     ("Team timeline", "Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Each photo is a white polaroid with the team’s name handwritten (Caveat) on the bottom strip. That font is only for the polaroids. Photos arrive in colour and fade to black and white as you scroll past, like time passing."),

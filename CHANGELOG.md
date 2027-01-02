@@ -48,6 +48,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Page titles read "History | Fraser Valley Gaels" with no repeated words.
 - The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in a new 50/50 row above “About the club”, beside the trophy photo and under the heading “We play competitively”. The full-width trophy photo has gone from the top of the page.
 - The wins are grouped by competition, so six lines become three. Each entry has the competition’s own round logo, its name, and the winning teams and years. The 2026 Women’s Junior Vancouver Championship is included.
+- The blue panel behind the trophy photo has a mountain range drawn in thin white lines, fading into the blue.
 - The trophy photo is mirrored, so the players lean towards the wins. The logos on the front jersey still read the right way round.
 - The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop, starting from the right.
 - On phones and small tablets, where the footer is one column, everything in it is centred.
