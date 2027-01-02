@@ -75,8 +75,6 @@ add_filter(
 		if ( ! str_contains( $html, 'history-collage-desktop.webp' ) ) {
 			return $html;
 		}
-		wp_enqueue_script( 'fvg-history-collage' );
-
 		// The one picture isn't downloaded when the pieces are going to show. The empty image keeps its description for screen readers.
 		$html = str_replace( '<picture>', '<picture><source media="(prefers-reduced-motion: no-preference) and (scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">', $html );
 
@@ -103,6 +101,18 @@ add_filter(
 			$out .= '</div>';
 		}
 		return str_replace( '</figure>', $out . '</figure>', $html );
+	},
+	20
+);
+
+// Load the scroll script only when the collage is really on the page. A hidden collage comes out empty here.
+add_filter(
+	'render_block_core/group',
+	function ( $html ) {
+		if ( str_contains( $html, 'fvg-collage__pieces' ) ) {
+			wp_enqueue_script( 'fvg-history-collage' );
+		}
+		return $html;
 	},
 	20
 );
