@@ -170,6 +170,18 @@ add_action(
 );
 
 /**
+ * Switch on the soft fade between pages; theme.css says how it looks. It's written into the
+ * page itself because browsers skip the fade if they have to wait for a stylesheet to ask for it.
+ */
+add_action(
+	'wp_head',
+	function () {
+		echo "<style>@media screen and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>\n";
+	},
+	1
+);
+
+/**
  * Favicon and app icon when the site has no Site Icon set.
  */
 add_action(

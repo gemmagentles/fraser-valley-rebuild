@@ -478,6 +478,14 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 .skip-link.screen-reader-text:focus { z-index: 100000; }
 
 /* ---------- Motion ---------- */
+/* Moving between pages: the header and side tab hold still while the page underneath fades across. functions.php switches it on. Browsers that can't do this change page as usual. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.fvg-header:not(.is-returning) { view-transition-name: fvg-header; }
+	.fvg-header:not(.is-returning) .fvg-side { view-transition-name: fvg-side; }
+	::view-transition-group(fvg-side) { z-index: 1; }
+	::view-transition-old(root) { animation: fvg-fade .15s ease-in reverse both; }
+	::view-transition-new(root) { animation: fvg-fade .3s .1s ease-out both; }
+}
 @keyframes fvg-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes fvg-slide-up { from { transform: translateY(80px); } to { transform: none; } }
 @keyframes fvg-fade { from { opacity: 0; } to { opacity: 1; } }
