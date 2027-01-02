@@ -34,7 +34,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'fvg-theme', get_theme_file_uri( 'assets/css/theme.css' ), array(), FVG_VERSION );
-		foreach ( array( 'faqs', 'titles', 'stories', 'menu' ) as $script ) {
+		foreach ( array( 'faqs', 'titles', 'stories', 'menu', 'header' ) as $script ) {
 			wp_register_script(
 				"fvg-$script",
 				get_theme_file_uri( "assets/js/$script.js" ),
@@ -46,7 +46,8 @@ add_action(
 				)
 			);
 		}
-		wp_enqueue_script( 'fvg-menu' ); // The phone menu is on every page.
+		wp_enqueue_script( 'fvg-menu' ); // The phone menu and the header are on every page.
+		wp_enqueue_script( 'fvg-header' );
 		// In the head and not deferred, so the collage starts spread out from the first frame. history-collage.php loads it where the collage is.
 		wp_register_script( 'fvg-history-collage', get_theme_file_uri( 'assets/js/history-collage.js' ), array(), FVG_VERSION, false );
 	}
@@ -83,6 +84,28 @@ function fvg_new_tab_note( $html ) {
 add_filter( 'render_block_core/social-link', 'fvg_new_tab_note' );
 add_filter( 'render_block_core/navigation-link', 'fvg_new_tab_note' );
 add_filter( 'render_block_core/button', 'fvg_new_tab_note' );
+
+/**
+ * Mark the page you're on in the menus, for the line under its name and for screen readers.
+ * WordPress only does this for links picked from its page list, and the menus use typed addresses.
+ */
+add_filter(
+	'render_block_core/navigation-link',
+	function ( $html, $block ) {
+		global $wp;
+		$url = $block['attrs']['url'] ?? '';
+		if ( ! str_starts_with( $url, '/' ) || is_404() || trim( $url, '/' ) !== trim( $wp->request ?? '', '/' ) || is_search() ) {
+			return $html;
+		}
+		$tag = new WP_HTML_Tag_Processor( $html );
+		if ( $tag->next_tag( 'a' ) ) {
+			$tag->set_attribute( 'aria-current', 'page' );
+		}
+		return $tag->get_updated_html();
+	},
+	10,
+	2
+);
 
 /**
  * Load the questions and competition titles scripts only on pages that use them.

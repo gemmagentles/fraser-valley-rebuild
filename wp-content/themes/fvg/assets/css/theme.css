@@ -1,6 +1,8 @@
 /* Fraser Valley Gaels: the few things theme.json can't express. */
 
 /* ---------- Base ---------- */
+/* Room for the menu that returns when you scroll up, so it never sits on the heading or field you've just moved to. */
+html { scroll-padding-top: 88px; }
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 :where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--blue); outline-offset: 3px; }
 .has-blue-background-color :focus-visible, .has-night-background-color :focus-visible { outline-color: var(--wp--preset--color--white); }
@@ -23,6 +25,8 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 :is(.fvg-header__bar, .fvg-footer) .wp-block-navigation a:hover { text-decoration: none; }
 :is(.fvg-header__bar, .fvg-footer) .wp-block-navigation-item__label { padding-bottom: 6px; background: linear-gradient(currentColor, currentColor) right bottom / 0 2px no-repeat; transition: background-size .3s cubic-bezier(.4, 0, .2, 1); }
 :is(.fvg-header__bar, .fvg-footer) .wp-block-navigation :is(a:hover, a:focus-visible) .wp-block-navigation-item__label { background-position: left bottom; background-size: 100% 2px; }
+/* The page you're on keeps that line. */
+.fvg-header__bar .wp-block-navigation a[aria-current="page"] .wp-block-navigation-item__label { background-position: left bottom; background-size: 100% 2px; }
 @media (min-width: 900px) {
 	/* Like the original: the bar runs through the middle of the crest (centred on the bar, nudged 7px down). */
 	.fvg-header { padding-top: 110px !important; padding-bottom: 65px !important; }
@@ -51,6 +55,24 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open { padding: 2rem; }
 	.fvg-header__bar .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item { font-size: 1.5rem; }
 }
+
+/* The slim bar that comes back when you scroll up. header.js makes it from the real one and adds .is-shown. It sits just under the real header, so the open phone menu covers it. On desktop it leaves out the side tab, which is always on screen. */
+.fvg-header.is-returning { position: fixed; z-index: 19; inset: var(--wp-admin--admin-bar--height, 0px) 0 auto; padding: 0 !important; transform: translateY(-150%); visibility: hidden; }
+.fvg-header.is-returning.is-shown { transform: none; visibility: visible; }
+.fvg-header.is-returning::before { content: none; }
+.fvg-header.is-returning > .fvg-header__bar { max-width: none; margin: 0 !important; border-radius: 0; box-shadow: 0 1px 0 rgb(255 255 255 / 0.35); }
+@media (min-width: 900px) {
+	.fvg-header.is-returning .fvg-side { display: none; }
+	.fvg-header.is-returning > .fvg-header__bar { padding-inline: max(2.5rem, calc((100vw - 1100px) / 2)) !important; }
+	.fvg-header.is-returning .wp-block-site-logo { top: calc(50% + 8px); }
+	.fvg-header.is-returning .wp-block-site-logo img { width: 72px !important; }
+}
+@media (max-width: 899px) { .fvg-header.is-returning .wp-block-site-logo { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+	.fvg-header.is-returning { transition: transform .3s cubic-bezier(.22, .8, .3, 1), visibility 0s .3s; }
+	.fvg-header.is-returning.is-shown { transition-delay: 0s; }
+}
+@media print { .fvg-header.is-returning { display: none; } }
 
 /* Shop (the club's O'Neills page) and the social icons. On desktop they share a thin tab joined to the right edge of the screen.
    On tablets and phones they sit in the bar instead. */
