@@ -291,7 +291,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Latest wins (50/50)</strong>One entry per competition: round logo, competition name, a blue badge for the number of titles, and the winning teams under it, beside the trophy photo.</li>
+<li><strong>Latest wins (50/50)</strong>One entry per competition: round logo, competition name and the winning teams under it, beside the trophy photo.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

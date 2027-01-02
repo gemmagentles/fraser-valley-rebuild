@@ -164,17 +164,17 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 /* The photo takes 60% of the row and the words 40%, so the photo is 20% bigger than in an even split. */
 @media (min-width: 900px) { .wp-block-columns.fvg-story > .wp-block-column.wp-block-column { flex-grow: 2; } .wp-block-columns.fvg-story > .wp-block-column.fvg-story__media { flex-grow: 3; } }
 .fvg-story + .fvg-story { margin-top: clamp(2.5rem, 6vw, 5rem); }
-/* Latest wins: one entry per competition, with its logo in a round frame. Bold is the competition name and italic is the blue badge. */
-.fvg-story--wins h2 { font-size: clamp(2rem, 3.4vw, 2.875rem); line-height: 1.1; text-wrap: balance; }
+/* Latest wins: one entry per competition, with its logo in a round frame. Bold is the competition name. The top padding lines the capital letters up with the top of the drawing inside the circle, not the circle itself. */
 .fvg-story.fvg-story--wins .fvg-story__media .wp-block-image img { object-position: 66% 50%; }
-.fvg-wins { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
-.fvg-wins li { position: relative; align-content: center; min-height: 72px; margin: 0; padding-left: calc(72px + 1.25rem); font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0.02em; color: var(--wp--preset--color--slate); }
-.fvg-wins li::before { content: ""; position: absolute; top: 0; left: 0; box-sizing: border-box; width: 72px; height: 72px; border: 1px solid #d5dde6; border-radius: 50%; background: var(--award, none) center / cover no-repeat #fff; }
+.fvg-wins { --logo: 70px; list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.fvg-wins li { position: relative; box-sizing: border-box; min-height: var(--logo); margin: 0; padding: calc(var(--logo) * 0.157 - 5px) 0 0 calc(var(--logo) + 1.25rem); font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0.02em; color: var(--wp--preset--color--slate); }
+.fvg-wins li::before { content: ""; position: absolute; top: 0; left: 0; box-sizing: border-box; width: var(--logo); height: var(--logo); border: 1px solid #d5dde6; border-radius: 50%; background: var(--award, none) center / cover no-repeat #fff; }
 .fvg-wins li.award-west-coast-sevens::before { --award: url("../images/award-west-coast-sevens.webp"); }
 .fvg-wins li.award-canadian-championship::before { --award: url("../images/award-canadian-championship.webp"); }
 .fvg-wins li.award-vancouver-championship::before { --award: url("../images/award-vancouver-championship.webp"); }
-.fvg-wins strong { display: inline-block; margin: 0 0.5rem 0.25rem 0; font-size: 1.375rem; line-height: 1.25; }
-.fvg-wins em { display: inline-block; margin-bottom: 0.25rem; padding: 0.35rem 0.65rem; border-radius: 99px; background: var(--wp--preset--color--blue); color: #fff; font-size: 0.9375rem; font-style: normal; font-weight: 700; line-height: 1; white-space: nowrap; vertical-align: 0.125rem; }
+@media (max-width: 1100px) { .fvg-wins { --logo: 55px; } }
+@media (max-width: 781px) { .fvg-wins { --logo: 52px; } }
+.fvg-wins strong { display: inline-block; margin-bottom: 0.25rem; font-size: 1.375rem; line-height: 1.25; }
 @media (max-width: 781px) { .fvg-story .fvg-story__media { order: -1; } }
 /* Blue panel behind 50/50 images, carried over from the original half-and-half panel. It bleeds off the outer edge, away from the text. */
 .wp-block-group:has(> .fvg-story) { overflow-x: clip; }

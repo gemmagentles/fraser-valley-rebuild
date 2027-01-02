@@ -16,13 +16,13 @@ defined( 'ABSPATH' ) || exit;
 <p class="fvg-eyebrow">Our latest wins</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"textColor":"blue","lock":{"move":true,"remove":true}} -->
-<h2 class="wp-block-heading has-blue-color has-text-color">Six titles in three years</h2>
+<!-- wp:heading {"textColor":"slate","lock":{"move":true,"remove":true}} -->
+<h2 class="wp-block-heading has-slate-color has-text-color">We play competitively</h2>
 <!-- /wp:heading -->
 
 <!-- wp:list {"className":"fvg-wins","lock":{"move":true,"remove":true}} -->
 <ul class="wp-block-list fvg-wins"><!-- wp:list-item {"className":"award-vancouver-championship"} -->
-<li class="award-vancouver-championship"><strong>Vancouver Champions</strong> <em>4 titles</em><br>Women’s Junior 2026<br>Men’s Senior 2025<br>Men’s Intermediate and Junior 2024</li>
+<li class="award-vancouver-championship"><strong>Vancouver Champions</strong><br>Women’s Junior 2026<br>Men’s Senior 2025<br>Men’s Intermediate and Junior 2024</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item {"className":"award-canadian-championship"} -->

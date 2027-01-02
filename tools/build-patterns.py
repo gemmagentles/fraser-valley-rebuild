@@ -284,12 +284,12 @@ def story(eyebrow, title, text, image, alt, image_first, btn=None):
     return cols([icol, tcol] if image_first else [tcol, icol], cls="fvg-story")
 
 
-# The club's wins, one entry per competition. Bold is the competition, italic is the blue badge.
+# The club's wins, one entry per competition. Bold is the competition.
 def wins_row():
-    wins = ul([("<strong>Vancouver Champions</strong> <em>4 titles</em><br>Women’s Junior 2026<br>Men’s Senior 2025<br>Men’s Intermediate and Junior 2024", "award-vancouver-championship"),
+    wins = ul([("<strong>Vancouver Champions</strong><br>Women’s Junior 2026<br>Men’s Senior 2025<br>Men’s Intermediate and Junior 2024", "award-vancouver-championship"),
                ("<strong>Canadian Champions</strong><br>Women’s Junior 2024", "award-canadian-championship"),
                ("<strong>West Coast Sevens Champions</strong><br>Women’s Junior 2024", "award-west-coast-sevens")], cls="fvg-wins")
-    return cols([col(j(p("Our latest wins", cls="fvg-eyebrow"), h(2, "Six titles in three years", extra={"textColor": "blue"}), wins), valign="center"),
+    return cols([col(j(p("Our latest wins", cls="fvg-eyebrow"), h(2, "We play competitively", extra={"textColor": "slate"}), wins), valign="center"),
                  col(img("team-trophies-flipped.webp", "Two Fraser Valley Gaels players holding championship trophies"), valign="center", cls="fvg-story__media")],
                 cls="fvg-story fvg-story--wins")
 
@@ -544,7 +544,7 @@ SECTIONS = [
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
     ("Mission, vision and values", "Three sand cards with an icon each. Any icon uploaded is trimmed and sized to match the others."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
-    ("Latest wins (50/50)", "One entry per competition: round logo, competition name, a blue badge for the number of titles, and the winning teams under it, beside the trophy photo."),
+    ("Latest wins (50/50)", "One entry per competition: round logo, competition name and the winning teams under it, beside the trophy photo."),
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a “This could be you” box that fills with club blue on hover and links to becoming a sponsor."),
     ("History collage", "Black and white photos of club members with club blue accents, running off both edges of the screen, behind big sand lettering."),
     ("Team timeline", "Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Each photo is a white polaroid with the team’s name handwritten (Caveat) on the bottom strip. That font is only for the polaroids. Photos arrive in colour and fade to black and white as you scroll past, like time passing."),
