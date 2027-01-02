@@ -65,7 +65,7 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 .fvg-header.is-returning { position: fixed; z-index: 19; inset: var(--wp-admin--admin-bar--height, 0px) 0 auto; padding: 0 !important; transform: translateY(-150%); visibility: hidden; }
 .fvg-header.is-returning.is-shown { transform: none; visibility: visible; }
 .fvg-header.is-returning::before { content: none; }
-.fvg-header.is-returning > .fvg-header__bar { max-width: none; margin: 0 !important; border-radius: 0; box-shadow: 0 1px 0 rgb(255 255 255 / 0.35); }
+.fvg-header.is-returning > .fvg-header__bar { max-width: none; margin: 0 !important; border-radius: 0; box-shadow: 0 1px 0 rgb(255 255 255 / 0.35), 0 3px 5px rgb(4 7 7 / 0.4); }
 @media (min-width: 900px) {
 	.fvg-header.is-returning .fvg-side { display: none; }
 	.fvg-header.is-returning > .fvg-header__bar { padding-inline: max(2.5rem, calc((100vw - 1100px) / 2)) !important; }

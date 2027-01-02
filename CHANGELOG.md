@@ -33,7 +33,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - On desktop, the 50/50 photos settle sooner, beside their words, instead of trailing behind them. The slide, side and glide are the same.
 - Things that sit together arrive in order, a moment apart: Mission, Vision and Values, sponsors, questions and each row of committee cards.
 - Words arrive once and stay. Headings and text rise gently into place as they come on screen, instead of fading in step with the scroll, which could leave them half-faded. The opening heading, blue divider and intro on each page arrive too.
-- The menu comes back when you scroll up, as a slim bar at the top of the screen, and goes away when you scroll down. It works on phones too.
+- The menu comes back when you scroll up, as a slim bar with a small shadow at the top of the screen, and goes away when you scroll down. It works on phones too.
 - The page you’re on keeps a line under its name in the menu, and screen readers announce it.
 - Moving between pages is softer. The header and side tab hold still while the page underneath fades across. Older browsers change page as before.
 - Every underlined link on the site loses its underline on hover. It fades away and fades back, instead of blinking off. The underline is always there the rest of the time, so links are still easy to spot.
