@@ -9,7 +9,7 @@
 	'use strict';
 
 	// Keep this list the same as the one in theme.css.
-	var ITEMS = '.is-style-reveal, .fvg-reveal > :not(.fvg-story, .fvg-pillars, .fvg-logos, .fvg-faqs), .fvg-reveal > :is(.fvg-pillars, .fvg-logos, .fvg-faqs) > *, .fvg-story > .wp-block-column:not(.fvg-story__media), .fvg-history-top > :is(h1, .fvg-divider, p), .fvg-honours__strip li';
+	var ITEMS = '.is-style-reveal, .fvg-reveal > :not(.fvg-story, .fvg-pillars, .fvg-logos, .fvg-faqs), .fvg-reveal > :is(.fvg-pillars, .fvg-logos, .fvg-faqs) > *, .fvg-story > .wp-block-column:not(.fvg-story__media), .fvg-history-top > :is(h1, .fvg-divider, p)';
 	// These sit side by side, so each row arrives when you reach it. Anything else with the same parent arrives together.
 	var ROWS = '.fvg-pillars, .fvg-logos, .fvg-cards';
 	var root = document.documentElement;

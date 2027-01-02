@@ -7,7 +7,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - A new block theme for Fraser Valley Gaels, built from native WordPress blocks instead of ACF blocks.
-- Ready-made sections volunteers can drop into any page: intro, accolades, honours strip, banner photo, mission and values, story rows, sponsors, history timeline, committee photo cards, contact and frequently asked questions.
+- Ready-made sections volunteers can drop into any page: intro, accolades, banner photo, mission and values, story rows with the latest wins, sponsors, history timeline, committee photo cards, contact and frequently asked questions.
 - Whole-page starting points for Home, History, Committee and Contact Us.
 - Locked layouts: each section lets people change words and photos but not break the design.
 - A must-use plugin with page descriptions, social share cards and club schema for search engines, plus clean-up of unused WordPress extras.
@@ -31,7 +31,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Links to another part of the same page, like “FAQs below” on the contact page, glide there instead of jumping.
 - The line down the middle of the history timeline starts pale and fills with club blue as you scroll from 2014 to 2024.
 - On desktop, the 50/50 photos settle sooner, beside their words, instead of trailing behind them. The slide, side and glide are the same.
-- Things that sit together arrive in order, a moment apart: Mission, Vision and Values, the competition titles, sponsors, questions and each row of committee cards.
+- Things that sit together arrive in order, a moment apart: Mission, Vision and Values, sponsors, questions and each row of committee cards.
 - Words arrive once and stay. Headings and text rise gently into place as they come on screen, instead of fading in step with the scroll, which could leave them half-faded. The opening heading, blue divider and intro on each page arrive too.
 - The menu comes back when you scroll up, as a slim bar at the top of the screen, and goes away when you scroll down. It works on phones too.
 - The page you’re on keeps a line under its name in the menu, and screen readers announce it.
@@ -46,13 +46,10 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Fonts are served from the site itself, and only two weights load. The history page adds one small handwriting font (Caveat) for its polaroids.
 - Images are WebP and sized for the space they fill; new uploads are saved as WebP.
 - Page titles read "History | Fraser Valley Gaels" with no repeated words.
-- The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in the blue honours strip.
-- The honours strip adds the 2026 Women’s Junior Vancouver Championship, and every title now leads with the year, team and level in big bold type, with the competition name smaller underneath.
-- Every title in the honours strip shows its competition’s own logo instead of a generic shield: Vancouver GAA for the Vancouver Championships, Canada GAA for the Canadian Championship, and the West Coast Sevens logo.
-- On phones the honours strip’s titles stay on one line that you slide with your finger, so the strip stays short however many titles the club adds. Keyboard users can reach it with Tab and scroll it with the arrow keys.
-- The honours strip lies over the top of the trophy photo. Strong club blue behind the titles fades softly into the photo, so the white text still passes WCAG AA contrast and more of the trophies show.
-- Each title in the honours strip has a bigger round logo on top with centred text under it: six in one row on desktop, and two rows of three on tablets, where the photo is a little taller. The heading, “Our latest competition wins”, is read out by screen readers but not shown.
-- The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop: the first and last come in from the left, the middle one from the right.
+- The home page no longer repeats the 2024 and 2025 titles under the intro. They now appear once, in a new 50/50 row above “About the club”, beside the trophy photo and under the headline “Six titles in three years”. The full-width trophy photo has gone from the top of the page.
+- The wins are grouped by competition, so six lines become three. Each entry has the competition’s own round logo, its name, a badge when there’s more than one title, and the winning teams and years. The 2026 Women’s Junior Vancouver Championship is included.
+- The trophy photo is mirrored, so the players lean towards the wins. The logos on the front jersey still read the right way round.
+- The 50/50 image-and-text sections get back the blue panel from the original site behind each photo, bleeding off the outer edge of the page. On phones the panels are bigger and alternate sides to match desktop, starting from the right.
 - On phones and small tablets, where the footer is one column, everything in it is centred.
 - On phones the blue header bar fills the top of the screen from edge to edge, with a bigger Shop link on the left, and the social icons and menu button on the right. The crest sits below it, above the page heading. Small tablets have the same bar with the links showing: Shop comes after Contact Us, followed by the social icons.
 - Menu links, in the header and the footer, have a line that slides in underneath from the left on hover or keyboard focus, and slides out to the right.
@@ -69,7 +66,7 @@ The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - The history page opens with a black and white photo collage in club blue, with "History" across it in big letters. The photos run off both edges of the screen, however wide it is. It also shows the years the men’s and women’s teams were founded. Phones get their own taller version. The collage comes together as you scroll: photos slide in, the players rise up, the football rolls in and "History" appears last. Scrolling back up takes it apart again. Anyone who prefers less motion sees the finished collage straight away.
 - History photos are re-made from the original uploads at up to 1200px wide, instead of 640px thumbnails.
 - The committee page has photo cards again, like the original Cards with Captions component: photo on top, name and role on a blue panel underneath, four across on desktop, three on tablets and two on phones. There's one card per person, so shared roles are separate cards, and someone with two roles has both on one card. Anyone without a photo yet shows the original blank avatar.
-- Every section is locked more tightly: volunteers can change words, links and photos, but can't delete or move a section, or add, move or delete the parts inside it, even through WordPress's "Edit pattern" button. They can still add a paragraph to running text, and add or remove titles in the honours strip's list. Admins can unlock a section to change its layout.
+- Every section is locked more tightly: volunteers can change words, links and photos, but can't delete or move a section, or add, move or delete the parts inside it, even through WordPress's "Edit pattern" button. They can still add a paragraph to running text, and add or remove entries in the list of wins. Admins can unlock a section to change its layout.
 - The last four history photos (both 2023 championship teams and the two 2024 winning teams) are now part of the theme, like the other ten. They used to load from the old site, so they would have disappeared when it was deleted.
 - The site no longer allows images from the old site's address.
 - The launch plan in the README is now a brand new WordPress install, so nothing from the hacked site's database, plugins, theme files or admin accounts comes across.

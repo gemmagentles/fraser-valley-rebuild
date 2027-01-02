@@ -138,42 +138,9 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 .fvg-eyebrow::after { content: ""; width: 70px; height: 1px; background: #979797; }
 .fvg-accolades ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 
-/* The honours strip's heading is only for screen readers, so the list of titles still makes sense when it's read out. */
-.fvg-honours .fvg-honours__bar { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* Honours strip: each title has a round logo (or a shield) with centred text under it. Six across on desktop, three on tablets. */
-.fvg-honours ul { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem; max-width: 680px !important; }
-@media (min-width: 1280px) { .fvg-honours ul { grid-template-columns: repeat(6, auto); max-width: 1240px !important; } }
-.fvg-honours li { display: grid; justify-items: center; align-content: start; text-align: center; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.3; font-size: 0.875rem; }
-.fvg-honours li::before { content: ""; width: 56px; height: 56px; margin-bottom: 0.75rem; background: currentColor;
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 50'%3E%3Cpath fill-rule='evenodd' d='M22 2 40 8v16c0 12-8 20-18 24C12 44 4 36 4 24V8Zm0 8 3 8h8l-6 5 2 8-7-5-7 5 2-8-6-5h8Z'/%3E%3C/svg%3E") center / contain no-repeat; }
-/* A title can show the competition's own logo instead of the shield, on a plain white circle. */
-.fvg-honours li.has-award-logo::before { -webkit-mask: none; mask: none; border-radius: 50%; background: var(--award, none) center / cover no-repeat #fff; }
-.fvg-honours li.award-west-coast-sevens::before { --award: url("../images/award-west-coast-sevens.webp"); }
-.fvg-honours li.award-canadian-championship::before { --award: url("../images/award-canadian-championship.webp"); }
-.fvg-honours li.award-vancouver-championship::before { --award: url("../images/award-vancouver-championship.webp"); }
-/* The year and team lead: bigger and bolder than the competition name under them, and always on one line. */
-.fvg-honours li span, .fvg-honours li em { display: block; font-style: normal; font-weight: 700; font-size: 1rem; letter-spacing: 0.03em; white-space: nowrap; }
-/* On phones the titles stay on one line that slides under your finger, however many there are. The next one shows at the edge, fading out. */
-@media (max-width: 700px) {
-	.fvg-honours ul { display: flex; justify-content: flex-start; gap: 2rem; width: 100vw; max-width: none !important; margin-inline: calc(50% - 50vw) !important; padding: 0.25rem 3.5rem 0.25rem 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 3.5rem), transparent); mask: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 3.5rem), transparent); }
-	.fvg-honours ul::-webkit-scrollbar { display: none; }
-	.fvg-honours ul:focus-visible { outline-color: currentColor; outline-offset: -3px; }
-	.fvg-honours li { flex: none; white-space: nowrap; }
-}
-
-/* When a banner photo follows, the titles lie over the top of it. Club blue stays strong behind the text, so white keeps at least
-   4.5:1 contrast even on pale sky, then fades into the photo. --fade is how deep the fade is. */
-.fvg-honours__strip { margin-block: 0 !important; padding-inline: var(--wp--style--root--padding-right) !important; }
-.fvg-honours:has(+ .fvg-banner) { position: relative; z-index: 1; }
-.fvg-honours:has(+ .fvg-banner) .fvg-honours__strip { --fade: clamp(3rem, 8vw, 7rem); position: absolute; top: 100%; left: 0; right: 0; margin-inline: 0 !important; padding-block: clamp(1.75rem, 3.2vw, 3rem) var(--fade) !important; background: linear-gradient(rgb(9 77 139 / 0.95), rgb(9 77 139 / 0.84) 4rem, rgb(9 77 139 / 0.8) calc(100% - var(--fade)), rgb(9 77 139 / 0)); }
-
-/* Banner image touches the honours strip. */
+/* Full-width banner photo. */
 .fvg-banner { margin-block: 0 !important; overflow: hidden; }
 .fvg-banner img { width: 100%; height: clamp(320px, 52vw, 740px); object-fit: cover; display: block; }
-/* Tablets show two rows of titles, so the photo is taller there and the trophies still show. */
-@media (min-width: 701px) and (max-width: 1279px) { .fvg-honours + .fvg-banner img { height: clamp(540px, 58vw, 740px); } }
 
 /* Mission / Vision / Values cards. */
 .fvg-pillars > .wp-block-column { display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -197,6 +164,17 @@ a:where(:not(.wp-element-button)):hover { text-decoration-color: transparent; }
 /* The photo takes 60% of the row and the words 40%, so the photo is 20% bigger than in an even split. */
 @media (min-width: 900px) { .wp-block-columns.fvg-story > .wp-block-column.wp-block-column { flex-grow: 2; } .wp-block-columns.fvg-story > .wp-block-column.fvg-story__media { flex-grow: 3; } }
 .fvg-story + .fvg-story { margin-top: clamp(2.5rem, 6vw, 5rem); }
+/* Latest wins: one entry per competition, with its logo in a round frame. Bold is the competition name and italic is the blue badge. */
+.fvg-story--wins h2 { font-size: clamp(2rem, 3.4vw, 2.875rem); line-height: 1.1; text-wrap: balance; }
+.fvg-story.fvg-story--wins .fvg-story__media .wp-block-image img { object-position: 66% 50%; }
+.fvg-wins { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.fvg-wins li { position: relative; align-content: center; min-height: 72px; margin: 0; padding-left: calc(72px + 1.25rem); font-size: 1.0625rem; line-height: 1.5; letter-spacing: 0.02em; color: var(--wp--preset--color--slate); }
+.fvg-wins li::before { content: ""; position: absolute; top: 0; left: 0; box-sizing: border-box; width: 72px; height: 72px; border: 1px solid #d5dde6; border-radius: 50%; background: var(--award, none) center / cover no-repeat #fff; }
+.fvg-wins li.award-west-coast-sevens::before { --award: url("../images/award-west-coast-sevens.webp"); }
+.fvg-wins li.award-canadian-championship::before { --award: url("../images/award-canadian-championship.webp"); }
+.fvg-wins li.award-vancouver-championship::before { --award: url("../images/award-vancouver-championship.webp"); }
+.fvg-wins strong { display: inline-block; margin: 0 0.5rem 0.25rem 0; font-size: 1.375rem; line-height: 1.25; }
+.fvg-wins em { display: inline-block; margin-bottom: 0.25rem; padding: 0.35rem 0.65rem; border-radius: 99px; background: var(--wp--preset--color--blue); color: #fff; font-size: 0.9375rem; font-style: normal; font-weight: 700; line-height: 1; white-space: nowrap; vertical-align: 0.125rem; }
 @media (max-width: 781px) { .fvg-story .fvg-story__media { order: -1; } }
 /* Blue panel behind 50/50 images, carried over from the original half-and-half panel. It bleeds off the outer edge, away from the text. */
 .wp-block-group:has(> .fvg-story) { overflow-x: clip; }
@@ -527,7 +505,7 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 /* Rule: photos follow your scroll, words arrive once and stay. Words and groups rise gently into place as they come on screen, and the blue divider draws itself from the middle.
    arrive.js adds .fvg-arrivals to the page and .has-arrived to each item. Without it everything is simply in place. Keep this list the same as the one in arrive.js. */
 @media screen and (prefers-reduced-motion: no-preference) {
-	.fvg-arrivals :is(.is-style-reveal, .fvg-reveal > :not(.fvg-story, .fvg-pillars, .fvg-logos, .fvg-faqs), .fvg-reveal > :is(.fvg-pillars, .fvg-logos, .fvg-faqs) > *, .fvg-story > .wp-block-column:not(.fvg-story__media), .fvg-history-top > :is(h1, .fvg-divider, p), .fvg-honours__strip li):not(.has-arrived) { opacity: 0; }
+	.fvg-arrivals :is(.is-style-reveal, .fvg-reveal > :not(.fvg-story, .fvg-pillars, .fvg-logos, .fvg-faqs), .fvg-reveal > :is(.fvg-pillars, .fvg-logos, .fvg-faqs) > *, .fvg-story > .wp-block-column:not(.fvg-story__media), .fvg-history-top > :is(h1, .fvg-divider, p)):not(.has-arrived) { opacity: 0; }
 	.fvg-arrivals .has-arrived { animation: fvg-rise var(--fvg-slow) cubic-bezier(.22, .8, .3, 1) calc(var(--fvg-turn, 0) * 70ms) backwards; }
 	.fvg-arrivals .fvg-divider.has-arrived { animation-name: fvg-draw; }
 }

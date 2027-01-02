@@ -41,7 +41,7 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:list {"className":"fvg-swatches","lock":{"move":true,"remove":true}} -->
 <ul class="wp-block-list fvg-swatches"><!-- wp:list-item {"className":"fvg-swatch is-blue"} -->
-<li class="fvg-swatch is-blue"><strong>Club blue</strong><code>#094D8B</code> <span>Headings, links, buttons, header bar, honours strip. 8.6:1 on white, 7.9:1 on sand.</span></li>
+<li class="fvg-swatch is-blue"><strong>Club blue</strong><code>#094D8B</code> <span>Headings, links, buttons, header bar, photo panels. 8.6:1 on white, 7.9:1 on sand.</span></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item {"className":"fvg-swatch is-blue-dark"} -->
@@ -279,10 +279,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><strong>Honours strip</strong>A row of titles, each with its competition’s round logo above the year, team and level. Over a photo, the club blue behind them fades into it.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><strong>Full-width banner photo</strong>Edge-to-edge photo that settles in with a slight zoom.</li>
 <!-- /wp:list-item -->
 
@@ -292,6 +288,10 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:list-item -->
 <li><strong>Photo and text rows (50/50)</strong>4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Latest wins (50/50)</strong>One entry per competition: round logo, competition name, a blue badge for the number of titles, and the winning teams under it, beside the trophy photo.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

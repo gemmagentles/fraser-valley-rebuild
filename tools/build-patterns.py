@@ -257,17 +257,6 @@ pattern("accolades", "Season accolades", "Headings and lists of the season’s t
                 p("<strong>Women’s</strong>: Spring League Junior Winners, West Coast Sevens Junior Winners, Canadian Championship Junior Winners", "center")),
               bg="sand", pad=("20", "50"), cls="fvg-accolades"))
 
-pattern("honours-strip", "Honours strip", "Recent titles in a row, each with a round logo, lying over the top of the banner photo.",
-        group(j(group(h(2, "Our latest competition wins", "center"), bg="blue", text="white", pad=("30", "30"), cls="fvg-honours__bar", lock=False, tag="div"),
-                group(ul([("<em>2026 · Women’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
-                  ("<em>2025 · Men’s Senior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
-                  ("<em>2024 · Men’s Intermediate</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
-                  ("<em>2024 · Men’s Junior</em>Vancouver Championship", "has-award-logo award-vancouver-championship"),
-                  ("<em>2024 · Women’s Junior</em>Canadian Championship", "has-award-logo award-canadian-championship"),
-                  ("<em>2024 · Women’s Junior</em>West Coast Sevens", "has-award-logo award-west-coast-sevens")]), pad=("40", "40"), cls="fvg-honours__strip", lock=False, tag="div", layout={"type": "constrained", "contentSize": "1160px"})),
-              bg="blue", text="white", pad=("0", "0"), cls="fvg-honours", label="Club honours",
-              layout={"type": "constrained", "contentSize": "1160px"}))
-
 pattern("banner", "Full-width banner photo", "A full-width photo with a gentle settle-in motion.",
         group(img("team-trophies.webp", "Two Fraser Valley Gaels players holding championship trophies"),
               pad=None, cls="fvg-banner", layout={"type": "default"}, tag="div"))
@@ -292,6 +281,16 @@ def story(eyebrow, title, text, image, alt, image_first, btn=None):
     return cols([icol, tcol] if image_first else [tcol, icol], cls="fvg-story")
 
 
+# The club's wins, one entry per competition. Bold is the competition, italic is the blue badge.
+def wins_row():
+    wins = ul([("<strong>Vancouver Champions</strong> <em>4 titles</em><br>Women’s Junior 2026<br>Men’s Senior 2025<br>Men’s Intermediate and Junior 2024", "award-vancouver-championship"),
+               ("<strong>Canadian Champions</strong><br>Women’s Junior 2024", "award-canadian-championship"),
+               ("<strong>West Coast Sevens Champions</strong><br>Women’s Junior 2024", "award-west-coast-sevens")], cls="fvg-wins")
+    return cols([col(j(p("Our latest wins", cls="fvg-eyebrow"), h(2, "Six titles in three years", extra={"textColor": "blue"}), wins), valign="center"),
+                 col(img("team-trophies-flipped.webp", "Two Fraser Valley Gaels players holding championship trophies"), valign="center", cls="fvg-story__media")],
+                cls="fvg-story fvg-story--wins")
+
+
 S_ABOUT = ("Fraser Valley", "About the club",
            "Both women’s and men’s teams typically train March to August. Vancouver GAA arrange a spring and a summer league, "
            "where there are multiple matches against the other Vancouver clubs. Training is typically based in Kitsilano, and matches usually in Burnaby Lakes.",
@@ -306,8 +305,8 @@ S_RECRUIT = ("Women’s and men’s", "Recruiting new players",
              "Please reach out to us to see if we are currently accepting new members.",
              "jerseys.webp", "Fraser Valley Gaels jerseys laid out on the grass beside a football")
 
-pattern("stories", "Club story rows", "Three alternating rows of photo and text, the last with a button.",
-        group(j(story(*S_ABOUT, True), story(*S_SOCIAL, False), story(*S_RECRUIT, True, ("Join the team", "/contact-us/"))),
+pattern("stories", "Club story rows", "Four alternating rows of photo and text. The first lists the club’s latest wins, and the last has a button.",
+        group(j(wins_row(), story(*S_ABOUT, True), story(*S_SOCIAL, False), story(*S_RECRUIT, True, ("Join the team", "/contact-us/"))),
               pad=("50", "60"), cls="fvg-reveal", layout={"type": "constrained"},
               ).replace('"style":{"spacing"', '"style":{"spacing"'))
 
@@ -507,7 +506,7 @@ pattern("faqs", "Frequently asked questions", "Questions that open to show the a
 # ---------- Design system page ----------
 # Mirrors the "Fraser Valley Gaels design system" and the values in theme.json, so anyone can check the rules on the site itself.
 SWATCHES = [
-    ("blue", "Club blue", "#094D8B", "Headings, links, buttons, header bar, honours strip. 8.6:1 on white, 7.9:1 on sand."),
+    ("blue", "Club blue", "#094D8B", "Headings, links, buttons, header bar, photo panels. 8.6:1 on white, 7.9:1 on sand."),
     ("blue-dark", "Deep blue", "#06345E", "Button hover. White text on it is 12.6:1. Never use as text on club blue (1.5:1)."),
     ("sand", "Sand", "#F6F5F2", "The quiet second background: intros, header band and sponsor sections."),
     ("white", "White", "#FFFFFF", "Main background, and text on blue and night."),
@@ -538,10 +537,10 @@ def type_row(label, size, sample):
 SPACE = [("XS", "0.5rem"), ("S", "1rem"), ("M", "1.5–2rem"), ("L", "2–3.75rem"), ("XL", "3–6.25rem"), ("XXL", "4–7.5rem")]
 SECTIONS = [
     ("Page intro with headline", "Big heading, short blue divider and centred text on sand."),
-    ("Honours strip", "A row of titles, each with its competition’s round logo above the year, team and level. Over a photo, the club blue behind them fades into it."),
     ("Full-width banner photo", "Edge-to-edge photo that settles in with a slight zoom."),
     ("Mission, vision and values", "Three sand cards with an icon each. Any icon uploaded is trimmed and sized to match the others."),
     ("Photo and text rows (50/50)", "4:3 photo on a blue panel that bleeds off the page edge, beside an eyebrow, heading and text."),
+    ("Latest wins (50/50)", "One entry per competition: round logo, competition name, a blue badge for the number of titles, and the winning teams under it, beside the trophy photo."),
     ("Our sponsors", "Grey logos on white tiles that turn to colour on hover, and a “This could be you” box that fills with club blue on hover and links to becoming a sponsor."),
     ("History collage", "Black and white photos of club members with club blue accents, running off both edges of the screen, behind big sand lettering."),
     ("Team timeline", "Every team photo on a centre line, oldest first. Big blue years in the middle, with that year’s photos left and right below. Each photo is a white polaroid with the team’s name handwritten (Caveat) on the bottom strip. That font is only for the polaroids. Photos arrive in colour and fade to black and white as you scroll past, like time passing."),
@@ -609,8 +608,8 @@ def ref(slug):
 
 
 PAGE_HDR = " * Block Types: core/post-content\n * Post Types: page\n * Template Types: front-page, page\n"
-pattern("page-home", "Home page", "The full home page: intro, honours strip, banner, mission, stories and sponsors.",
-        j(*[ref(s) for s in ["intro", "honours-strip", "banner", "pillars", "stories", "sponsors"]]), ("fvg-pages",), PAGE_HDR)
+pattern("page-home", "Home page", "The full home page: intro, mission, latest wins, stories and sponsors.",
+        j(*[ref(s) for s in ["intro", "pillars", "stories", "sponsors"]]), ("fvg-pages",), PAGE_HDR)
 pattern("page-history", "History page", "Photo collage, the timeline of teams and an invitation to share memories.",
         j(ref("history-intro"), ref("history-timeline"), ref("history-share")), ("fvg-pages",), PAGE_HDR)
 pattern("page-committee", "Committee page", "Committee intro and a photo card for each member.",

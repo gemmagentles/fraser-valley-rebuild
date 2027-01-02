@@ -3,7 +3,7 @@
  * Title: Home page
  * Slug: fvg/page-home
  * Categories: fvg-pages
- * Description: The full home page: intro, honours strip, banner, mission, stories and sponsors.
+ * Description: The full home page: intro, mission, latest wins, stories and sponsors.
  * Block Types: core/post-content
  * Post Types: page
  * Template Types: front-page, page
@@ -13,10 +13,6 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:pattern {"slug":"fvg/intro"} /-->
-
-<!-- wp:pattern {"slug":"fvg/honours-strip"} /-->
-
-<!-- wp:pattern {"slug":"fvg/banner"} /-->
 
 <!-- wp:pattern {"slug":"fvg/pillars"} /-->
 
