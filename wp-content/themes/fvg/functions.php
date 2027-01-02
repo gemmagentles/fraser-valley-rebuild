@@ -48,6 +48,8 @@ add_action(
 		}
 		wp_enqueue_script( 'fvg-menu' ); // The phone menu and the header are on every page.
 		wp_enqueue_script( 'fvg-header' );
+		// In the head and not deferred, so words don't flash up before they arrive.
+		wp_enqueue_script( 'fvg-arrive', get_theme_file_uri( 'assets/js/arrive.js' ), array(), FVG_VERSION, false );
 		// In the head and not deferred, so the collage starts spread out from the first frame. history-collage.php loads it where the collage is.
 		wp_register_script( 'fvg-history-collage', get_theme_file_uri( 'assets/js/history-collage.js' ), array(), FVG_VERSION, false );
 	}

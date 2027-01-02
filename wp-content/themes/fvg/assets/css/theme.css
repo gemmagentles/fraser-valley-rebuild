@@ -508,14 +508,21 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	::view-transition-old(root) { animation: fvg-fade .15s ease-in reverse both; }
 	::view-transition-new(root) { animation: fvg-fade .3s .1s ease-out both; }
 }
-@keyframes fvg-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes fvg-rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes fvg-draw { from { transform: scaleX(0); } }
 @keyframes fvg-slide-up { from { transform: translateY(80px); } to { transform: none; } }
 @keyframes fvg-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fvg-settle { from { transform: scale(1.06); } to { transform: none; } }
 @keyframes fvg-memory { from { filter: none; } to { filter: grayscale(1) contrast(1.05); } }
 .fvg-banner img { animation: fvg-settle 1.4s ease-out both; }
+/* Rule: photos follow your scroll, words arrive once and stay. Words and groups rise gently into place as they come on screen, and the blue divider draws itself from the middle.
+   arrive.js adds .fvg-arrivals to the page and .has-arrived to each item. Without it everything is simply in place. Keep this list the same as the one in arrive.js. */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.fvg-arrivals :is(.is-style-reveal, .fvg-reveal > :not(.fvg-story, .fvg-pillars, .fvg-logos, .fvg-faqs), .fvg-reveal > :is(.fvg-pillars, .fvg-logos, .fvg-faqs) > *, .fvg-story > .wp-block-column:not(.fvg-story__media), .fvg-history-top > :is(h1, .fvg-divider, p), .fvg-honours__strip li):not(.has-arrived) { opacity: 0; }
+	.fvg-arrivals .has-arrived { animation: fvg-rise .6s cubic-bezier(.22, .8, .3, 1) backwards; }
+	.fvg-arrivals .fvg-divider.has-arrived { animation-name: fvg-draw; }
+}
 @supports (animation-timeline: view()) {
-	.is-style-reveal, .fvg-reveal > * { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. The fade starts soon after a photo is in place and runs slowly, over 40% of its trip up the screen. */
 	.fvg-team .wp-block-image img { animation: fvg-fade linear both, fvg-memory linear both; animation-timeline: --fvg-team, view(); animation-range: entry 0% entry 80%, cover 30% cover 70%; }
 	/* Before that, each photo and its label fade in and slide up into place together. The sand behind the photo keeps the centre line from showing through while it fades. */
@@ -523,9 +530,6 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-team .wp-block-image { background: var(--wp--preset--color--sand); }
 	.fvg-team__label { animation: fvg-fade linear both; animation-timeline: --fvg-team; animation-range: entry 0% entry 80%; }
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-	/* 50/50 rows: the words rise as usual. The photo has its own slide, below. */
-	.fvg-reveal > .fvg-story { animation: none; }
-	.fvg-story > .wp-block-column:not(.fvg-story__media) { animation: fvg-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 }
 /* 50/50 rows: the photo slides in over its blue panel as you scroll, from the side the panel comes from. stories.js sets --fvg-out: 1 is off to the side, 0 is in place. */
 @media screen and (prefers-reduced-motion: no-preference) {
