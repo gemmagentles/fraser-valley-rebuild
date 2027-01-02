@@ -274,6 +274,7 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
    A team with nobody beside it (the only one that year, or an odd one at the end) sits in the middle, so no side is left empty.
    Rule: every photo is the same size, whatever shape is uploaded. 5:4, so each polaroid is close to square. The saved photos are already cropped to it around the team; anything else is cropped here. */
 .fvg-timeline { --fvg-gap: clamp(2.5rem, 5vw, 5rem); --fvg-line: 2px; overflow-x: clip; }
+@media (min-width: 782px) { .fvg-timeline { padding-inline: 1.25rem; } }
 @media (min-width: 900px) { .fvg-timeline { padding-inline: 3.75rem; } } /* Clear of the Shop tab. */
 .fvg-timeline__years { position: relative; max-width: 1360px; margin-inline: auto !important; }
 .fvg-timeline__years::before { content: ""; position: absolute; inset-block: 0; left: calc(50% - var(--fvg-line) / 2); width: var(--fvg-line); background: var(--wp--preset--color--blue); }
@@ -514,7 +515,7 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-arrivals .fvg-divider.has-arrived { animation-name: fvg-draw; }
 }
 @supports (animation-timeline: view()) {
-	/* Team photos arrive in colour and fade to black and white as you scroll past them, like time passing. The fade starts soon after a photo is in place and runs slowly, over 40% of its trip up the screen. */
+	/* Team photos arrive in colour and fade to black and white with your scroll, like time passing. On very short screens that happens as they pass. Everywhere else they hold still first (further down). */
 	.fvg-team .wp-block-image img { animation: fvg-fade linear both, fvg-memory linear both; animation-timeline: --fvg-team, view(); animation-range: entry 0% entry 80%, cover 30% cover 70%; }
 	/* Before that, each polaroid slides up into place while its photo develops out of the dark and its writing fades in. */
 	.fvg-team { view-timeline: --fvg-team; animation: fvg-slide-up linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
@@ -524,6 +525,47 @@ section:has(> .fvg-logos) > p { max-width: 794px !important; }
 	.fvg-timeline__years::before { background: #b9c7d6; }
 	.fvg-timeline__years::after { content: ""; position: absolute; inset-block: 0; left: calc(50% - 2px); width: 4px; background: var(--wp--preset--color--blue); transform-origin: top; animation: fvg-fill linear both; animation-timeline: view(); animation-range: cover 40vh cover calc(100% - 60vh); }
 	.fvg-timeline__years > .fvg-year { z-index: 1; }
+
+	/* Each year holds still in the middle of the screen. The next bit of scrolling doesn't move the page, it fades the photos to grey, and only then does the year move on.
+	   A second row in the same year slides in and lands on top of the first, like a pile of photos. It's all position: sticky, so the scrollbar, keys and touch work as normal.
+	   Left alone: the editor, and screens too short to fit a year and its photos.
+	   --hold is how far you scroll while it stays still, and --look is the part of that before the fade starts. --at is how far the year has scrolled when a row lands. */
+	@media (min-height: 540px) {
+		.wp-site-blocks:not(.is-root-container) .fvg-timeline__years { container-type: inline-size; }
+		.wp-site-blocks:not(.is-root-container) .fvg-year {
+			--frame: clamp(0.75rem, 1.4vw, 1.125rem); --look: 12svh; --hold: 55svh; --strip: 7.75rem; --room: calc(100cqw - 2rem); --between: 0px;
+			--big: min(clamp(5.5rem, 13vw, 11rem), 18svh); --head: calc(var(--big) * 0.8 + 2.5rem);
+			--card: min(var(--room), (100svh - var(--head) - var(--strip) - var(--frame) - 4.75rem) * 1.25 + var(--frame) * 2);
+			--tall: calc((var(--card) - var(--frame) * 2) * 0.8 + var(--frame) + var(--strip));
+			--top: max(3.75rem, (100svh - var(--head) - var(--tall)) / 2);
+			view-timeline: --fvg-year; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--between); width: calc(var(--card) + 1px); margin-inline: auto !important; padding-bottom: 3.5rem;
+		}
+		.wp-site-blocks:not(.is-root-container) .fvg-year::after { content: ""; flex: 0 0 100%; height: calc(var(--hold) + 6svh); }
+		/* The bottom margin makes the year let go at the same moment as its photos. The first row takes the same amount back. */
+		.wp-site-blocks:not(.is-root-container) .fvg-year > h2 { flex: 0 0 100%; box-sizing: border-box; position: sticky; top: var(--top); margin: 0 0 var(--tall) !important; padding: 1rem 0 1.5rem; font-size: var(--big) !important; text-align: center; }
+		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team {
+			--at: calc(100svh - var(--top) + var(--row, 0) * (var(--tall) + var(--hold)));
+			display: flex; flex-direction: column; flex: 0 0 var(--card); width: var(--card); position: sticky; top: calc(var(--top) + var(--head)); margin: var(--hold) 0 0 !important;
+			animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at);
+		}
+		.wp-site-blocks:not(.is-root-container) .fvg-team .fvg-team__label { flex: 1; min-height: var(--strip); padding-block: 0.5rem 0.75rem; animation-timeline: --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at); }
+		.wp-site-blocks:not(.is-root-container) .fvg-team .wp-block-image img { animation-timeline: --fvg-year, --fvg-year; animation-range: cover calc(var(--at) - 60svh) cover var(--at), cover calc(var(--at) + var(--look)) cover calc(var(--at) + var(--hold)); }
+		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:nth-child(2) { margin-top: calc(var(--tall) * -1) !important; }
+		/* Tabbing to a photo that's under another one brings it to the front. */
+		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:has(:focus-visible) { z-index: 2; }
+	}
+	@media (min-height: 540px) and (max-width: 781px) {
+		.fvg-year > .fvg-team:nth-child(3) { --row: 1; }
+		.fvg-year > .fvg-team:nth-child(4) { --row: 2; }
+		.fvg-year > .fvg-team:nth-child(5) { --row: 3; }
+		.fvg-year > .fvg-team:nth-child(n + 6) { --row: 4; }
+	}
+	@media (min-height: 540px) and (min-width: 782px) {
+		.wp-site-blocks:not(.is-root-container) .fvg-year { --strip: 7.5rem; --between: calc(var(--fvg-gap) * 2); --room: calc(50cqw - var(--fvg-gap) - 0.25rem); width: calc(var(--card) * 2 + var(--between) + 1px); padding-bottom: var(--fvg-gap); }
+		.wp-site-blocks:not(.is-root-container) .fvg-year > .fvg-team:nth-child(3) { margin-top: calc(var(--tall) * -1) !important; }
+		.fvg-year > .fvg-team:nth-child(4), .fvg-year > .fvg-team:nth-child(5) { --row: 1; }
+		.fvg-year > .fvg-team:nth-child(n + 6) { --row: 2; }
+	}
 	.fvg-banner img { animation: fvg-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
 }
 /* 50/50 rows: the photo slides in over its blue panel as you scroll, from the side the panel comes from. stories.js sets --fvg-out: 1 is off to the side, 0 is in place. */
